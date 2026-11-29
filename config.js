@@ -43,6 +43,49 @@ window.CONFIG = {
     6: [['09:00', '12:30']]
   },
 
+  /* ---------- Testi della home ---------- */
+  testi: {
+    heroEtichetta: 'Ristrutturazioni · Pescara e provincia',
+    heroTitolo: 'Ristrutturiamo casa tua, chiavi in mano',
+    heroSotto: 'Bagni, cucine, impianti e case intere, con un solo referente. Scopri subito quanto costa il tuo lavoro.',
+    heroPunti: ['Sopralluogo gratuito', 'Preventivo scritto voce per voce', 'Un solo referente'],
+    // messaggio già scritto dei pulsanti "Scrivici su WhatsApp"
+    messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro di ristrutturazione.'
+  },
+
+  /* Come lavoriamo (5 passi) */
+  passi: [
+    { titolo: 'Sopralluogo gratuito', testo: 'Veniamo a vedere casa tua, prendiamo le misure e ascoltiamo cosa ti serve. Senza impegno.' },
+    { titolo: 'Progetto e preventivo dettagliato', testo: 'Ricevi un preventivo scritto voce per voce, con materiali, tempi e costi. Niente sorprese a lavori iniziati.' },
+    { titolo: 'Pratiche', testo: 'Il nostro tecnico prepara il progetto e presenta le pratiche in Comune, quando servono.' },
+    { titolo: 'Lavori con un unico referente', testo: 'Un solo responsabile coordina muratori, idraulici ed elettricisti e ti aggiorna ogni settimana.' },
+    { titolo: 'Consegna e pulizia finale', testo: 'Ti consegniamo la casa pulita e pronta da abitare, con le certificazioni degli impianti.' }
+  ],
+
+  /* Perché sceglierci: punti di forza SENZA numeri inventati (icona = nome in img/icone.svg) */
+  puntiForza: [
+    { icona: 'referente', titolo: 'Un solo referente', testo: 'Parli sempre con la stessa persona, dal sopralluogo alla consegna delle chiavi.' },
+    { icona: 'documento', titolo: 'Preventivo voce per voce', testo: 'Sai cosa paghi e perché: materiali, lavorazioni e tempi scritti nero su bianco.' },
+    { icona: 'calendario', titolo: 'Tempi scritti nel contratto', testo: 'Concordiamo un calendario dei lavori. Se qualcosa cambia, lo sai subito, non a fine mese.' },
+    { icona: 'squadra', titolo: 'Squadre nostre', testo: 'Muratori, idraulici ed elettricisti abituati a lavorare insieme, senza rimpalli tra ditte.' },
+    { icona: 'pulito', titolo: 'Cantiere pulito e protetto', testo: 'Proteggiamo pavimenti e mobili e a fine giornata lasciamo tutto in ordine.' },
+    { icona: 'scudo', titolo: 'Lavori garantiti', testo: 'Impianti a norma con le dichiarazioni di conformità e la garanzia di legge sui lavori.' }
+  ],
+
+  /* Domande frequenti */
+  faq: [
+    { domanda: 'Il prezzo del preventivatore è quello finale?', risposta: 'No: è una stima indicativa basata su prezzi medi. Il prezzo definitivo arriva dopo il sopralluogo gratuito, scritto voce per voce.' },
+    { domanda: 'Il sopralluogo è davvero gratuito?', risposta: 'Sì. Veniamo a vedere casa tua, prendiamo le misure e ti lasciamo un preventivo scritto, senza impegno.' },
+    { domanda: 'Quanto durano i lavori?', risposta: 'Dipende dal lavoro: un bagno richiede di solito 3–4 settimane, una casa intera qualche mese. Nel preventivo trovi il calendario con le date di inizio e fine.' },
+    { domanda: 'Posso vivere in casa durante i lavori?', risposta: 'Per i lavori in una stanza, di solito sì: chiudiamo e proteggiamo la zona del cantiere. Per una ristrutturazione completa conviene trasferirsi per qualche settimana: lo valutiamo insieme al sopralluogo.' },
+    { domanda: 'Come si paga?', risposta: 'Con bonifico, a stati di avanzamento: un acconto alla firma, poi rate legate ai lavori fatti e il saldo alla consegna. Tutto scritto nel contratto.' },
+    { domanda: 'I lavori sono garantiti?', risposta: 'Sì: i lavori hanno la garanzia di legge e per gli impianti ricevi le dichiarazioni di conformità.' },
+    { domanda: 'Vi occupate voi delle pratiche?', risposta: 'Sì, se scegli "Progettazione e pratiche": il nostro tecnico prepara il progetto e presenta le pratiche in Comune.' }
+  ],
+
+  /* Social (lasciare vuoto se l'impresa non li usa). Esempio: [{ nome: 'Instagram', url: 'https://www.instagram.com/…' }] */
+  social: [],
+
   /* ---------- Comuni serviti (anche nel preventivatore, più "Altro") ---------- */
   comuni: ['Pescara', 'Montesilvano', 'Spoltore', 'Francavilla al Mare', 'Chieti', 'San Giovanni Teatino',
     'Città Sant\'Angelo', 'Silvi', 'Cepagatti', 'Pianella', 'Moscufo', 'Loreto Aprutino', 'Penne', 'Ortona'],
@@ -61,14 +104,15 @@ window.CONFIG = {
   ],
 
   /* ---------- Lavori di esempio (lavori.html e "Prima e dopo" in home) ----------
-     Foto in assets/img/lavori/<id>-prima e <id>-dopo. Immagini dimostrative. */
+     Foto in assets/img/lavori/<id>-prima e <id>-dopo. Immagini dimostrative.
+     "tipi" = in quali filtri compare il lavoro; "home: true" = compare nel "Prima e dopo" della home. */
   progetti: [
-    { id: 'bagno', tipo: 'bagni', titolo: 'Bagno con doccia a filo pavimento', luogo: 'Pescara centro', durata: '3 settimane', testo: 'Rivestimenti nuovi, mobile laccato su misura, doccia a filo pavimento e rubinetteria nera opaca.', home: true },
-    { id: 'cucina', tipo: 'cucine', titolo: 'Cucina verde salvia con penisola', luogo: 'Montesilvano', durata: '2 settimane', testo: 'Impianti rifatti, mobili su misura, piano in legno e una penisola per la colazione.', home: true },
-    { id: 'completa', tipo: 'case', titolo: 'Appartamento di 95 m², tutto nuovo', luogo: 'Spoltore', durata: '11 settimane', testo: 'Ristrutturazione completa: impianti, pavimenti in legno, cucina a isola aperta sul soggiorno, infissi nuovi.', home: true },
-    { id: 'imbiancatura', tipo: 'imbiancature', titolo: 'Trilocale imbiancato e armadi a muro', luogo: 'Francavilla al Mare', durata: '5 giorni', testo: 'Stuccatura delle crepe, pareti e soffitti bianchi, armadi a muro scuri lungo tutta la parete.' },
-    { id: 'pavimenti', tipo: 'pavimenti', titolo: 'Zona giorno con pavimento nuovo', luogo: 'Chieti Scalo', durata: '1 settimana', testo: 'Rimozione del vecchio pavimento, massetto livellato e posa di laminato effetto rovere.' },
-    { id: 'impianti', tipo: 'impianti', titolo: 'Impianto elettrico rifatto', luogo: 'San Giovanni Teatino', durata: '2 settimane', testo: 'Nuovi punti luce e prese, quadro elettrico a norma, pareti rasate e tinteggiate.' }
+    { id: 'bagno', tipi: ['bagni', 'impianti'], titolo: 'Bagno con doccia a filo pavimento', luogo: 'Pescara centro', durata: '3 settimane', testo: 'Rivestimenti nuovi, mobile laccato su misura, doccia a filo pavimento e rubinetteria nera opaca.', home: true },
+    { id: 'cucina', tipi: ['cucine', 'impianti'], titolo: 'Cucina verde salvia con penisola', luogo: 'Montesilvano', durata: '2 settimane', testo: 'Impianti rifatti, mobili su misura, piano in legno e una penisola per la colazione.', home: true },
+    { id: 'completa', tipi: ['case', 'pavimenti', 'impianti', 'imbiancature'], titolo: 'Appartamento di 95 m², tutto nuovo', luogo: 'Spoltore', durata: '11 settimane', testo: 'Ristrutturazione completa: impianti, pavimenti in legno, cucina a isola aperta sul soggiorno, infissi nuovi.', home: true },
+    { id: 'imbiancatura', tipi: ['imbiancature'], titolo: 'Trilocale imbiancato e armadi a muro', luogo: 'Francavilla al Mare', durata: '5 giorni', testo: 'Stuccatura delle crepe, pareti e soffitti bianchi, armadi a muro scuri lungo tutta la parete.' },
+    { id: 'pavimenti', tipi: ['pavimenti'], titolo: 'Zona giorno con pavimento nuovo', luogo: 'Chieti Scalo', durata: '1 settimana', testo: 'Rimozione del vecchio pavimento, massetto livellato e posa di laminato effetto rovere.' },
+    { id: 'impianti', tipi: ['impianti', 'imbiancature'], titolo: 'Impianto elettrico rifatto', luogo: 'San Giovanni Teatino', durata: '2 settimane', testo: 'Nuovi punti luce e prese, quadro elettrico a norma, pareti rasate e tinteggiate.' }
   ],
   tipiProgetto: { bagni: 'Bagni', cucine: 'Cucine', case: 'Case intere', pavimenti: 'Pavimenti', imbiancature: 'Imbiancature', impianti: 'Impianti' },
 
