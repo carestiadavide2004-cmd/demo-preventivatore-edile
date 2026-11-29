@@ -1,0 +1,52 @@
+# Decisioni prese — Progetto 3 · Preventivatore per imprese edili (Squadra & Livella)
+
+## Nome
+- Candidati: **Filo a Piombo**, **Squadra e Livella**, **Cantiere Gentile**.
+- Ricerca web: "Filo a Piombo" esiste già in Abruzzo (Costruzioni e Restauri Filo a Piombo Srl, Teramo) → scartato. "Squadra e Livella" e "Cantiere Gentile": nessuna impresa trovata a Pescara o in Abruzzo.
+- Scelto **Squadra & Livella**: la squadra (l'attrezzo e il gruppo di lavoro, un solo referente) e la livella (precisione). "Cantiere Gentile" scartato perché Gentile è un cognome diffuso in zona e potrebbe confondersi con imprese vere.
+
+## Foto
+- Le coppie prima/dopo non sono lo stesso ambiente (su Pexels non esistono coppie vere): sono scelte con inquadrature simili e hanno sempre l'etichetta "Immagini dimostrative", come chiede il brief.
+- Scartate le foto di cantieri con pareti in legno (tipiche delle case americane): in zona si costruisce in muratura.
+
+## Il calcolo della stima (js/calcolo.js, prezzi in config.js)
+Tutti i prezzi sono **valori di esempio** (IVA esclusa, materiali e posa compresi, livello di finitura "Medio").
+
+### La formula
+1. **Ogni lavoro**: `costo = formula del lavoro × fattore della finitura`, ma **mai meno del minimo** del lavoro.
+   - Bagno: `3.800 + 650 × m²` (+ 900 se si spostano i sanitari, + 350 se vasca) · minimo 4.500
+   - Cucina: `1.300 × metri lineari` (+ 1.800 se si rifanno gli impianti) · minimo 3.000
+   - Pavimenti: `m² × prezzo del tipo` (gres 60, parquet 90, resina 120) · minimo 900
+   - Imbiancatura: `m² × (10 + 3,50 se anche i soffitti)` oppure `stanze × (300 + 90 se anche i soffitti)` · minimo 450
+   - Impianto elettrico: `60 × m²` oppure `85 × punti luce e prese` · minimo 1.200
+   - Impianto idraulico: `2.600 × bagni + 1.300 se anche la cucina` · minimo 1.000. **Niente doppioni**: se è scelto anche "Bagno completo", un bagno è già compreso lì; se è scelta la "Cucina" con gli impianti, la cucina è già compresa lì (se resta zero, la riga dice "già compreso" e vale 0).
+   - Infissi: `750 × finestre + 1.100 × porte-finestre` · minimo 700
+   - Cartongesso: `48 × m²` · minimo 600
+   - Ristrutturazione completa: `520 × m² + 5.000 × bagni` · minimo 25.000 (esclude gli altri lavori, che sono compresi)
+2. **Finitura**: Base × 0,85 · Medio × 1 · Premium × 1,35 (si applica solo ai lavori, non agli extra).
+3. **Extra** (non moltiplicati dalla finitura): smaltimento macerie = 6% del totale dei lavori, minimo 400 · progettazione e pratiche 1.600 · arredo bagno 1.100 a bagno (i bagni dei lavori scelti, almeno 1) · condizionatori 950 l'uno · pulizia finale 350.
+4. **Totale** = lavori + extra (× coefficiente del tipo di immobile, che nella demo vale 1 per tutti: il tipo serve all'impresa come informazione).
+5. **Fascia** = totale − 15% arrotondato **per difetto** alle centinaia, totale + 15% arrotondato **per eccesso** alle centinaia. La stessa regola vale per la fascia di ogni singola voce del dettaglio.
+6. **Durata indicativa**: giorni lavorativi di ogni lavoro (bagno `8 + 0,8 × m²`, +2 se si spostano i sanitari; imbiancatura `1 + m² / 35`; le altre formule sono scritte in config.js accanto a ogni lavoro). Il lavoro più lungo conta per intero, gli altri al 60% perché in parte si sovrappongono. Sotto i 5 giorni si mostra in giorni, altrimenti in settimane (5 giorni = 1 settimana): da "valore arrotondato" a "+30% arrotondato per eccesso".
+
+### Esempio fatto a mano (è anche il controllo automatico)
+**Bagno 6 m², finitura Medio + imbiancatura 80 m² + smaltimento delle macerie.**
+Per le domande non indicate valgono le risposte già proposte: sanitari al loro posto, doccia, soffitti compresi.
+
+| Voce | Conto | Costo |
+|---|---|---|
+| Bagno | 3.800 + 650 × 6 = 3.800 + 3.900 = 7.700 × 1 (Medio) — sopra il minimo di 4.500 | 7.700,00 € |
+| Imbiancatura | 80 × (10 + 3,50) = 80 × 13,50 = 1.080 × 1 (Medio) — sopra il minimo di 450 | 1.080,00 € |
+| Totale lavori | 7.700 + 1.080 | 8.780,00 € |
+| Smaltimento | 6% di 8.780 = 526,80 — sopra il minimo di 400 | 526,80 € |
+| **Totale** | 8.780 + 526,80 | **9.306,80 €** |
+
+- Minimo: 9.306,80 × 0,85 = 7.910,78 → per difetto alle centinaia = **7.900 €**
+- Massimo: 9.306,80 × 1,15 = 10.702,82 → per eccesso alle centinaia = **10.800 €**
+- **Risultato: da 7.900 € a 10.800 €.**
+- Durata: bagno 8 + 0,8 × 6 = 12,8 giorni; imbiancatura 1 + 80 / 35 = 3,29 giorni → 12,8 + 0,6 × 3,29 = 14,77 giorni = 2,95 settimane → **3–4 settimane**.
+
+### Perché così
+- Prezzi "a corpo" per bagno e cucina (una parte fissa + al m² o al metro) perché un bagno piccolo costa comunque molto (sanitari, impianti, demolizione): è come ragionano le imprese vere.
+- Fascia ±15% e arrotondamento "verso l'esterno": la stima non promette mai meno di quanto è stato calcolato.
+- Niente IVA nel calcolo e niente bonus, detrazioni o agevolazioni da nessuna parte (come chiede il brief). La pagina dice che il prezzo definitivo arriva dopo il sopralluogo gratuito.
