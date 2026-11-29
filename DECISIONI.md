@@ -77,3 +77,6 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Conservazione scritta nella privacy: al massimo 12 mesi per le richieste che non diventano un lavoro, 10 anni per i documenti dei lavori (obblighi fiscali). Da confermare con l'impresa vera.
 - Nessun cookie, quindi nessun banner. Il preventivatore usa solo localStorage, necessario al servizio richiesto.
 - 404.html usa base href "/demo-preventivatore-edile/" perché GitHub Pages la mostra a qualsiasi indirizzo sbagliato.
+
+## Numero di telefono e WhatsApp (aggiornamento)
+- Telefono e WhatsApp usano il numero vero 324 080 6426 (config.js: `telefono`, `telefonoLink`, `whatsapp`) al posto dei numeri finti.

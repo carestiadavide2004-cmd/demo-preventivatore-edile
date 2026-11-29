@@ -11,9 +11,9 @@ window.CONFIG = {
     attivita: 'Ristrutturazioni chiavi in mano',
     zona: 'Pescara e provincia',
     indirizzo: 'Via Esempio 12, 65121 Pescara',
-    telefono: '085 000 0000',
-    telefonoLink: '+390850000000',
-    whatsapp: '393000000000',            // numero finto evidente: per un cliente vero, 39 + numero
+    telefono: '324 080 6426',
+    telefonoLink: '+393240806426',
+    whatsapp: '393240806426',            // per wa.me: 39 + numero, senza "+" e senza spazi
     email: 'info@esempio.it',
     urlSito: 'https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/',
     // La mappa si carica SOLO dopo il clic su "Mostra la mappa"
