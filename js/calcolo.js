@@ -18,7 +18,7 @@
     const v = {};
     l.domande.forEach(q => {
       const x = dati[q.id];
-      v[q.id] = (x === undefined || x === null || x === '') ? q.predefinito : (q.tipo === 'numero' ? Number(x) : x);
+      v[q.id] = (x === undefined || x === null || String(x).trim() === '') ? q.predefinito : (q.tipo === 'numero' ? Number(String(x).trim().replace(',', '.')) : x);
     });
     return v;
   }

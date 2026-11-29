@@ -248,7 +248,7 @@ window.CONFIG = {
   /* Passo 4 — finiture: moltiplicano il costo di ogni lavoro (non gli extra). */
   finiture: [
     { id: 'base', nome: 'Base', fattore: 0.85, testo: 'Materiali di buona qualità e scelte essenziali.', pos: '40% 55%' },
-    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Il più scelto: materiali di marca e qualche dettaglio in più.', pos: '50% 50%' },
+    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Materiali di marca, grandi piastrelle e qualche dettaglio in più.', pos: '50% 50%' },
     { id: 'premium', nome: 'Premium', fattore: 1.35, testo: 'Materiali pregiati, grandi formati e lavorazioni su misura.', pos: '50% 60%' }
   ],
 

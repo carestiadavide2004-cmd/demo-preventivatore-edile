@@ -63,6 +63,7 @@ button { cursor: pointer; }
 .scuro :focus-visible, .sez--scura :focus-visible { outline-color: var(--giallo); }
 ::selection { background: var(--giallo); color: var(--inchiostro); }
 
+[hidden] { display: none !important; }
 .vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .salta { position: absolute; left: 12px; top: -80px; z-index: 100; padding: 12px 18px; background: var(--inchiostro); color: var(--calce); border-radius: var(--r); font-weight: 600; text-decoration: none; }
 .salta:focus { top: 12px; }
@@ -452,7 +453,8 @@ body.con-barra { padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom)
 .prev-testata .testata__in { gap: 10px; }
 .prev-esci { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; font-size: .95rem; font-weight: 600; text-decoration: none; }
 .prev-esci .ic { width: 18px; height: 18px; }
-@media (max-width: 420px) { .prev-esci .esci-lungo { display: none; } }
+.prev-esci .esci-corto { display: none; }
+@media (max-width: 420px) { .prev-esci .esci-lungo { display: none; } .prev-esci .esci-corto { display: inline; } }
 
 .wiz { padding-top: 20px; padding-bottom: calc(var(--nav-h) + 56px + env(safe-area-inset-bottom)); }
 .wiz__griglia { display: grid; gap: 40px; }
@@ -519,9 +521,9 @@ body.con-barra { padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom)
 .scelte--lista .scelta__corpo { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 4px 14px; min-height: 0; padding: 16px 48px 16px 16px; }
 .scelte--lista .scelta__corpo > .ic { grid-row: span 3; width: 28px; height: 28px; margin-top: 2px; }
 .scelte--lista .scelta__prezzo { margin-top: 6px; }
-.extra-quanti { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -4px 0 4px; padding: 12px 14px 12px 60px; border: 1.5px solid var(--inchiostro); border-top: 0; border-radius: 0 0 var(--r) var(--r); background: var(--carta); }
+.extra-quanti { margin-top: -1.5px; padding: 14px 16px 2px 60px; border: 1.5px solid var(--inchiostro); border-top: 0; border-radius: 0 0 var(--r) var(--r); background: var(--carta); box-shadow: inset 1px 0 0 var(--inchiostro), inset -1px 0 0 var(--inchiostro), inset 0 -1px 0 var(--inchiostro); }
+.extra-quanti .campo { margin-bottom: 12px; }
 .scelta--con-quanti input:checked + .scelta__corpo { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.extra-quanti label { font-size: .95rem; font-weight: 560; }
 
 /* Finiture con foto */
 .scelte--finiture { grid-template-columns: minmax(0, 1fr); }
@@ -594,7 +596,12 @@ select.ingresso { padding-right: 44px; background-image: url("data:image/svg+xml
 .wiz-nav__avanti { flex: 1; }
 .wiz-nav__indietro[hidden] + .wiz-nav__avanti { flex: 1; }
 @media (min-width: 600px) { .wiz-nav__avanti { flex: 0 1 auto; min-width: 240px; margin-left: auto; } }
-@media (min-width: 1024px) { .wiz-nav__in { max-width: calc(var(--max) + 2 * var(--pad)); } .wiz-nav__spazio { flex: none; width: calc(320px + 72px); order: 3; } }
+.wiz-nav { transition: transform .28s var(--ease-out); }
+.wiz-nav__bottoni { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 760px; }
+.wiz-nav__wa { flex: 1; }
+.wiz-nav--via, .wiz-nav--nascosta { transform: translate3d(0, 110%, 0); }
+@media (min-width: 768px) { .wiz-nav--risultato { display: none; } }
+@media (max-width: 599px) { .scelta__testo--breve { display: none; } }
 
 /* Riepilogo laterale (computer) */
 .lato { display: none; }
@@ -607,6 +614,10 @@ select.ingresso { padding-right: 44px; background-image: url("data:image/svg+xml
   .lato dd { margin: 2px 0 0; font-weight: 600; line-height: 1.4; }
   .lato dd.vuoto { color: var(--linea); font-weight: 400; }
   .lato__nota { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linea); font-size: .86rem; color: var(--grafite); display: flex; gap: 8px; }
+  .lato__passi { margin: 0; padding: 0; list-style: none; counter-reset: p; }
+  .lato__passi li { counter-increment: p; position: relative; padding: 12px 0 12px 34px; border-top: 1px solid var(--linea); font-size: .95rem; line-height: 1.45; color: var(--grafite); }
+  .lato__passi li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: 14px; font-size: .74rem; font-weight: 660; font-stretch: 82%; letter-spacing: .1em; color: var(--ocra); }
+  .lato__passi strong { color: var(--inchiostro); font-weight: 640; }
   .lato__nota .ic { width: 18px; height: 18px; flex: none; margin-top: 2px; }
 }
 

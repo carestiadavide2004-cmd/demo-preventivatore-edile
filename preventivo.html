@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcola il preventivo · Squadra & Livella</title>
+<meta name="description" content="Rispondi a 7 domande e vedi subito una stima indicativa per bagno, cucina, pavimenti, impianti o tutta la casa. Poi inviala su WhatsApp. Progetto dimostrativo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F2ED">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Squadra & Livella">
+<meta property="og:title" content="Calcola il preventivo in 2 minuti · Squadra & Livella">
+<meta property="og:description" content="Una stima indicativa per il tuo lavoro di ristrutturazione, subito e senza impegno. Progetto dimostrativo.">
+<meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/preventivo.html">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="config.js" defer></script>
+<script src="js/comune.js" defer></script>
+<script src="js/calcolo.js" defer></script>
+<script src="js/preventivo.js" defer></script>
+</head>
+<body class="pagina-prev">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata prev-testata" data-testata>
+  <div class="contenitore testata__in">
+    <a class="testata__logo" href="./" aria-label="Squadra &amp; Livella, torna al sito"><img src="img/logo.svg" width="224" height="18" alt="Squadra &amp; Livella"></a>
+    <span class="badge-demo"><span class="badge-corto">Demo</span><span class="badge-lungo">Progetto dimostrativo</span></span>
+    <a class="prev-esci" href="./"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-indietro"/></svg><span class="esci-lungo">Torna al sito</span><span class="esci-corto">Sito</span></a>
+  </div>
+</header>
+
+<main id="contenuto" class="wiz">
+  <div class="contenitore">
+    <div class="stampa-testa solo-stampa">
+      <img src="img/logo.svg" width="224" height="18" alt="Squadra &amp; Livella">
+      <p><strong>Riepilogo della stima</strong><br><span data-stampa-data></span><br><span data-cfg="impresa.telefono">085 000 0000</span> · <span data-cfg="impresa.email">info@esempio.it</span></p>
+    </div>
+    <div class="wiz__griglia">
+      <div class="wiz__colonna">
+        <div class="avanz" data-avanz>
+          <div class="avanz__riga">
+            <span data-avanz-testo>Passo <strong>1</strong> di 7 · Immobile</span>
+            <button class="ricomincia" type="button" data-ricomincia hidden><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-ricomincia"/></svg>Ricomincia</button>
+          </div>
+          <div class="avanz__traccia" aria-hidden="true">
+            <span class="avanz__barra" data-avanz-barra></span>
+            <span class="avanz__tacche" data-avanz-tacche></span>
+          </div>
+        </div>
+        <p class="vh" aria-live="polite" data-annuncio></p>
+        <form class="passo-wiz" data-passo novalidate>
+          <h1 class="passo-wiz__titolo">Calcola il preventivo</h1>
+          <p class="passo-wiz__aiuto">Il preventivatore ha bisogno di JavaScript attivo. In alternativa chiamaci allo <a data-tel href="#" data-cfg="impresa.telefono">085 000 0000</a>.</p>
+        </form>
+      </div>
+      <aside class="lato" aria-label="Le tue scelte" data-lato></aside>
+    </div>
+    <div class="stampa-piede solo-stampa">
+      <p data-avviso-stampa></p>
+      <p><span data-legale></span> · Progetto dimostrativo: prezzi di esempio.</p>
+    </div>
+  </div>
+</main>
+
+<nav class="wiz-nav" aria-label="Avanti e indietro tra i passi" data-nav>
+  <div class="contenitore wiz-nav__in">
+    <div class="wiz-nav__bottoni">
+      <button class="btn btn--carta wiz-nav__indietro" type="button" data-indietro><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-indietro"/></svg>Indietro</button>
+      <button class="btn btn--giallo wiz-nav__avanti" type="button" data-avanti><span data-avanti-testo>Avanti</span><svg class="ic ic-freccia" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></button>
+      <a class="btn btn--wa wiz-nav__wa" data-nav-wa href="#" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Invia la richiesta su WhatsApp</a>
+    </div>
+  </div>
+</nav>
+
+<dialog class="finestra" id="dlg-ricomincia" aria-labelledby="dlg-ricomincia-titolo">
+  <div class="finestra__in">
+    <h2 id="dlg-ricomincia-titolo">Ricominciare da capo?</h2>
+    <p>Le risposte date finora verranno cancellate da questo dispositivo.</p>
+    <div class="finestra__azioni">
+      <button class="btn btn--carta" type="button" data-chiudi>Annulla</button>
+      <button class="btn btn--scuro" type="button" data-conferma>Sì, ricomincia</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

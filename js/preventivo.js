@@ -1,0 +1,603 @@
+/* =========================================================================
+   Preventivatore a 7 passi + risultato
+   - le risposte si salvano in localStorage a ogni modifica: ricaricando si riprende dal passo giusto
+   - il calcolo è in js/calcolo.js, i prezzi in config.js
+   ========================================================================= */
+(function () {
+  'use strict';
+  const C = window.CONFIG, SL = window.SL;
+  const { $, $$, esc, icona, ridotto, euro, migliaia } = SL;
+  const CHIAVE = 'sl-preventivo-v1';
+  const NOMI = ['Immobile', 'Lavori', 'Dettagli', 'Finiture', 'Extra', 'Tempi e luogo', 'I tuoi dati'];
+  const TOT = 7, RISULTATO = 8;
+
+  const form = $('[data-passo]'), lato = $('[data-lato]'), annuncio = $('[data-annuncio]');
+  const nav = $('[data-nav]'), bIndietro = $('[data-indietro]'), bAvanti = $('[data-avanti]'), tAvanti = $('[data-avanti-testo]'), navWa = $('[data-nav-wa]');
+  const dlg = $('#dlg-ricomincia');
+
+  /* ---------- Stato ---------- */
+  const vuoto = () => ({ passo: 1, massimo: 1, immobile: '', lavori: [], dettagli: {}, finitura: 'medio', extra: [], quanti: {}, tempi: '', comune: '', comuneAltro: '', nome: '', telefono: '', contatto: 'whatsapp', fascia: 'indifferente', note: '' });
+  let S = Object.assign(vuoto(), SL.leggi(CHIAVE) || {});
+  const salva = () => SL.scrivi(CHIAVE, S);
+
+  const lavoro = id => C.lavori.find(l => l.id === id);
+  const fmt = n => String(n).replace('.', ',');
+  const numero = raw => { const t = String(raw).trim().replace(/\s/g, '').replace(',', '.'); return /^\d+(\.\d+)?$/.test(t) ? Number(t) : NaN; };
+  const fasciaTesto = f => `${migliaia(f[0])}–${migliaia(f[1])} €`;
+  const testoDi = (lista, v) => { const x = lista.find(o => o[0] === v); return x ? x[1] : ''; };
+  const comuneScelto = () => S.comune === 'altro' ? S.comuneAltro.trim() : S.comune;
+
+  function inizializza(id) {
+    const l = lavoro(id);
+    if (!l) return;
+    S.dettagli[id] = S.dettagli[id] || {};
+    l.domande.forEach(q => { if (S.dettagli[id][q.id] === undefined) S.dettagli[id][q.id] = q.tipo === 'numero' ? fmt(q.predefinito) : q.predefinito; });
+  }
+  const visibile = (l, q) => !q.se || (S.dettagli[l.id] || {})[q.se[0]] === q.se[1];
+
+  // pulizia dello stato salvato (es. config cambiato)
+  S.lavori = (Array.isArray(S.lavori) ? S.lavori : []).filter(id => lavoro(id));
+  if (S.lavori.includes('completa')) S.lavori = ['completa'];
+  S.extra = (Array.isArray(S.extra) ? S.extra : []).filter(id => C.extra.some(e => e.id === id));
+  S.lavori.forEach(inizializza);
+  if (!C.finiture.some(f => f.id === S.finitura)) S.finitura = 'medio';
+
+  /* ---------- Lavori già scelti dalla home (preventivo.html?lavori=bagno) ---------- */
+  let avvisoPre = '';
+  const qs = new URLSearchParams(location.search);
+  const pre = (qs.get('lavori') || qs.get('lavoro') || '').split(',').filter(id => lavoro(id));
+  if (pre.length) {
+    const tieni = { nome: S.nome, telefono: S.telefono, contatto: S.contatto, fascia: S.fascia };
+    S = Object.assign(vuoto(), tieni);
+    S.lavori = pre.includes('completa') ? ['completa'] : pre;
+    S.lavori.forEach(inizializza);
+    avvisoPre = 'Abbiamo già selezionato: ' + S.lavori.map(id => lavoro(id).nome).join(', ') + '. Puoi cambiarlo al passo 2.';
+    salva();
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* niente */ }
+  }
+
+  /* =======================================================================
+     CONTROLLI DI OGNI PASSO → lista di [id del campo, messaggio]
+     ======================================================================= */
+  function telefonoValido(v) {
+    let d = String(v || '').replace(/[\s.\-\/()]/g, '');
+    d = d.replace(/^(\+39|0039)/, '');
+    return /^3\d{8,9}$/.test(d) || /^0\d{5,10}$/.test(d);
+  }
+  function controlla(n) {
+    const e = [];
+    if (n === 1 && !S.immobile) e.push(['g-immobile', 'Scegli il tipo di immobile.']);
+    if (n === 2 && !S.lavori.length) e.push(['g-lavori', 'Scegli almeno un lavoro.']);
+    if (n === 3) {
+      S.lavori.forEach(id => {
+        const l = lavoro(id), d = S.dettagli[id] || {};
+        let ok = true;
+        l.domande.forEach(q => {
+          if (q.tipo !== 'numero' || !visibile(l, q)) return;
+          const nid = `d-${id}-${q.id}`, raw = String(d[q.id] == null ? '' : d[q.id]).trim(), v = numero(raw);
+          let m = '';
+          if (raw === '') m = 'Questo campo serve: scrivi un numero.';
+          else if (isNaN(v)) m = `Scrivi solo un numero, per esempio ${fmt(q.predefinito)}.`;
+          else if (q.passo >= 1 && v % 1 !== 0) m = 'Scrivi un numero intero, senza virgola.';
+          else if (v < q.min || v > q.max) m = `Scrivi un numero tra ${fmt(q.min)} e ${fmt(q.max)} (${q.unita}).`;
+          if (m) { e.push([nid, m]); ok = false; }
+        });
+        if (!ok) return;
+        const v = SL.valori(C, S, id);
+        if (id === 'idraulico' && v.bagni === 0 && v.cucina !== 'si') e.push([`g-${id}`, 'Indica almeno un bagno oppure la cucina.']);
+        if (id === 'infissi' && v.finestre + v.portefinestre === 0) e.push([`g-${id}`, 'Indica almeno una finestra o una porta-finestra.']);
+      });
+    }
+    if (n === 4 && !S.finitura) e.push(['g-finitura', 'Scegli un livello di finiture.']);
+    if (n === 5) {
+      C.extra.filter(x => x.quanti && S.extra.includes(x.id)).forEach(x => {
+        const v = numero((S.quanti || {})[x.id] == null ? x.quanti.predefinito : S.quanti[x.id]);
+        if (isNaN(v) || v % 1 !== 0 || v < x.quanti.min || v > x.quanti.max) e.push([`q-${x.id}`, `Scrivi un numero intero tra ${x.quanti.min} e ${x.quanti.max}.`]);
+      });
+    }
+    if (n === 6) {
+      if (!S.tempi) e.push(['g-tempi', 'Scegli quando vorresti iniziare.']);
+      if (!S.comune) e.push(['comune', 'Scegli il comune.']);
+      else if (S.comune === 'altro' && S.comuneAltro.trim().length < 2) e.push(['comune-altro', 'Scrivi il nome del comune.']);
+    }
+    if (n === 7) {
+      if (S.nome.trim().length < 2) e.push(['nome', 'Scrivi il tuo nome.']);
+      if (!S.telefono.trim()) e.push(['telefono', 'Scrivi il tuo numero di telefono.']);
+      else if (!telefonoValido(S.telefono)) e.push(['telefono', 'Il numero non sembra italiano: scrivilo così, 333 123 4567 oppure 085 123456.']);
+    }
+    return e;
+  }
+  const primoNonValido = () => { for (let n = 1; n <= TOT; n++) if (controlla(n).length) return n; return RISULTATO; };
+
+  // ripresa: mai oltre il primo passo con risposte mancanti
+  S.passo = Math.min(Math.max(1, +S.passo || 1), RISULTATO, primoNonValido());
+  S.massimo = Math.max(S.passo, Math.min(+S.massimo || 1, RISULTATO));
+
+  /* ---------- Messaggi di errore ---------- */
+  const erroreHtml = id => `<p class="campo__errore" id="${id}-e" hidden>${icona('info')}<span></span></p>`;
+  function pulisciErrori() {
+    $$('.campo__errore', form).forEach(p => { p.hidden = true; });
+    $$('[aria-invalid]', form).forEach(x => x.removeAttribute('aria-invalid'));
+    $$('[data-errore]', form).forEach(x => x.removeAttribute('data-errore'));
+    const r = $('.riepilogo-errori', form); if (r) r.remove();
+  }
+  function togliErrore(id) {
+    const p = $(`#${CSS.escape(id)}-e`); if (p) p.hidden = true;
+    const c = document.getElementById(id);
+    if (c) { c.removeAttribute('aria-invalid'); const n = c.closest('.numero'); if (n) n.removeAttribute('data-errore'); }
+  }
+  function mostraErrori(lista) {
+    pulisciErrori();
+    lista.forEach(([id, msg]) => {
+      const p = $(`#${CSS.escape(id)}-e`);
+      if (p) { p.querySelector('span').textContent = msg; p.hidden = false; }
+      const c = document.getElementById(id);
+      if (c && c.matches('input, select, textarea')) {
+        c.setAttribute('aria-invalid', 'true');
+        const n = c.closest('.numero'); if (n) n.setAttribute('data-errore', '');
+      }
+    });
+    const primo = document.getElementById(lista[0][0]);
+    const bersaglio = primo && (primo.matches('input, select, textarea') ? primo : $('input:not(:disabled)', primo));
+    annuncia(lista.length === 1 ? lista[0][1] : `Ci sono ${lista.length} cose da sistemare. ${lista[0][1]}`);
+    if (bersaglio) {
+      bersaglio.focus({ preventScroll: true });
+      const r = (primo.closest('.campo, .gruppo, fieldset') || primo).getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight - 100) window.scrollBy({ top: r.top - 110, behavior: ridotto() ? 'auto' : 'smooth' });
+    }
+  }
+  function annuncia(t) { annuncio.textContent = ''; setTimeout(() => { annuncio.textContent = t; }, 60); }
+
+  /* =======================================================================
+     PASSI (HTML)
+     ======================================================================= */
+  const testa = (titolo, aiuto) => `<h1 class="passo-wiz__titolo" tabindex="-1" data-titolo>${titolo}</h1>${aiuto ? `<p class="passo-wiz__aiuto">${aiuto}</p>` : ''}`;
+  const segno = icona('check');
+
+  function passo1() {
+    return testa('Che immobile è?', 'Scegli il tipo di immobile da ristrutturare.')
+      + (avvisoPre ? `<p class="avviso-pre">${icona('info')}<span>${esc(avvisoPre)}</span></p>` : '')
+      + `<div class="passo-wiz__corpo"><fieldset class="scelte scelte--4" id="g-immobile"><legend class="vh">Tipo di immobile</legend>
+        ${C.immobili.map(i => `<label class="scelta"><input type="radio" name="immobile" value="${i.id}"${S.immobile === i.id ? ' checked' : ''}>
+          <span class="scelta__corpo">${icona(i.id)}<span class="scelta__nome">${esc(i.nome)}</span><span class="scelta__segno">${segno}</span></span></label>`).join('')}
+      </fieldset>${erroreHtml('g-immobile')}</div>`;
+  }
+
+  function passo2() {
+    const completa = S.lavori.includes('completa');
+    const card = l => {
+      const larga = !!l.esclusivo, sel = S.lavori.includes(l.id), off = !l.esclusivo && completa;
+      return `<label class="scelta scelta--multi${larga ? ' scelta--larga' : ''}"><input type="checkbox" name="lavori" value="${l.id}"${sel ? ' checked' : ''}${off ? ' disabled' : ''}>
+        <span class="scelta__corpo">${icona(l.id)}${larga ? '<div>' : ''}<span class="scelta__nome">${esc(l.nome)}</span>
+        <span class="scelta__testo${larga ? '' : ' scelta__testo--breve'}">${esc(l.testo)}</span>${larga ? '</div>' : ''}
+        <span class="scelta__compreso">Già compreso</span><span class="scelta__segno">${segno}</span></span></label>`;
+    };
+    return testa('Quali lavori vuoi fare?', 'Puoi sceglierne più di uno. La ristrutturazione completa li comprende tutti.')
+      + `<div class="passo-wiz__corpo"><fieldset class="scelte" id="g-lavori"><legend class="vh">Lavori da fare (scelta multipla)</legend>
+        ${C.lavori.filter(l => !l.esclusivo).map(card).join('')}${C.lavori.filter(l => l.esclusivo).map(card).join('')}
+      </fieldset>${erroreHtml('g-lavori')}</div>`;
+  }
+
+  function campoNumero(nid, q, valore, dati, nascosto) {
+    return `<div class="campo"${nascosto ? ' hidden' : ''}${dati}>
+      <label class="campo__etichetta" for="${nid}">${esc(q.etichetta)}</label>
+      <div class="numero">
+        <button type="button" class="numero__btn" data-meno aria-label="Diminuisci di ${fmt(q.passo)}">${icona('meno')}</button>
+        <input id="${nid}" type="text" inputmode="${q.passo % 1 ? 'decimal' : 'numeric'}" autocomplete="off" enterkeyhint="next" value="${esc(valore)}" data-min="${q.min}" data-max="${q.max}" data-passo="${q.passo}" aria-describedby="${nid}-u ${nid}-a ${nid}-e">
+        <span class="numero__unita" id="${nid}-u">${esc(q.unita)}</span>
+        <button type="button" class="numero__btn" data-piu aria-label="Aumenta di ${fmt(q.passo)}">${icona('piu')}</button>
+      </div>
+      <p class="campo__aiuto" id="${nid}-a">Da ${fmt(q.min)} a ${fmt(q.max)}</p>${erroreHtml(nid)}
+    </div>`;
+  }
+
+  function passo3() {
+    const gruppi = S.lavori.map(id => {
+      const l = lavoro(id), d = S.dettagli[id] || {};
+      const campi = l.domande.map(q => {
+        const nid = `d-${id}-${q.id}`, nascosto = !visibile(l, q);
+        const dati = ` data-lavoro="${id}" data-domanda="${q.id}"`;
+        if (q.tipo === 'numero') return campoNumero(nid, q, d[q.id], dati, nascosto);
+        return `<fieldset class="segmenti"${nascosto ? ' hidden' : ''}${dati}><legend>${esc(q.etichetta)}</legend><div class="segmenti__opzioni">
+          ${q.opzioni.map(([v, t]) => `<label><input type="radio" name="${nid}" value="${v}"${d[q.id] === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
+        </div></fieldset>`;
+      }).join('');
+      return `<fieldset class="gruppo" id="g-${id}"><legend>${icona(id)}${esc(l.nome)}</legend>${campi}${erroreHtml('g-' + id)}</fieldset>`;
+    }).join('');
+    return testa('Qualche dettaglio', 'Abbiamo già scritto dei valori tipici: cambiali con le tue misure, anche approssimative.') + `<div class="passo-wiz__corpo">${gruppi}</div>`;
+  }
+
+  function passo4() {
+    return testa('Che finiture preferisci?', 'Le finiture cambiano il prezzo dei materiali e delle lavorazioni.')
+      + `<div class="passo-wiz__corpo"><fieldset class="scelte scelte--finiture" id="g-finitura"><legend class="vh">Livello di finiture</legend>
+        ${C.finiture.map(f => {
+          const b = `assets/img/finiture/${f.id}`;
+          return `<label class="scelta"><input type="radio" name="finitura" value="${f.id}"${S.finitura === f.id ? ' checked' : ''}>
+            <span class="scelta__corpo"><span class="scelta__foto"><img src="${b}-640.webp" srcset="${b}-640.webp 640w, ${b}-1280.webp 1280w" sizes="(min-width: 600px) 240px, 38vw" width="640" height="480" alt="" loading="lazy" style="object-position:${esc(f.pos || '50% 50%')}"></span>
+            <span class="scelta__testi">${f.id === 'medio' ? '<span class="scelta__tag">Consigliato</span>' : ''}<span class="scelta__nome">${esc(f.nome)}</span><span class="scelta__testo">${esc(f.testo)}</span></span>
+            <span class="scelta__segno">${segno}</span></span></label>`;
+        }).join('')}
+      </fieldset>${erroreHtml('g-finitura')}</div>`;
+  }
+
+  function passo5() {
+    return testa('Vuoi aggiungere qualcosa?', 'Servizi facoltativi: scegli quelli che ti interessano, oppure vai avanti.')
+      + `<div class="passo-wiz__corpo"><fieldset class="scelte scelte--lista" id="g-extra"><legend class="vh">Extra facoltativi</legend>
+        ${C.extra.map(x => {
+          const sel = S.extra.includes(x.id);
+          const q = x.quanti ? campoNumero(`q-${x.id}`, { etichetta: 'Quanti apparecchi?', unita: 'pezzi', min: x.quanti.min, max: x.quanti.max, passo: 1, predefinito: x.quanti.predefinito }, (S.quanti || {})[x.id] == null ? String(x.quanti.predefinito) : S.quanti[x.id], ` data-quanti="${x.id}"`, !sel) : '';
+          return `<div class="extra"><label class="scelta scelta--multi${x.quanti ? ' scelta--con-quanti' : ''}"><input type="checkbox" name="extra" value="${x.id}"${sel ? ' checked' : ''}>
+            <span class="scelta__corpo">${icona(x.id)}<span class="scelta__nome">${esc(x.nome)}</span><span class="scelta__testo">${esc(x.testo)}</span><span class="scelta__prezzo">${esc(x.prezzoTesto)}</span><span class="scelta__segno">${segno}</span></span></label>
+            ${q ? `<div class="extra-quanti"${sel ? '' : ' hidden'}>${q}</div>` : ''}</div>`;
+        }).join('')}
+      </fieldset></div>`;
+  }
+
+  function passo6() {
+    const altro = S.comune === 'altro';
+    return testa('Quando e dove?', 'Ci serve per organizzare il sopralluogo gratuito.')
+      + `<div class="passo-wiz__corpo">
+        <fieldset class="segmenti segmenti--colonna" id="g-tempi"><legend>Quando vorresti iniziare?</legend><div class="segmenti__opzioni">
+          ${C.tempistiche.map(([v, t]) => `<label><input type="radio" name="tempi" value="${v}"${S.tempi === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
+        </div>${erroreHtml('g-tempi')}</fieldset>
+        <div class="campo"><label class="campo__etichetta" for="comune">In quale comune si trova l'immobile?</label>
+          <select class="ingresso" id="comune" aria-describedby="comune-e"><option value="">Scegli il comune</option>
+            ${C.comuni.map(c => `<option${S.comune === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}<option value="altro"${altro ? ' selected' : ''}>Altro comune</option>
+          </select>${erroreHtml('comune')}</div>
+        <div class="campo" data-altro${altro ? '' : ' hidden'}><label class="campo__etichetta" for="comune-altro">Quale comune?</label>
+          <input class="ingresso" id="comune-altro" type="text" autocomplete="address-level2" maxlength="40" value="${esc(S.comuneAltro)}" aria-describedby="comune-altro-e">${erroreHtml('comune-altro')}</div>
+      </div>`;
+  }
+
+  function passo7() {
+    return testa('A chi mandiamo la stima?', 'Ci servono per richiamarti. Restano su questo telefono finché non decidi di inviarci la richiesta.')
+      + `<div class="passo-wiz__corpo">
+        <div class="campo"><label class="campo__etichetta" for="nome">Nome e cognome</label>
+          <input class="ingresso" id="nome" type="text" autocomplete="name" maxlength="${C.limiti.nome}" value="${esc(S.nome)}" aria-describedby="nome-e" enterkeyhint="next">${erroreHtml('nome')}</div>
+        <div class="campo"><label class="campo__etichetta" for="telefono">Telefono</label>
+          <input class="ingresso" id="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" value="${esc(S.telefono)}" aria-describedby="telefono-a telefono-e" enterkeyhint="next">
+          <p class="campo__aiuto" id="telefono-a">Cellulare o fisso, per esempio 333 123 4567.</p>${erroreHtml('telefono')}</div>
+        <fieldset class="segmenti"><legend>Come preferisci che ti contattiamo?</legend><div class="segmenti__opzioni">
+          <label><input type="radio" name="contatto" value="whatsapp"${S.contatto === 'whatsapp' ? ' checked' : ''}><span>${icona('wa')}WhatsApp</span></label>
+          <label><input type="radio" name="contatto" value="telefono"${S.contatto === 'telefono' ? ' checked' : ''}><span>${icona('tel')}Telefonata</span></label>
+        </div></fieldset>
+        <fieldset class="segmenti"><legend>In che fascia oraria ti richiamiamo?</legend><div class="segmenti__opzioni">
+          ${C.fasceRichiamo.map(([v, t]) => `<label><input type="radio" name="fascia" value="${v}"${S.fascia === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
+        </div></fieldset>
+        <p class="info-foto">${icona('foto')}<span>Potrai inviare foto e planimetria direttamente nella chat di WhatsApp.</span></p>
+        <div class="campo"><label class="campo__etichetta" for="note">Note <span class="testo-piccolo">(facoltative)</span></label>
+          <textarea class="ingresso" id="note" rows="4" maxlength="${C.limiti.note}" placeholder="Per esempio: secondo piano senza ascensore, vorrei iniziare dopo l'estate…" aria-describedby="note-c">${esc(S.note)}</textarea>
+          <p class="contatore" id="note-c"><span data-contatore>${S.note.length}</span>/${C.limiti.note}</p></div>
+        <p class="nota-privacy">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l'<a href="privacy.html">informativa privacy</a>.</p>
+      </div>`;
+  }
+
+  /* =======================================================================
+     RISULTATO
+     ======================================================================= */
+  function messaggio(R) {
+    const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome || '';
+    const r = [];
+    r.push(`*Richiesta di preventivo – ${C.impresa.nome}*`, '');
+    r.push(`*Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}*`);
+    if (R.durata) r.push(`Durata indicativa: ${R.durata.testo}`);
+    r.push('', `Nome: ${S.nome.trim()}`, `Telefono: ${S.telefono.trim()}`);
+    r.push(`Contatto preferito: ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}`);
+    r.push('', `Immobile: ${imm.toLowerCase()} a ${comuneScelto()}`, `Quando: ${testoDi(C.tempistiche, S.tempi).toLowerCase()}`, `Finiture: ${R.finitura.nome}`);
+    r.push('', '*Lavori*');
+    R.righe.forEach(x => r.push(`• ${x.nome}: ${x.dettaglio}${x.compreso ? ' – già compreso' : ` – ${fasciaTesto(x.fascia)}`}`));
+    if (R.extra.length) {
+      r.push('', '*Extra*');
+      R.extra.forEach(x => { const e = C.extra.find(y => y.id === x.id); r.push(`• ${x.nome}${e.aBagno || e.aPezzo ? ` (${x.dettaglio})` : ''} – ${fasciaTesto(x.fascia)}`); });
+    }
+    if (S.note.trim()) r.push('', `Note: ${S.note.trim().replace(/\s+/g, ' ')}`);
+    r.push('', 'Stima calcolata sul sito: il preventivo definitivo dopo il sopralluogo gratuito.');
+    return r.join('\n');
+  }
+
+  function risultato() {
+    const R = SL.calcola(S, C);
+    const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome || '';
+    const lunga = Math.max(migliaia(R.min).length, migliaia(R.max).length) > 6;
+    const tutte = [...R.righe, ...R.extra];
+    const maxCosto = Math.max(1, ...tutte.map(x => x.costo));
+    const voce = (x, extra) => `<li class="voce${extra ? ' voce--extra' : ''}">
+        <div class="voce__riga"><span class="voce__nome">${esc(x.nome)}</span>${x.compreso ? '<span class="voce__compreso">già compreso</span>' : `<span class="voce__prezzo">${fasciaTesto(x.fascia)}</span>`}</div>
+        <p class="voce__det">${esc(x.dettaglio)}${!extra && x.durata ? ` · ${esc(x.durata.testo)}` : ''}</p>
+        <div class="voce__barra" aria-hidden="true"><i data-r="${(x.costo / maxCosto).toFixed(4)}"></i></div></li>`;
+    const risposte = [
+      [1, 'Immobile', imm],
+      [2, 'Lavori', R.righe.map(x => x.nome).join(', ')],
+      [3, 'Dettagli', R.righe.map(x => `${x.nome}: ${x.dettaglio}`).join(' · ')],
+      [4, 'Finiture', R.finitura.nome],
+      [5, 'Extra', R.extra.length ? R.extra.map(x => x.nome).join(', ') : 'Nessuno'],
+      [6, 'Quando e dove', `${testoDi(C.tempistiche, S.tempi)} · ${comuneScelto()}`],
+      [7, 'I tuoi dati', `${S.nome.trim()} · ${S.telefono.trim()} · ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}${S.note.trim() ? ' · Note: ' + S.note.trim() : ''}`]
+    ];
+    return `<div class="risultato">
+      <div class="risultato__testa">${testa('La tua stima indicativa', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
+      <div class="fascia${lunga ? ' fascia--lunga' : ''}">
+        <p class="vh">Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}.</p>
+        <div class="fascia__etichette" aria-hidden="true"><span>da</span><span>a</span></div>
+        <div class="fascia__riga" aria-hidden="true"><span class="fascia__num" data-conta="${R.min}">${euro(R.min)}</span><span class="fascia__quota" data-quota></span><span class="fascia__num" data-conta="${R.max}">${euro(R.max)}</span></div>
+      </div>
+      <p class="fascia__sotto">${R.durata ? `<span>${icona('calendario')}Durata indicativa: <strong>${esc(R.durata.testo)}</strong></span>` : ''}<span>${icona('documento')}${R.righe.length === 1 ? '1 lavoro' : R.righe.length + ' lavori'}${R.extra.length ? ` + ${R.extra.length} extra` : ''}</span></p>
+      <p class="avviso">${icona('info')}<span>${esc(C.avviso)}</span></p>
+      <div class="risultato__azioni">
+        <a class="btn btn--wa btn--grande" data-invia href="${SL.linkWhatsApp(messaggio(R))}" target="_blank" rel="noopener">${icona('wa')}Invia la richiesta su WhatsApp</a>
+        <div class="risultato__secondarie">
+          <button type="button" class="btn-testo" data-stampa>${icona('stampa')}Scarica il riepilogo</button>
+          <button type="button" class="btn-testo" data-modifica>${icona('matita')}Modifica le risposte</button>
+        </div>
+      </div>
+      <div class="inviato" data-inviato role="status"></div>
+      <section class="dettaglio" aria-labelledby="det-titolo">
+        <h2 id="det-titolo">Dettaglio voce per voce</h2>
+        <p class="testo-piccolo">Ogni voce con la sua fascia di prezzo${R.righe.some(x => x.durata) ? ' e la durata indicativa' : ''}.</p>
+        <ul class="voci" role="list">${R.righe.map(x => voce(x, false)).join('')}</ul>
+        ${R.extra.length ? `<p class="voci__sotto">Extra</p><ul class="voci" role="list">${R.extra.map(x => voce(x, true)).join('')}</ul>` : ''}
+      </section>
+      <details class="risposte" data-risposte><summary>Le tue risposte ${icona('giu')}</summary>
+        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><dd><button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button></dd></div>`).join('')}</dl>
+      </details>
+    </div>`;
+  }
+
+  function animaRisultato() {
+    const barre = $$('.voce__barra i', form), quota = $('[data-quota]', form), num = $$('[data-conta]', form);
+    if (ridotto()) { barre.forEach(b => b.style.setProperty('--r', b.dataset.r)); return; }
+    quota.style.setProperty('--q', 0);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      quota.style.setProperty('--q', 1);
+      barre.forEach((b, i) => { b.style.transitionDelay = (250 + i * 90) + 'ms'; b.style.setProperty('--r', b.dataset.r); });
+    }));
+    const fine = num.map(x => +x.dataset.conta), t0 = performance.now(), dur = 1200;
+    const tick = t => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      num.forEach((x, i) => { x.textContent = euro(k < 1 ? Math.round(fine[i] * e / 100) * 100 : fine[i]); });
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* =======================================================================
+     DISEGNO, NAVIGAZIONE, RIEPILOGO LATERALE
+     ======================================================================= */
+  const PASSI = [null, passo1, passo2, passo3, passo4, passo5, passo6, passo7, risultato];
+  let osservaWa = null;
+
+  function disegna() {
+    const n = S.passo, fine = n === RISULTATO;
+    form.innerHTML = PASSI[n]();
+    // avanzamento
+    $('[data-avanz-testo]').innerHTML = fine ? '<strong>Stima pronta</strong>' : `Passo <strong>${n}</strong> di ${TOT} · ${NOMI[n - 1]}`;
+    $('[data-avanz-barra]').style.setProperty('--a', fine ? 1 : (n - 1) / TOT);
+    $('[data-avanz-tacche]').innerHTML = Array.from({ length: TOT + 1 }, (_, i) => `<i${i < n ? ' class="fatta"' : ''}></i>`).join('');
+    $('[data-ricomincia]').hidden = n === 1 && !S.lavori.length && !S.immobile;
+    // barra in basso
+    bIndietro.hidden = n === 1 || fine;
+    bAvanti.hidden = fine;
+    tAvanti.textContent = n === TOT ? 'Calcola la stima' : 'Avanti';
+    navWa.hidden = !fine;
+    nav.classList.toggle('wiz-nav--risultato', fine);
+    if (osservaWa) { osservaWa.disconnect(); osservaWa = null; }
+    nav.classList.remove('wiz-nav--nascosta');
+    if (fine) {
+      const inv = $('[data-invia]', form);
+      navWa.href = inv.href;
+      if ('IntersectionObserver' in window) {
+        osservaWa = new IntersectionObserver(v => { nav.classList.toggle('wiz-nav--nascosta', v[0].isIntersecting || v[0].boundingClientRect.top > 0); });
+        osservaWa.observe(inv);
+      }
+      animaRisultato();
+    }
+    $$('[data-pd]', form).forEach(SL.primaDopo);
+    disegnaLato();
+  }
+
+  function disegnaLato() {
+    if (!lato) return;
+    if (S.passo === RISULTATO) {
+      lato.innerHTML = `<h2>Cosa succede adesso</h2><ol class="lato__passi">
+        <li><strong>Invia la richiesta</strong> su WhatsApp: arriva già completa.</li>
+        <li><strong>Ti richiamiamo</strong> nella fascia oraria che hai scelto.</li>
+        <li><strong>Sopralluogo gratuito</strong> per prendere le misure.</li>
+        <li><strong>Preventivo definitivo</strong>, scritto voce per voce.</li></ol>
+        <p class="lato__nota">${icona('foto')}<span>Nella chat puoi mandarci foto e planimetria.</span></p>`;
+      return;
+    }
+    const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome;
+    const fin = (C.finiture.find(f => f.id === S.finitura) || {}).nome;
+    const righe = [
+      ['Immobile', imm, 1],
+      ['Lavori', S.lavori.map(id => lavoro(id).nome).join(', '), 2],
+      ['Finiture', S.massimo >= 4 ? fin : '', 4],
+      ['Extra', S.massimo >= 5 ? (S.extra.length ? S.extra.map(id => C.extra.find(e => e.id === id).nome).join(', ') : (S.massimo > 5 ? 'Nessuno' : '')) : '', 5],
+      ['Quando', testoDi(C.tempistiche, S.tempi), 6],
+      ['Comune', comuneScelto(), 6]
+    ];
+    lato.innerHTML = `<h2>Le tue scelte</h2><dl>${righe.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? '' : ' class="vuoto"'}>${v ? esc(v) : 'Da scegliere'}</dd></div>`).join('')}</dl>
+      <p class="lato__nota">${icona('info')}<span>Le risposte restano salvate su questo dispositivo: puoi chiudere e riprendere quando vuoi.</span></p>`;
+  }
+
+  let animando = false;
+  function vai(n, dir) {
+    if (animando || n < 1 || n > RISULTATO) return;
+    const cambia = () => {
+      S.passo = n;
+      S.massimo = Math.max(S.massimo || 1, n);
+      salva();
+      disegna();
+      window.scrollTo(0, 0);
+      const t = $('[data-titolo]', form);
+      if (t) t.focus({ preventScroll: true });
+      annuncia(n === RISULTATO ? 'Stima pronta.' : `Passo ${n} di ${TOT}: ${NOMI[n - 1]}.`);
+    };
+    if (ridotto() || !form.animate) { cambia(); return; }
+    animando = true;
+    const via = form.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translate3d(${-dir * 28}px,0,0)` }], { duration: 160, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    const dentro = () => {
+      cambia();
+      const a = form.animate([{ opacity: 0, transform: `translate3d(${dir * 28}px,0,0)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+      via.cancel();
+      const libera = () => { animando = false; };
+      a.finished.then(libera, libera);
+      setTimeout(libera, 600);
+    };
+    via.finished.then(dentro, dentro);
+  }
+
+  function avanti() {
+    if (S.passo >= RISULTATO) return;
+    const e = controlla(S.passo);
+    if (e.length) { mostraErrori(e); return; }
+    vai(S.passo + 1, 1);
+  }
+  function indietro() { if (S.passo > 1) vai(S.passo - 1, -1); }
+
+  bAvanti.addEventListener('click', avanti);
+  bIndietro.addEventListener('click', indietro);
+  form.addEventListener('submit', e => { e.preventDefault(); avanti(); });
+
+  /* ---------- Risposte: ogni modifica si salva subito ---------- */
+  function aggiornaNumero(input, delta) {
+    const min = +input.dataset.min, max = +input.dataset.max, p = +input.dataset.passo;
+    let v = numero(input.value);
+    if (isNaN(v)) v = delta > 0 ? min - p : max + p;
+    v = Math.round((v + delta * p) / p) * p;
+    v = Math.min(max, Math.max(min, v));
+    input.value = fmt(+v.toFixed(2));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  form.addEventListener('click', e => {
+    const b = e.target.closest('[data-meno], [data-piu]');
+    if (b) { aggiornaNumero(b.parentElement.querySelector('input'), b.hasAttribute('data-piu') ? 1 : -1); return; }
+    if (e.target.closest('[data-stampa]')) { stampa(); return; }
+    if (e.target.closest('[data-modifica]')) { vai(1, -1); return; }
+    const v = e.target.closest('[data-vai]');
+    if (v) { vai(+v.dataset.vai, -1); return; }
+    if (e.target.closest('[data-copia]')) { copia(); return; }
+    if (e.target.closest('[data-invia]')) inviato();
+  });
+
+  form.addEventListener('keydown', e => {
+    const i = e.target;
+    if (i.matches('.numero input') && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); aggiornaNumero(i, e.key === 'ArrowUp' ? 1 : -1); }
+    // Invio sulla tastiera: passa al campo successivo; sull'ultimo chiude la tastiera e va avanti
+    if (e.key === 'Enter' && i.matches('input[type="text"], input[type="tel"]')) {
+      e.preventDefault();
+      const campi = $$('input[type="text"], input[type="tel"]', form).filter(x => x.offsetParent && !x.disabled);
+      const k = campi.indexOf(i);
+      if (k > -1 && k < campi.length - 1) campi[k + 1].focus();
+      else { i.blur(); avanti(); }
+    }
+  });
+
+  form.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'immobile') { S.immobile = t.value; togliErrore('g-immobile'); }
+    else if (t.name === 'lavori') {
+      const id = t.value;
+      if (t.checked) {
+        if (lavoro(id).esclusivo) S.lavori = [id]; else if (!S.lavori.includes(id)) S.lavori.push(id);
+        inizializza(id);
+      } else S.lavori = S.lavori.filter(x => x !== id);
+      S.lavori = C.lavori.filter(l => S.lavori.includes(l.id)).map(l => l.id); // ordine del listino
+      const completa = S.lavori.includes('completa');
+      $$('input[name="lavori"]', form).forEach(c => {
+        if (lavoro(c.value).esclusivo) return;
+        c.disabled = completa;
+        c.checked = !completa && S.lavori.includes(c.value);
+      });
+      togliErrore('g-lavori');
+    }
+    else if (t.closest('.segmenti[data-lavoro]')) {
+      const f = t.closest('.segmenti[data-lavoro]'), id = f.dataset.lavoro;
+      S.dettagli[id][f.dataset.domanda] = t.value;
+      const l = lavoro(id);
+      $$(`[data-lavoro="${id}"]`, form).forEach(el => { const q = l.domande.find(x => x.id === el.dataset.domanda); if (q && q.se) el.hidden = !visibile(l, q); });
+      togliErrore('g-' + id);
+    }
+    else if (t.name === 'finitura') { S.finitura = t.value; togliErrore('g-finitura'); }
+    else if (t.name === 'extra') {
+      S.extra = t.checked ? C.extra.filter(x => x.id === t.value || S.extra.includes(x.id)).map(x => x.id) : S.extra.filter(x => x !== t.value);
+      const box = t.closest('.extra').querySelector('.extra-quanti');
+      if (box) { box.hidden = !t.checked; box.querySelector('.campo').hidden = !t.checked; }
+    }
+    else if (t.name === 'tempi') { S.tempi = t.value; togliErrore('g-tempi'); }
+    else if (t.id === 'comune') {
+      S.comune = t.value;
+      const a = $('[data-altro]', form); a.hidden = t.value !== 'altro';
+      togliErrore('comune');
+    }
+    else if (t.name === 'contatto') S.contatto = t.value;
+    else if (t.name === 'fascia') S.fascia = t.value;
+    else return;
+    salva();
+    disegnaLato();
+  });
+
+  form.addEventListener('input', e => {
+    const t = e.target;
+    const c = t.closest('.campo[data-lavoro]');
+    if (c) { S.dettagli[c.dataset.lavoro][c.dataset.domanda] = t.value; togliErrore(t.id); togliErrore('g-' + c.dataset.lavoro); }
+    else if (t.closest('[data-quanti]')) { S.quanti = S.quanti || {}; S.quanti[t.closest('[data-quanti]').dataset.quanti] = t.value; togliErrore(t.id); }
+    else if (t.id === 'comune-altro') { S.comuneAltro = t.value; togliErrore(t.id); }
+    else if (t.id === 'nome') { S.nome = t.value; togliErrore(t.id); }
+    else if (t.id === 'telefono') { S.telefono = t.value; togliErrore(t.id); }
+    else if (t.id === 'note') { S.note = t.value; const k = $('[data-contatore]', form); if (k) k.textContent = t.value.length; }
+    else return;
+    salva();
+    if (t.id === 'comune-altro') disegnaLato();
+  });
+
+  /* ---------- Tastiera aperta sul telefono: la barra in basso si fa da parte ---------- */
+  const touch = window.matchMedia('(pointer: coarse)');
+  form.addEventListener('focusin', e => { if (touch.matches && e.target.matches('input[type="text"], input[type="tel"], textarea')) nav.classList.add('wiz-nav--via'); });
+  form.addEventListener('focusout', () => { setTimeout(() => { if (!form.contains(document.activeElement) || !document.activeElement.matches('input[type="text"], input[type="tel"], textarea')) nav.classList.remove('wiz-nav--via'); }, 80); });
+
+  /* ---------- Risultato: invio, copia, stampa ---------- */
+  function inviato() {
+    const box = $('[data-inviato]', form);
+    if (!box) return;
+    box.innerHTML = `<p><strong>Si è aperta la chat di WhatsApp con la richiesta già scritta.</strong> Premi Invia per mandarcela, e aggiungi pure foto e planimetria.</p>
+      <p>WhatsApp non si è aperto? <button type="button" class="btn-testo" data-copia>${icona('copia')}Copia il testo della richiesta</button></p>`;
+    box.classList.add('visibile');
+  }
+  function copia() {
+    const t = messaggio(SL.calcola(S, C));
+    const fatto = ok => { const b = $('[data-copia]', form); if (b) b.lastChild.textContent = ok ? 'Testo copiato' : 'Copia non riuscita'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => fatto(true), () => fatto(vecchiaCopia(t)));
+    else fatto(vecchiaCopia(t));
+  }
+  function vecchiaCopia(t) {
+    const a = document.createElement('textarea');
+    a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    a.remove(); return ok;
+  }
+  function stampa() {
+    const d = $('[data-stampa-data]');
+    if (d) d.textContent = 'Stampato il ' + new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    window.print();
+  }
+  let eraAperto = false;
+  window.addEventListener('beforeprint', () => {
+    const r = $('[data-risposte]', form); if (r) { eraAperto = r.open; r.open = true; }
+    $$('.voce__barra i', form).forEach(b => b.style.setProperty('--r', b.dataset.r));
+    const a = $('[data-avviso-stampa]'); if (a) a.textContent = C.avviso;
+  });
+  window.addEventListener('afterprint', () => { const r = $('[data-risposte]', form); if (r) r.open = eraAperto; });
+
+  /* ---------- Ricomincia ---------- */
+  const bRic = $('[data-ricomincia]');
+  bRic.addEventListener('click', () => { if (dlg && dlg.showModal) dlg.showModal(); else if (window.confirm('Ricominciare da capo?')) ricomincia(); });
+  if (dlg) {
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-chiudi]')) dlg.close(); if (e.target.closest('[data-conferma]')) { dlg.close(); ricomincia(); } });
+  }
+  function ricomincia() { S = vuoto(); avvisoPre = ''; salva(); vai(1, -1); }
+
+  disegna();
+})();
