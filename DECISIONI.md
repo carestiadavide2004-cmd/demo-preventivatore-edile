@@ -80,3 +80,24 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 
 ## Numero di telefono e WhatsApp (aggiornamento)
 - Telefono e WhatsApp usano il numero vero 324 080 6426 (config.js: `telefono`, `telefonoLink`, `whatsapp`) al posto dei numeri finti.
+
+---
+
+# Versione "lusso" (richiesta in BRIEF-LUSSO.md, 30/11/2026)
+
+## Organizzazione
+- La richiesta è salvata parola per parola in BRIEF-LUSSO.md. Il diario del lavoro è PROGRESSO.md **in questa cartella** (la richiesta dice di lavorare solo qui, quindi non tocco il PROGRESSO.md comune in "demo servizi").
+
+## Caratteri
+- Titoli: **Bodoni Moda** (Didone italiana, variabile con dimensione ottica): non è usato in nessun'altra demo (Fiammalenta usa Fraunces, Ottone usa Instrument Serif). Testi: **Jost**, della stessa fonderia, pulito e leggero. Tutti e due in fonts/ (licenza SIL OFL), sottoinsieme latino.
+
+## Animazioni "livello alto"
+- La skill per il livello 3 usa GSAP + ScrollTrigger + Lenis da CDN. Il brief vieta richieste esterne al caricamento, quindi **GSAP 3.15.1, ScrollTrigger e SplitText sono scaricati nel sito** (js/vendor/, licenza GSAP gratuita "Standard No Charge").
+- **Niente Lenis**: lo scorrimento "morbido" sostituisce quello del telefono e le regole vietano lo scroll-jacking. Lo scorrimento resta nativo.
+- GSAP si carica solo nella home e nella pagina Lavori; il preventivatore usa solo CSS e poche righe di JavaScript (è una pagina con moduli: deve essere leggerissima).
+
+## Foto
+- Rifatte quasi tutte, scelte tra decine di candidate guardandole una per una: interni con marmo, noce, travertino, luce calda. Scartate le cucine "americane", i soggiorni da agenzia immobiliare e i rendering finti.
+- Apertura: la stessa casa fotografata in orizzontale (computer) e in verticale (telefono), così il taglio è sempre giusto.
+- Le foto "prima" dei lavori restano quelle di prima (case vere da ristrutturare); le foto "dopo" sono nuove, tutte di pregio.
+- Le foto dei servizi si mostrano al massimo a ~640px di larghezza, quindi usano le misure 640 e 1280.

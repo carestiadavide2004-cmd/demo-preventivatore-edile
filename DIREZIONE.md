@@ -1,45 +1,49 @@
-# Direzione artistica — Squadra & Livella (impresa di ristrutturazioni, Pescara)
+# Direzione artistica — Squadra & Livella · versione "lusso"
 
 ## In una frase
-**Disegno tecnico su calce**: pareti chiare, luce del giorno, linee di quota come in un progetto, un solo giallo "livella" per le azioni. Deve comunicare precisione, pulizia e costi chiari.
+**Rivista di architettura**: avorio e travertino, grafite profonda, un filo d'ottone spazzolato. Titoli Bodoni enormi, foto grandi a tutto campo, numeri di sezione ("01 —") e linee sottilissime. Il movimento è lento e preciso, come una porta di pregio che si chiude bene.
 
-## Carattere
-- **Archivo** (variabile, scaricato in fonts/: larghezza 62–125, peso 100–900). Una sola famiglia, usata in tre modi:
-  - Titoli: larghezza 115–125, peso 640, interlinea 0,98–1,05, spaziatura −0,015em.
-  - Etichette e numeri tecnici: larghezza 80, maiuscolo, peso 620, spaziatura 0,12em.
-  - Testo: larghezza 100, peso 400, 17px, interlinea 1,6. Cifre tabellari per prezzi e misure.
+## Caratteri (in fonts/, woff2, font-display: swap)
+- **Bodoni Moda** (variabile: peso 400–900, dimensione ottica 6–96, più il corsivo) per i titoli. Didone italiana, alto contrasto: lusso da rivista. Peso 400–500, interlinea 0,98–1,05, spaziatura −0,02em sui titoli grandi. Il **corsivo** solo per una parola d'accento per titolo ("Spazi che *durano* nel tempo").
+- **Jost** (variabile, peso 100–900) per i testi: 400 a 17px (interlinea 1,65), 300 per le introduzioni grandi, 500 maiuscolo con spaziatura 0,2em per le etichette (12–13px). Stessa fonderia del Bodoni Moda: stanno bene insieme.
+- Mai altri caratteri. Numeri dei prezzi con cifre tabellari.
 
 ## Palette (contrasto WCAG AA verificato)
 | Nome | Hex | Uso |
 |---|---|---|
-| Calce | #F4F2ED | fondo principale |
-| Carta | #FFFFFF | schede, campi |
-| Inchiostro | #16191C | testo (16:1 su calce) |
-| Grafite | #4F575E | testo secondario (6,5:1 su calce) |
-| Ardesia | #1F2A30 | sezioni scure, barra in basso |
-| Giallo livella | #F2C230 | pulsante principale e bolla del logo, sempre con testo inchiostro (10,5:1) |
-| Ocra | #7A5A00 | piccoli testi d'accento su calce (5,7:1) |
-| Linea | #D9D4CA | linee sottili e quote |
-| Verde WhatsApp | #1E7A4C | pulsante WhatsApp, testo bianco (5,3:1) |
-| Errore | #B3261E | messaggi di errore |
+| Avorio | #F4EFE7 | fondo principale |
+| Travertino | #E9E0D2 | sezioni alternate, schede |
+| Pietra | #CFC4B3 | linee e bordi (solo decorazione, mai testo) |
+| Grafite | #1D1C1A | testo (14,9:1 su avorio), sezioni scure |
+| Grafite chiara | #5B554D | testo secondario (6,4:1 su avorio) |
+| Ottone | #B08D57 | pulsante principale (testo grafite 5,5:1), linee, dettagli; su fondo scuro anche testo (5,5:1). **Mai testo su fondo chiaro** |
+| Bronzo | #73582F | piccoli testi d'accento su fondo chiaro (5,8:1 su avorio, 5,1:1 su travertino) |
+| Nebbia | #B9B0A3 | testo secondario su grafite (7,9:1) |
+| Verde WhatsApp | #1E7A4C | solo il pulsante WhatsApp, testo bianco (5,3:1) |
 
-## Forme e spazi
-- Angoli quasi vivi: raggio 6px su schede e pulsanti (rigore da cantiere). Foto con raggio 4px.
-- Griglia a 12 colonne su computer, margini laterali clamp(20px, 5vw, 56px), sezioni clamp(80px, 11vw, 144px).
-- Molto spazio bianco, linee sottili da 1px color Linea.
+## Impaginazione
+- Griglia a 12 colonne sul computer, margini laterali clamp(20px, 5.5vw, 88px), sezioni clamp(96px, 14vw, 200px).
+- Numero di sezione in ogni testata: "01 — Servizi" in Jost maiuscolo, con una linea sottile (1px Pietra) che si disegna.
+- Titoli enormi (fino a 9rem sul computer), foto grandi che sbordano, tanto spazio vuoto.
+- Angoli vivi (raggio 0) su foto e pulsanti; l'unico raggio è quello della cornice della foto d'apertura mentre si chiude.
+- Linee da 1px, mai ombre pesanti.
 
 ## Firma visiva
-- **Linee di quota**: titoli di sezione con una quota tecnica (|—— 01 ——|), e la fascia di prezzo del risultato disegnata come una quota tra due tacche ("da 7.900 € |———| a 10.800 €").
-- **Logo**: "Squadra & Livella" in Archivo largo, con la fiala della livella (rettangolo arrotondato con la bolla gialla al centro).
+- **La casa che ruota** in "Come lavoriamo": un plastico 3D in CSS che fa un giro completo (72° a passo) e passa da vecchia a nuova.
+- **Il cantiere animato** nel preventivatore: illustrazioni isometriche SVG della stanza che avanzano a ogni risposta.
+- Logo: "Squadra & Livella" in Bodoni maiuscoletto spaziato, con la "&" in corsivo d'ottone.
 
-## Movimento (livello 1–2)
-- Solo transform, opacity e clip-path. Entrate con opacità + 16px di spostamento (600 ms, ease-out).
-- Foto che si scoprono dal basso (clip-path) nella sezione servizi.
-- Linea dei 5 passi che si disegna allo scorrimento (scaleY legata alla posizione, nessuno scroll-jacking).
-- Numero della fascia di prezzo che sale; barre del dettaglio che crescono (scaleX).
-- Con prefers-reduced-motion: tutto fermo e già visibile.
+## Movimento (livello 3: GSAP + ScrollTrigger + SplitText scaricati nel sito)
+- Solo transform, opacity e clip-path. Nessuno scroll-jacking (niente Lenis, lo scorrimento resta quello del telefono).
+- Apertura: logo e una linea che si disegna, 1,1 s, solo alla prima visita della sessione.
+- Titoli che salgono riga per riga dietro una maschera (0,9–1,1 s, sfalsati di 0,08 s).
+- Foto che si rivelano a tendina (clip-path dal basso) con un ritorno di scala da 1,15 a 1.
+- Fondo che cambia colore con una dissolvenza di 0,9 s (avorio → grafite → travertino) quando cambia sezione.
+- Sul computer: cursore discreto (cerchio di 10px che diventa 64px su link e foto) e pulsanti principali magnetici. Disattivati su touch.
+- Con prefers-reduced-motion: niente movimento, tutto subito visibile; la casa diventa 5 immagini fisse.
 
 ## Regole da non violare
-- Il giallo solo per l'azione principale (Calcola il preventivo / Avanti) e per la bolla: mai per i testi su fondo chiaro.
-- Nessun numero inventato (anni, lavori fatti, clienti). Prima/dopo sempre con l'etichetta "Immagini dimostrative".
-- Niente bonus edilizi o detrazioni, da nessuna parte.
+- L'ottone si usa poco: pulsante principale, linee, dettagli. Mai due accenti.
+- Nessun numero inventato (anni, cantieri, clienti). Prima/dopo sempre "Immagini dimostrative".
+- Niente bonus, detrazioni o agevolazioni, da nessuna parte.
+- Foto solo calde e di pregio (marmo, legno, pietra, luce calda). Niente che sembri economico.
