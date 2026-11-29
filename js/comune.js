@@ -36,6 +36,7 @@
     $$('[data-testo]').forEach(el => { const v = C.testi && C.testi[el.getAttribute('data-testo')]; if (v) el.textContent = v; });
     $$('[data-tel]').forEach(el => { el.href = 'tel:' + C.impresa.telefonoLink; });
     $$('[data-mail]').forEach(el => { el.href = 'mailto:' + C.impresa.email; });
+    $$('[data-mail-privacy]').forEach(el => { el.href = 'mailto:' + C.legale.emailPrivacy; el.textContent = C.legale.emailPrivacy; });
     $$('[data-wa]').forEach(el => {
       if (el.hasAttribute('data-wa-fisso')) return;
       el.href = SL.linkWhatsApp(el.getAttribute('data-wa') || (C.testi && C.testi.messaggioWhatsApp) || 'Buongiorno');

@@ -282,5 +282,9 @@ window.CONFIG = {
   limiti: { nome: 60, note: 300 },
 
   /* Avviso sotto la fascia di prezzo */
-  avviso: 'Stima indicativa basata su prezzi medi. Il preventivo definitivo viene fatto dopo il sopralluogo gratuito.'
+  avviso: 'Stima indicativa basata su prezzi medi. Il preventivo definitivo viene fatto dopo il sopralluogo gratuito.',
+
+  /* Nota sui prezzi, accanto alla stima e nel messaggio WhatsApp.
+     I prezzi del listino qui sopra sono IVA esclusa: se l'impresa li scrive IVA inclusa, cambiare in 'IVA inclusa'. */
+  notaIva: 'IVA esclusa'
 };

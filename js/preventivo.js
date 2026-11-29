@@ -279,7 +279,7 @@
     const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome || '';
     const r = [];
     r.push(`*Richiesta di preventivo – ${C.impresa.nome}*`, '');
-    r.push(`*Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}*`);
+    r.push(`*Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}*${C.notaIva ? ` (${C.notaIva})` : ''}`);
     if (R.durata) r.push(`Durata indicativa: ${R.durata.testo}`);
     r.push('', `Nome: ${S.nome.trim()}`, `Telefono: ${S.telefono.trim()}`);
     r.push(`Contatto preferito: ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}`);
@@ -317,11 +317,11 @@
     return `<div class="risultato">
       <div class="risultato__testa">${testa('La tua stima indicativa', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
       <div class="fascia${lunga ? ' fascia--lunga' : ''}">
-        <p class="vh">Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}.</p>
+        <p class="vh">Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}${C.notaIva ? ', ' + esc(C.notaIva) : ''}.</p>
         <div class="fascia__etichette" aria-hidden="true"><span>da</span><span>a</span></div>
         <div class="fascia__riga" aria-hidden="true"><span class="fascia__num" data-conta="${R.min}">${euro(R.min)}</span><span class="fascia__quota" data-quota></span><span class="fascia__num" data-conta="${R.max}">${euro(R.max)}</span></div>
       </div>
-      <p class="fascia__sotto">${R.durata ? `<span>${icona('calendario')}Durata indicativa: <strong>${esc(R.durata.testo)}</strong></span>` : ''}<span>${icona('documento')}${R.righe.length === 1 ? '1 lavoro' : R.righe.length + ' lavori'}${R.extra.length ? ` + ${R.extra.length} extra` : ''}</span></p>
+      <p class="fascia__sotto">${R.durata ? `<span>${icona('calendario')}Durata indicativa: <strong>${esc(R.durata.testo)}</strong></span>` : ''}<span>${icona('documento')}${R.righe.length === 1 ? '1 lavoro' : R.righe.length + ' lavori'}${R.extra.length ? ` + ${R.extra.length} extra` : ''}</span>${C.notaIva ? `<span>${icona('info')}Prezzi ${esc(C.notaIva)}</span>` : ''}</p>
       <p class="avviso">${icona('info')}<span>${esc(C.avviso)}</span></p>
       <div class="risultato__azioni">
         <a class="btn btn--wa btn--grande" data-invia href="${SL.linkWhatsApp(messaggio(R))}" target="_blank" rel="noopener">${icona('wa')}Invia la richiesta su WhatsApp</a>

@@ -50,3 +50,30 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Prezzi "a corpo" per bagno e cucina (una parte fissa + al m² o al metro) perché un bagno piccolo costa comunque molto (sanitari, impianti, demolizione): è come ragionano le imprese vere.
 - Fascia ±15% e arrotondamento "verso l'esterno": la stima non promette mai meno di quanto è stato calcolato.
 - Niente IVA nel calcolo e niente bonus, detrazioni o agevolazioni da nessuna parte (come chiede il brief). La pagina dice che il prezzo definitivo arriva dopo il sopralluogo gratuito.
+
+## Regole in conflitto (brief della notte contro regole generali)
+- Credito dell'autore: le regole generali chiedono "Sito realizzato da…", il brief lo vieta. Vince il brief: nessun credito.
+- GSAP da cdnjs: il brief vieta richieste esterne al caricamento. Animazioni scritte a mano (IntersectionObserver e Web Animations), solo transform, opacity e clip-path, con prefers-reduced-motion rispettato.
+- Foto: le regole generali dicono due misure, il brief 640/1280/1920. Vince il brief: tre misure.
+
+## Home
+- Telefono: foto in alto e testo sotto, così il titolo non copre mai l'ambiente. Computer: testo a sinistra e foto a destra.
+- La barra fissa del telefono compare dopo i pulsanti dell'apertura. Lo spazio per la barra sta dentro il footer: sotto la barra si vede il fondo scuro, non una striscia chiara.
+- Niente social: l'impresa di fantasia non ha profili (config.social vuoto).
+
+## Preventivatore
+- I link dei servizi (preventivo.html?lavori=bagno) iniziano una stima nuova con quel lavoro già scelto, ma tengono nome e telefono se erano già scritti.
+- Livello Medio già scelto e segnato "Consigliato" (è il più comune).
+- Il tipo di immobile non cambia il prezzo (coefficiente 1 in config.js): serve all'impresa come informazione. Si può cambiare in config.
+- Sul telefono, mentre si scrive in un campo, la barra Avanti/Indietro si nasconde (con la tastiera aperta coprirebbe il campo). Il tasto Invio della tastiera passa al campo successivo e sull'ultimo va avanti.
+- Sul risultato la barra in basso diventa "Invia la richiesta su WhatsApp" e compare solo quando il pulsante grande non si vede.
+- Prezzi IVA esclusa, scritto accanto alla stima e nel messaggio (config.notaIva). Nessuna aliquota agevolata, bonus o detrazione.
+
+## Lavori
+- Il filtro resta nell'indirizzo (lavori.html?tipo=bagni): ricaricando o condividendo il link si vede lo stesso filtro.
+- Foto a tutto schermo: frecce e contatore sotto la foto, non sopra, così la foto non è mai coperta. Scorrere col dito cambia lavoro, toccare la foto passa da prima a dopo, dopo l'ultimo lavoro si torna al primo.
+
+## Privacy e pagine tecniche
+- Conservazione scritta nella privacy: al massimo 12 mesi per le richieste che non diventano un lavoro, 10 anni per i documenti dei lavori (obblighi fiscali). Da confermare con l'impresa vera.
+- Nessun cookie, quindi nessun banner. Il preventivatore usa solo localStorage, necessario al servizio richiesto.
+- 404.html usa base href "/demo-preventivatore-edile/" perché GitHub Pages la mostra a qualsiasi indirizzo sbagliato.
