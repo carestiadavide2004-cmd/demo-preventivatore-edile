@@ -8,9 +8,12 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const ridotto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const icona = (nome, classe) => `<svg class="ic${classe ? ' ' + classe : ''}" aria-hidden="true"><use href="img/icone.svg#i-${nome}"/></svg>`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  Object.assign(SL, { $, $$, ridotto, icona, esc });
+  // testo con *parola* in corsivo (titoli dal config)
+  const ricco = s => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  Object.assign(SL, { $, $$, ridotto, mouse, icona, esc, ricco });
 
   /* ---------- Salvataggio locale (sempre dentro try/catch) ---------- */
   SL.leggi = function (chiave) { try { const v = localStorage.getItem(chiave); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
@@ -27,13 +30,14 @@
   });
   SL.alCambioLarghezza = f => alCambioLarghezza.push(f);
 
-  /* ---------- Link ---------- */
+  /* ---------- Link e testi dal config ---------- */
   SL.linkWhatsApp = testo => 'https://wa.me/' + C.impresa.whatsapp + '?text=' + encodeURIComponent(testo);
   function valore(percorso) { return percorso.split('.').reduce((o, k) => (o == null ? o : o[k]), C); }
 
   function riempi() {
     $$('[data-cfg]').forEach(el => { const v = valore(el.getAttribute('data-cfg')); if (v) el.textContent = v; });
     $$('[data-testo]').forEach(el => { const v = C.testi && C.testi[el.getAttribute('data-testo')]; if (v) el.textContent = v; });
+    $$('[data-testo-ricco]').forEach(el => { const v = C.testi && C.testi[el.getAttribute('data-testo-ricco')]; if (v) el.innerHTML = ricco(v); });
     $$('[data-tel]').forEach(el => { el.href = 'tel:' + C.impresa.telefonoLink; });
     $$('[data-mail]').forEach(el => { el.href = 'mailto:' + C.impresa.email; });
     $$('[data-mail-privacy]').forEach(el => { el.href = 'mailto:' + C.legale.emailPrivacy; el.textContent = C.legale.emailPrivacy; });
@@ -44,8 +48,6 @@
     const l = C.legale;
     $$('[data-legale]').forEach(el => { el.textContent = `${l.ragioneSociale} – P.IVA ${l.piva} – ${l.sede}`; });
     $$('[data-mappa-link]').forEach(el => { el.href = C.impresa.mappaLink; });
-    const punti = $('[data-hero-punti]');
-    if (punti && C.testi && C.testi.heroPunti) punti.innerHTML = C.testi.heroPunti.map(p => `<li>${icona('check')}${esc(p)}</li>`).join('');
   }
 
   /* ---------- Orari e "Aperto ora" ---------- */
@@ -92,24 +94,63 @@
     setInterval(aggiorna, 60000);
   }
 
-  /* ---------- Testata e menu del telefono ---------- */
+  /* ---------- Testata: sparisce scendendo, ricompare risalendo ---------- */
   function testata() {
     const t = $('[data-testata]');
-    if (t) {
-      let attesa = false;
-      const su = () => { t.classList.toggle('scorsa', window.scrollY > 8); attesa = false; };
-      window.addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(su); } }, { passive: true });
-      su();
+    if (!t) return;
+    const h = document.documentElement;
+    const hero = $('[data-hero]');
+    const menu = $('#menu');
+    let fineHero = 0, ultimo = window.scrollY, attesa = false;
+    const misura = () => { fineHero = hero ? hero.offsetHeight - t.offsetHeight : 0; };
+    const aggiorna = () => {
+      attesa = false;
+      const y = window.scrollY;
+      t.classList.toggle('scorsa', y > 10);
+      if (hero) t.classList.toggle('su-foto', y < fineHero);
+      if (y > ultimo + 4 && y > 180 && !(menu && menu.open) && !t.contains(document.activeElement)) t.classList.add('via');
+      else if (y < ultimo - 4 || y < 180) t.classList.remove('via');
+      ultimo = y;
+    };
+    misura();
+    SL.alCambioLarghezza(() => { misura(); aggiorna(); });
+    window.addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
+    t.addEventListener('focusin', () => t.classList.remove('via'));
+    aggiorna();
+
+    // colore della testata: quello della sezione che le passa sotto
+    h.dataset.tema = 'chiaro';
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(voci => {
+        voci.forEach(v => { if (v.isIntersecting) h.dataset.tema = v.target.getAttribute('data-fondo') === 'grafite' ? 'scuro' : 'chiaro'; });
+      }, { rootMargin: '0px 0px -94% 0px' });
+      $$('[data-fondo]').forEach(s => io.observe(s));
     }
-    const menu = $('#menu-mobile');
+
     const apri = $('[data-apri-menu]');
     if (menu && apri && menu.showModal) {
-      apri.addEventListener('click', () => { menu.showModal(); });
-      menu.addEventListener('click', e => {
-        if (e.target === menu || e.target.closest('[data-chiudi]') || e.target.closest('nav a')) menu.close();
-      });
+      apri.addEventListener('click', () => { t.classList.remove('via'); menu.showModal(); });
+      menu.addEventListener('click', e => { if (e.target === menu || e.target.closest('[data-chiudi]')) menu.close(); });
       menu.addEventListener('close', () => apri.focus({ preventScroll: true }));
     }
+  }
+
+  /* ---------- Collegamenti interni: scorrimento morbido (mai bloccato) ---------- */
+  function ancore() {
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented) return;
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const dest = id && document.getElementById(id);
+      if (!dest) return;
+      e.preventDefault();
+      const menu = $('#menu');
+      if (menu && menu.open) menu.close();
+      dest.scrollIntoView({ behavior: ridotto() ? 'auto' : 'smooth', block: 'start' });
+      if (!dest.hasAttribute('tabindex')) dest.setAttribute('tabindex', '-1');
+      dest.focus({ preventScroll: true });
+      try { history.pushState(null, '', '#' + id); } catch (x) { /* niente */ }
+    });
   }
 
   /* ---------- Barra fissa del telefono: compare dopo i pulsanti dell'apertura ---------- */
@@ -125,7 +166,59 @@
     }).observe(ancora);
   }
 
-  /* ---------- Comparsa allo scorrimento ---------- */
+  /* ---------- Cursore (solo computer con mouse, mai su moduli) ---------- */
+  function cursore() {
+    if (ridotto() || !mouse() || document.body.hasAttribute('data-senza-cursore')) return;
+    const h = document.documentElement;
+    const punto = document.createElement('div');
+    const anello = document.createElement('div');
+    punto.className = 'cursore-punto'; punto.innerHTML = '<i></i>';
+    anello.className = 'cursore-anello'; anello.innerHTML = '<i><b></b></i>';
+    punto.setAttribute('aria-hidden', 'true'); anello.setAttribute('aria-hidden', 'true');
+    document.body.append(punto, anello);
+    const scritta = anello.querySelector('b');
+    let x = -100, y = -100, ax = -100, ay = -100, attivo = false, corre = false;
+    const giro = () => {
+      ax += (x - ax) * .18; ay += (y - ay) * .18;
+      anello.style.transform = `translate3d(${ax.toFixed(1)}px,${ay.toFixed(1)}px,0)`;
+      if (Math.abs(x - ax) > .2 || Math.abs(y - ay) > .2) requestAnimationFrame(giro); else corre = false;
+    };
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (!attivo) { attivo = true; ax = x; ay = y; h.classList.add('cursore-attivo'); }
+      punto.style.transform = `translate3d(${x}px,${y}px,0)`;
+      h.classList.remove('cursore-fuori');
+      if (!corre) { corre = true; requestAnimationFrame(giro); }
+    }, { passive: true });
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget) h.classList.add('cursore-fuori'); });
+    const SOPRA = 'a, button, summary, label, [data-cursore], .servizio__link img, figure img, .lavoro-card img';
+    document.addEventListener('pointerover', e => {
+      const conTesto = e.target.closest('[data-cursore-testo]');
+      h.classList.toggle('cursore-testo', !!conTesto);
+      if (conTesto) scritta.textContent = conTesto.getAttribute('data-cursore-testo');
+      h.classList.toggle('cursore-sopra', !conTesto && !!e.target.closest(SOPRA));
+    });
+  }
+
+  /* ---------- Pulsanti principali "magnetici" (solo mouse) ---------- */
+  SL.magneti = function (radice) {
+    if (ridotto() || !mouse()) return;
+    $$('[data-magnete]', radice).forEach(b => {
+      if (b._magnete) return;
+      b._magnete = true;
+      const dentro = b.querySelector('.btn__in');
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.style.transform = `translate3d(${(dx * .2).toFixed(1)}px,${(dy * .3).toFixed(1)}px,0)`;
+        if (dentro) dentro.style.transform = `translate3d(${(dx * .08).toFixed(1)}px,${(dy * .12).toFixed(1)}px,0)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; if (dentro) dentro.style.transform = ''; });
+    });
+  };
+
+  /* ---------- Comparsa semplice allo scorrimento (pagine senza GSAP) ---------- */
   let osservatore = null;
   SL.rivela = function (radice) {
     const el = $$('[data-rivela], [data-scopri]', radice || document).filter(x => !x.classList.contains('visto'));
@@ -191,19 +284,23 @@
     disegna();
     pd.classList.add('pronto');
     // piccolo suggerimento animato la prima volta che si vede (solo transform/clip-path)
+    pd._suggerisci = () => {
+      if (ridotto() || trascina) return;
+      const t0 = performance.now(), dur = 1600;
+      const passo = t => {
+        if (trascina) return;
+        const k = Math.min(1, (t - t0) / dur);
+        pct = 50 + Math.sin(k * Math.PI * 2) * 13 * (1 - k);
+        disegna();
+        if (k < 1) requestAnimationFrame(passo);
+      };
+      requestAnimationFrame(passo);
+    };
     if (!ridotto() && 'IntersectionObserver' in window && pd.hasAttribute('data-pd-suggerisci')) {
       const io = new IntersectionObserver(v => {
         if (!v[0].isIntersecting) return;
         io.disconnect();
-        const t0 = performance.now(), dur = 1500;
-        const passo = t => {
-          if (trascina) return;
-          const k = Math.min(1, (t - t0) / dur);
-          pct = 50 + Math.sin(k * Math.PI * 2) * 14 * (1 - k);
-          disegna();
-          if (k < 1) requestAnimationFrame(passo);
-        };
-        setTimeout(() => requestAnimationFrame(passo), 350);
+        setTimeout(pd._suggerisci, 900);
       }, { threshold: .6 });
       io.observe(pd);
     }
@@ -216,7 +313,7 @@
     const set = (id, q) => `${src(id, q)}-640.webp 640w, ${src(id, q)}-1280.webp 1280w, ${src(id, q)}-1920.webp 1920w`;
     const sizes = opz.sizes || '100vw';
     const lazy = opz.lazy === false ? '' : ' loading="lazy"';
-    return `<div class="pd" data-pd${opz.suggerisci ? ' data-pd-suggerisci' : ''}>
+    return `<div class="pd" data-pd${opz.suggerisci ? ' data-pd-suggerisci' : ''} data-cursore-testo="Trascina">
       <img class="pd__prima" src="${src(p.id, 'prima')}-1280.webp" srcset="${set(p.id, 'prima')}" sizes="${sizes}" width="1280" height="853" alt="Prima dei lavori (immagine dimostrativa)"${lazy}>
       <img class="pd__dopo" src="${src(p.id, 'dopo')}-1280.webp" srcset="${set(p.id, 'dopo')}" sizes="${sizes}" width="1280" height="853" alt="Dopo i lavori: ${esc(p.titolo)} (immagine dimostrativa)"${lazy}>
       <span class="pd__etichetta pd__etichetta--prima" aria-hidden="true">Prima</span>
@@ -231,10 +328,16 @@
     riempi();
     orari();
     testata();
+    ancore();
     barra();
     mappa();
+    cursore();
+    SL.magneti();
     $$('[data-pd]').forEach(SL.primaDopo);
     SL.rivela();
+    // rete di sicurezza: se le animazioni non partono, l'apertura si vede comunque
+    const h = document.documentElement;
+    if (h.classList.contains('movimento')) setTimeout(() => h.classList.add('entrata'), 3200);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia); else avvia();
 })();

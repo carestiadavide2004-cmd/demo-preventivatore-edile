@@ -45,10 +45,10 @@ window.CONFIG = {
 
   /* ---------- Testi della home ---------- */
   testi: {
-    heroEtichetta: 'Ristrutturazioni · Pescara e provincia',
-    heroTitolo: 'Ristrutturiamo casa tua, chiavi in mano',
-    heroSotto: 'Bagni, cucine, impianti e case intere, con un solo referente. Scopri subito quanto costa il tuo lavoro.',
-    heroPunti: ['Sopralluogo gratuito', 'Preventivo scritto voce per voce', 'Un solo referente'],
+    heroEtichetta: 'Ristrutturazioni di pregio · Pescara',
+    // tra *asterischi* la parola in corsivo
+    heroTitolo: 'Spazi che *durano* nel tempo',
+    heroSotto: 'Case e appartamenti di pregio, dal progetto alla consegna delle chiavi, con un solo referente.',
     // messaggio già scritto dei pulsanti "Scrivici su WhatsApp"
     messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro di ristrutturazione.'
   },
@@ -93,15 +93,26 @@ window.CONFIG = {
   /* ---------- Servizi in home page (la foto è in assets/img/servizi/) ----------
      "lavori" = quali lavori vengono già scelti nel preventivatore aprendo la scheda. */
   servizi: [
-    { id: 'bagno', nome: 'Bagni', testo: 'Demolizione, impianti, rivestimenti e sanitari: il bagno nuovo, chiavi in mano.', lavori: ['bagno'], pos: '50% 50%' },
-    { id: 'cucina', nome: 'Cucine', testo: 'Mobili su misura, impianti e rivestimenti, montati da un\'unica squadra.', lavori: ['cucina'], pos: '45% 55%' },
-    { id: 'pavimenti', nome: 'Pavimenti e rivestimenti', testo: 'Gres, parquet o resina, con la rimozione del vecchio pavimento.', lavori: ['pavimenti'], pos: '55% 60%' },
-    { id: 'imbiancatura', nome: 'Imbiancature', testo: 'Pareti e soffitti, stuccature e rasature, con mobili e pavimenti protetti.', lavori: ['imbiancatura'], pos: '62% 45%' },
-    { id: 'impianti', nome: 'Impianti elettrici e idraulici', testo: 'Impianti nuovi e a norma, con la documentazione per la casa.', lavori: ['elettrico', 'idraulico'], pos: '50% 45%' },
-    { id: 'infissi', nome: 'Infissi', testo: 'Finestre e porte-finestre nuove, posate senza rovinare le pareti.', lavori: ['infissi'], pos: '50% 50%' },
-    { id: 'cartongesso', nome: 'Cartongesso e controsoffitti', testo: 'Pareti, nicchie, controsoffitti e luci incassate.', lavori: ['cartongesso'], pos: '60% 45%' },
-    { id: 'completa', nome: 'Ristrutturazioni complete', testo: 'Tutta la casa, dalle pratiche alla pulizia finale, con un solo referente.', lavori: ['completa'], pos: '50% 60%' }
+    { id: 'bagno', nome: 'Bagni', testo: 'Marmi, rubinetteria di design e docce a filo pavimento.', lavori: ['bagno'], pos: '50% 50%' },
+    { id: 'cucina', nome: 'Cucine', testo: 'Su misura, con piani in pietra e impianti rifatti.', lavori: ['cucina'], pos: '50% 55%' },
+    { id: 'pavimenti', nome: 'Pavimenti', testo: 'Parquet, pietra naturale, gres in grandi lastre e resina.', lavori: ['pavimenti'], pos: '50% 60%' },
+    { id: 'imbiancatura', nome: 'Pareti e finiture', testo: 'Rasature, stucchi, calce e pitture minerali.', lavori: ['imbiancatura'], pos: '50% 45%' },
+    { id: 'impianti', nome: 'Impianti', testo: 'Elettrico e idraulico nuovi, a norma e certificati.', lavori: ['elettrico', 'idraulico'], pos: '50% 45%' },
+    { id: 'infissi', nome: 'Infissi', testo: 'Serramenti nuovi, posati senza rovinare le pareti.', lavori: ['infissi'], pos: '50% 50%' },
+    { id: 'cartongesso', nome: 'Controsoffitti', testo: 'Cartongesso, nicchie e luci incassate.', lavori: ['cartongesso'], pos: '55% 45%' },
+    { id: 'completa', nome: 'Case intere', testo: 'Tutta la casa, dal progetto alla consegna delle chiavi.', lavori: ['completa'], pos: '50% 55%' }
   ],
+
+  /* ---------- Materiali (home): primi piani in assets/img/materiali/ ---------- */
+  materiali: [
+    { id: 'marmo', nome: 'Marmo', uso: 'Bagni e piani', pos: '50% 50%' },
+    { id: 'rovere', nome: 'Rovere', uso: 'Pavimenti e porte', pos: '50% 50%' },
+    { id: 'pietra', nome: 'Pietra naturale', uso: 'Soglie e rivestimenti', pos: '50% 50%' },
+    { id: 'ottone', nome: 'Ottone', uso: 'Rubinetti e dettagli', pos: '50% 40%' },
+    { id: 'gres', nome: 'Gres', uso: 'Grandi lastre', pos: '50% 50%' }
+  ],
+  // la striscia che scorre sotto i materiali
+  nastroMateriali: ['Marmo', 'Rovere', 'Travertino', 'Ottone spazzolato', 'Gres', 'Noce', 'Calce', 'Pietra'],
 
   /* ---------- Lavori di esempio (lavori.html e "Prima e dopo" in home) ----------
      Foto in assets/img/lavori/<id>-prima e <id>-dopo. Immagini dimostrative.

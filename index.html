@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Squadra & Livella · Ristrutturazioni a Pescara con preventivo online</title>
-<meta name="description" content="Impresa di ristrutturazioni a Pescara e provincia (progetto dimostrativo): bagni, cucine, impianti e case chiavi in mano. Calcola online una stima indicativa in 2 minuti.">
+<title>Squadra & Livella · Ristrutturazioni di pregio a Pescara</title>
+<meta name="description" content="Ristrutturazioni di case di pregio a Pescara e provincia (progetto dimostrativo): bagni in marmo, cucine su misura, impianti e appartamenti chiavi in mano. Stima online in 2 minuti.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F4F2ED">
+<meta name="theme-color" content="#1D1C1A">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -14,246 +14,305 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Squadra & Livella">
-<meta property="og:title" content="Squadra & Livella · Ristrutturazioni chiavi in mano a Pescara">
-<meta property="og:description" content="Bagni, cucine, impianti e case intere. Calcola online una stima indicativa in 2 minuti e inviala su WhatsApp. Progetto dimostrativo.">
+<meta property="og:title" content="Squadra & Livella · Ristrutturazioni di pregio a Pescara">
+<meta property="og:description" content="Case e appartamenti di pregio, dal progetto alla consegna delle chiavi. Calcola online una stima indicativa in 2 minuti. Progetto dimostrativo.">
 <meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/">
 <meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Squadra & Livella, ristrutturazioni chiavi in mano: preventivo online in 2 minuti">
+<meta property="og:image:alt" content="Squadra & Livella, ristrutturazioni di pregio: soggiorno in marmo e noce">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sito.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(h){h.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('movimento');if(!sessionStorage.getItem('sl-intro')){h.classList.add('con-apertura');sessionStorage.setItem('sl-intro','1')}}}catch(e){}})(document.documentElement)</script>
 <script src="config.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
 <script src="js/comune.js" defer></script>
 <script src="js/home.js" defer></script>
+<script src="js/casa.js" defer></script>
+<script src="js/movimento.js" defer></script>
 </head>
-<body class="con-barra">
+<body class="pagina-home con-barra">
+<div class="apertura" aria-hidden="true"><span class="logo"><span>Squadra</span><i>&amp;</i><span>Livella</span></span><span class="apertura__linea"></span></div>
+<div class="fondo" aria-hidden="true"><i class="fondo__travertino"></i><i class="fondo__grafite"></i></div>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
-<header class="testata" data-testata>
+<header class="testata su-foto" data-testata>
+  <div class="testata__velo" aria-hidden="true"></div>
   <div class="contenitore testata__in">
-    <a class="testata__logo" href="./" aria-label="Squadra &amp; Livella, torna all'inizio"><img src="img/logo.svg" width="224" height="18" alt="Squadra &amp; Livella"></a>
-    <span class="badge-demo"><span class="badge-corto">Demo</span><span class="badge-lungo">Progetto dimostrativo</span></span>
+    <a class="logo" href="./" aria-label="Squadra &amp; Livella, torna all'inizio"><span>Squadra</span><i>&amp;</i><span>Livella</span></a>
+    <span class="badge-demo" title="Progetto dimostrativo">Demo</span>
     <nav class="testata__nav" aria-label="Principale">
       <a href="#servizi">Servizi</a>
-      <a href="#prima-dopo">Prima e dopo</a>
-      <a href="#metodo">Come lavoriamo</a>
+      <a href="#metodo">Metodo</a>
+      <a href="#materiali">Materiali</a>
       <a href="lavori.html">Lavori</a>
       <a href="#contatti">Contatti</a>
     </nav>
-    <a class="btn btn--giallo testata__cta" href="preventivo.html">Preventivo in 2 minuti</a>
-    <button class="testata__menu" type="button" aria-haspopup="dialog" aria-controls="menu-mobile" aria-label="Apri il menu" data-apri-menu><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-menu"/></svg></button>
+    <div class="testata__azioni">
+      <a class="btn btn--ottone btn--piccolo testata__cta" href="preventivo.html" data-magnete><span class="btn__in">Preventivo</span></a>
+      <button class="testata__menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Apri il menu" data-apri-menu><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<dialog class="menu-mobile" id="menu-mobile" aria-label="Menu">
-  <div class="menu-mobile__in">
-    <div class="menu-mobile__testa">
-      <img src="img/logo.svg" width="211" height="17" alt="Squadra &amp; Livella">
-      <button class="btn-icona" type="button" data-chiudi aria-label="Chiudi il menu"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-chiudi"/></svg></button>
-    </div>
-    <nav aria-label="Menu del telefono">
-      <a href="#servizi">Servizi <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-      <a href="#prima-dopo">Prima e dopo <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-      <a href="#metodo">Come lavoriamo <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-      <a href="lavori.html">Lavori realizzati <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-      <a href="#domande">Domande frequenti <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-      <a href="#contatti">Contatti <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-    </nav>
-    <div class="menu-mobile__azioni">
-      <a class="btn btn--giallo btn--grande" href="preventivo.html">Calcola il preventivo in 2 minuti</a>
-      <a class="btn btn--wa" data-wa href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</a>
-    </div>
-    <div class="menu-mobile__contatti">
-      <p data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</p>
-      <p><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a> · <span class="stato" data-stato>Orari dell'ufficio</span></p>
-    </div>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__testa">
+    <span class="logo"><span>Squadra</span><i>&amp;</i><span>Livella</span></span>
+    <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"></button>
+  </div>
+  <nav aria-label="Menu del telefono">
+    <a href="#servizi"><small>01</small>Servizi</a>
+    <a href="#metodo"><small>02</small>Come lavoriamo</a>
+    <a href="#prima-dopo"><small>03</small>Prima e dopo</a>
+    <a href="#materiali"><small>04</small>Materiali</a>
+    <a href="lavori.html"><small>05</small>Lavori realizzati</a>
+    <a href="#contatti"><small>06</small>Contatti</a>
+  </nav>
+  <div class="menu__fondo">
+    <a class="btn btn--ottone btn--grande" href="preventivo.html"><span class="btn__in">Calcola il preventivo</span></a>
+    <a class="btn btn--linea btn--grande chiaro" data-wa href="#" target="_blank" rel="noopener"><span class="btn__in"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</span></a>
+    <p class="menu__contatti"><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a> · <span class="stato" data-stato>Orari dello studio</span></p>
   </div>
 </dialog>
 
 <main id="contenuto">
 
   <!-- Apertura -->
-  <section class="hero" aria-labelledby="hero-titolo">
-    <div class="hero__foto">
-      <picture>
-        <source media="(min-width: 768px)" srcset="assets/img/hero/cucina-living-640.webp 640w, assets/img/hero/cucina-living-1280.webp 1280w, assets/img/hero/cucina-living-1920.webp 1920w" sizes="(min-width: 1024px) 54vw, 100vw">
-        <img src="assets/img/hero/cucina-living-1280.webp" srcset="assets/img/hero/cucina-living-640.webp 640w, assets/img/hero/cucina-living-1280.webp 1280w, assets/img/hero/cucina-living-1920.webp 1920w" sizes="100vw" width="1280" height="853" alt="Cucina ristrutturata con isola bianca, piano cottura e mobili in legno chiaro" fetchpriority="high">
-      </picture>
-    </div>
-    <div class="hero__testo contenitore">
-      <p class="etichetta" data-testo="heroEtichetta">Ristrutturazioni · Pescara e provincia</p>
-      <h1 id="hero-titolo" data-testo="heroTitolo">Ristrutturiamo casa tua, chiavi in mano</h1>
-      <p class="hero__sotto" data-testo="heroSotto">Bagni, cucine, impianti e case intere, con un solo referente. Scopri subito quanto costa il tuo lavoro.</p>
-      <div class="hero__azioni" data-hero-azioni>
-        <a class="btn btn--giallo btn--grande" href="preventivo.html">Calcola il preventivo in 2 minuti <svg class="ic ic-freccia" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-        <a class="btn btn--linea btn--grande" data-wa href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</a>
+  <section class="hero" aria-labelledby="hero-titolo" data-hero>
+    <div class="hero__cornice" data-hero-cornice>
+      <div class="hero__foto" data-hero-foto>
+        <picture>
+          <source media="(min-width: 768px)" srcset="assets/img/hero/soggiorno-640.webp 640w, assets/img/hero/soggiorno-1280.webp 1280w, assets/img/hero/soggiorno-1920.webp 1920w" sizes="100vw" width="1920" height="1583">
+          <img src="assets/img/hero/soggiorno-v-640.webp" srcset="assets/img/hero/soggiorno-v-640.webp 640w, assets/img/hero/soggiorno-v-1280.webp 1280w" sizes="100vw" width="640" height="960" alt="Soggiorno ristrutturato con scala in noce, pavimento in marmo e poltrone di design" fetchpriority="high" data-hero-img>
+        </picture>
       </div>
-      <ul class="hero__punti" data-hero-punti></ul>
-      <div class="hero__quota quota" aria-hidden="true"><span>Sopralluogo gratuito · Preventivo scritto · Un solo referente</span></div>
+      <div class="hero__velo" aria-hidden="true"></div>
+      <div class="hero__buio" aria-hidden="true" data-hero-buio></div>
     </div>
+    <div class="hero__testo" data-hero-testo>
+      <div class="contenitore hero__griglia">
+        <div>
+          <p class="etichetta" data-entra><span data-testo="heroEtichetta">Ristrutturazioni di pregio · Pescara</span></p>
+          <h1 id="hero-titolo" class="hero__titolo" data-testo-ricco="heroTitolo">Spazi che <em>durano</em> nel tempo</h1>
+        </div>
+        <div class="hero__lato">
+          <p class="hero__sotto" data-entra data-testo="heroSotto">Case e appartamenti di pregio, dal progetto alla consegna delle chiavi, con un solo referente.</p>
+          <div class="hero__azioni" data-hero-azioni data-entra>
+            <a class="btn btn--ottone btn--grande" href="preventivo.html" data-magnete><span class="btn__in">Calcola il preventivo<svg class="ic ic-lunga" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></span></a>
+            <a class="btn btn--linea btn--grande chiaro" href="lavori.html"><span class="btn__in">Guarda i lavori</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hero__scorri" aria-hidden="true">Scorri<i></i></p>
   </section>
 
-  <!-- Servizi -->
-  <section class="sez" id="servizi" aria-labelledby="servizi-titolo">
+  <!-- 01 Servizi -->
+  <section class="sez" id="servizi" aria-labelledby="servizi-titolo" data-fondo="avorio">
     <div class="contenitore">
       <div class="sez-testa sez-testa--riga">
-        <div>
-          <p class="etichetta"><span>01</span>Servizi</p>
-          <h2 id="servizi-titolo" data-rivela>Tutti i lavori di casa, una sola impresa</h2>
-          <p class="intro" data-rivela>Scegli un lavoro: il preventivatore si apre con quel lavoro già selezionato e in due minuti hai una stima.</p>
-        </div>
+        <p class="etichetta"><span>01</span><span class="etichetta__linea" data-linea></span><span>Servizi</span></p>
+        <h2 id="servizi-titolo" data-titolo>Ogni ambiente, <em>su misura</em></h2>
+        <p class="intro" data-sale>Scegli un lavoro: il preventivatore si apre già impostato e in due minuti hai una stima indicativa.</p>
       </div>
-      <ul class="servizi" role="list" data-servizi aria-label="Servizi"></ul>
-      <div class="carosello-guida" data-guida>
-        <div class="carosello-guida__traccia" aria-hidden="true"><span class="carosello-guida__barra" data-guida-barra></span></div>
-        <div class="carosello-guida__btn">
-          <button class="btn-icona" type="button" data-guida-prec aria-label="Servizi precedenti"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-indietro"/></svg></button>
-          <button class="btn-icona" type="button" data-guida-succ aria-label="Servizi successivi"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></button>
-        </div>
+      <div class="servizi">
+        <div class="servizi__pannello" data-servizi-pannello aria-hidden="true"></div>
+        <ul class="servizi__lista" role="list" data-servizi aria-label="Servizi"></ul>
       </div>
     </div>
   </section>
 
-  <!-- Prima e dopo -->
-  <section class="sez sez--carta" id="prima-dopo" aria-labelledby="pd-titolo">
+  <!-- 02 Come lavoriamo: la casa che ruota e si ristruttura -->
+  <section class="metodo" id="metodo" aria-labelledby="metodo-titolo" data-fondo="grafite" data-metodo>
+    <div class="contenitore metodo__testa">
+      <p class="etichetta"><span>02</span><span class="etichetta__linea" data-linea></span><span>Come lavoriamo</span></p>
+      <h2 id="metodo-titolo" data-titolo>Dal sopralluogo <em>alle chiavi</em></h2>
+      <p class="intro" data-sale>Cinque passi, un solo referente. Scorri e guarda la casa cambiare, da com'è oggi a come sarà.</p>
+    </div>
+    <div class="metodo__pista" data-metodo-pista>
+      <div class="metodo__palco" data-metodo-palco>
+        <div class="metodo__avanz" aria-hidden="true"><span><b data-metodo-conta>01</b> / 05</span><span class="metodo__traccia"><i data-metodo-barra></i></span></div>
+        <ol class="metodo__passi" role="list" data-passi>
+          <li class="metodo-passo"><p class="metodo-passo__num" aria-hidden="true">01</p><h3>Sopralluogo gratuito</h3><p class="metodo-passo__testo">Veniamo a vedere casa tua, prendiamo le misure e ascoltiamo cosa ti serve.</p></li>
+          <li class="metodo-passo"><p class="metodo-passo__num" aria-hidden="true">02</p><h3>Progetto e preventivo dettagliato</h3><p class="metodo-passo__testo">Ricevi un preventivo scritto voce per voce, con materiali, tempi e costi.</p></li>
+          <li class="metodo-passo"><p class="metodo-passo__num" aria-hidden="true">03</p><h3>Pratiche</h3><p class="metodo-passo__testo">Il nostro tecnico prepara il progetto e presenta le pratiche in Comune, quando servono.</p></li>
+          <li class="metodo-passo"><p class="metodo-passo__num" aria-hidden="true">04</p><h3>Lavori con un unico referente</h3><p class="metodo-passo__testo">Un solo responsabile coordina tutte le squadre e ti aggiorna ogni settimana.</p></li>
+          <li class="metodo-passo"><p class="metodo-passo__num" aria-hidden="true">05</p><h3>Consegna e pulizia finale</h3><p class="metodo-passo__testo">Ti consegniamo la casa pulita e pronta da abitare, con le certificazioni degli impianti.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Prima e dopo -->
+  <section class="sez" id="prima-dopo" aria-labelledby="pd-titolo" data-fondo="travertino">
     <div class="contenitore">
-      <div class="sez-testa">
-        <p class="etichetta"><span>02</span>Prima e dopo</p>
-        <h2 id="pd-titolo" data-rivela>La differenza si vede</h2>
-        <p class="intro" data-rivela>Trascina il cursore sulla foto per confrontare com'era e com'è diventato. Immagini dimostrative.</p>
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>03</span><span class="etichetta__linea" data-linea></span><span>Prima e dopo</span></p>
+        <h2 id="pd-titolo" data-titolo>La differenza <em>si vede</em></h2>
+        <p class="intro" data-sale>Trascina il cursore sulla foto per confrontare com'era e com'è diventato. Immagini dimostrative.</p>
       </div>
       <div class="pd-tabs" role="tablist" aria-label="Scegli il lavoro da confrontare" data-pd-tabs></div>
       <div class="pd-scena" id="pd-pannello" role="tabpanel" data-pd-scena></div>
     </div>
   </section>
 
-  <!-- Come lavoriamo -->
-  <section class="sez" id="metodo" aria-labelledby="metodo-titolo">
-    <div class="contenitore metodo">
-      <div class="sez-testa">
-        <p class="etichetta"><span>03</span>Come lavoriamo</p>
-        <h2 id="metodo-titolo" data-rivela>Cinque passi, un solo referente</h2>
-        <p class="intro" data-rivela>Dal primo sopralluogo alla consegna delle chiavi sai sempre a che punto sono i lavori e con chi parlare.</p>
-        <p data-rivela style="margin-top:28px"><a class="btn btn--giallo" href="preventivo.html">Calcola il preventivo <svg class="ic ic-freccia" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a></p>
+  <!-- 04 Materiali -->
+  <section class="sez" id="materiali" aria-labelledby="materiali-titolo" data-fondo="grafite">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>04</span><span class="etichetta__linea" data-linea></span><span>Materiali</span></p>
+        <h2 id="materiali-titolo" data-titolo>Materie <em>vere</em>, scelte una a una</h2>
+        <p class="intro" data-sale>Marmo, legno, pietra e metalli: li scegliamo insieme a te, campione per campione, prima di cominciare.</p>
       </div>
-      <ol class="passi" role="list" data-passi></ol>
+      <div class="materiali__griglia" data-materiali></div>
+    </div>
+    <div class="nastro" aria-hidden="true" data-nastro></div>
+  </section>
+
+  <!-- 05 Lavori -->
+  <section class="sez" id="lavori" aria-labelledby="lavori-titolo" data-fondo="avorio">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>05</span><span class="etichetta__linea" data-linea></span><span>Lavori</span></p>
+        <h2 id="lavori-titolo" data-titolo>Una <em>selezione</em> di lavori</h2>
+        <p class="intro" data-sale>Bagni, cucine e case intere. Scorri di lato per vederne altri. Immagini dimostrative.</p>
+      </div>
+      <ul class="scorri-lavori" role="list" data-scorri-lavori aria-label="Lavori realizzati"></ul>
+      <div class="guida">
+        <div class="guida__traccia" aria-hidden="true"><span class="guida__barra" data-guida-barra></span></div>
+        <div class="guida__btn">
+          <button class="tondo" type="button" data-guida-prec aria-label="Lavori precedenti"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-indietro-lunga"/></svg></button>
+          <button class="tondo" type="button" data-guida-succ aria-label="Lavori successivi"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Perché sceglierci -->
-  <section class="sez sez--scura" id="perche" aria-labelledby="perche-titolo">
+  <!-- 06 Perché sceglierci -->
+  <section class="sez" id="perche" aria-labelledby="perche-titolo" data-fondo="grafite">
     <div class="contenitore">
       <div class="sez-testa">
-        <p class="etichetta"><span>04</span>Perché sceglierci</p>
-        <h2 id="perche-titolo" data-rivela>Un cantiere ordinato e un prezzo chiaro</h2>
+        <p class="etichetta"><span>06</span><span class="etichetta__linea" data-linea></span><span>Perché sceglierci</span></p>
+        <h2 id="perche-titolo" data-titolo>Un cantiere <em>ordinato</em>, un prezzo chiaro</h2>
       </div>
-      <ul class="punti" role="list" data-punti></ul>
-    </div>
-  </section>
-
-  <!-- Zone servite -->
-  <section class="sez" id="zone" aria-labelledby="zone-titolo">
-    <div class="contenitore zone">
-      <div class="sez-testa">
-        <p class="etichetta"><span>05</span>Zone servite</p>
-        <h2 id="zone-titolo" data-rivela>Pescara e i comuni vicini</h2>
-        <p class="intro" data-rivela>Il sopralluogo è gratuito in tutti questi comuni.</p>
-      </div>
-      <div>
-        <ul class="zone__lista" role="list" data-zone></ul>
-        <p class="zone__nota">Il tuo comune non c'è? Scrivici lo stesso: valutiamo anche lavori un po' più lontani.</p>
+      <div class="perche__griglia">
+        <figure class="perche__foto" data-tenda><img src="assets/img/studio/campioni-1280.webp" srcset="assets/img/studio/campioni-640.webp 640w, assets/img/studio/campioni-1280.webp 1280w, assets/img/studio/campioni-1920.webp 1920w" sizes="(min-width: 1024px) 38vw, 100vw" width="1280" height="853" alt="Progettisti che scelgono i campioni di marmo per un cantiere" loading="lazy" data-parallasse></figure>
+        <div>
+          <p class="perche__frase" data-sale>«Un solo referente, dal primo sopralluogo alla consegna delle chiavi.»</p>
+          <ul class="punti" role="list" data-punti></ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Domande frequenti -->
-  <section class="sez sez--carta" id="domande" aria-labelledby="faq-titolo">
+  <!-- 07 Zone servite -->
+  <section class="sez" id="zone" aria-labelledby="zone-titolo" data-fondo="avorio">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>07</span><span class="etichetta__linea" data-linea></span><span>Zone servite</span></p>
+        <h2 id="zone-titolo" data-titolo>Pescara e <em>dintorni</em></h2>
+        <p class="intro" data-sale>Il sopralluogo è gratuito in tutti questi comuni.</p>
+      </div>
+      <ul class="zone__lista" role="list" data-zone></ul>
+      <p class="zone__nota" data-sale>Il tuo comune non c'è? Scrivici lo stesso: valutiamo anche lavori un po' più lontani.</p>
+    </div>
+  </section>
+
+  <!-- 08 Domande frequenti -->
+  <section class="sez" id="domande" aria-labelledby="faq-titolo" data-fondo="travertino">
     <div class="contenitore faq-griglia">
       <div class="sez-testa">
-        <p class="etichetta"><span>06</span>Domande frequenti</p>
-        <h2 id="faq-titolo" data-rivela>Prima di cominciare</h2>
-        <p class="intro" data-rivela>Le domande che ci fanno più spesso. Per tutto il resto, scrivici.</p>
+        <p class="etichetta"><span>08</span><span class="etichetta__linea" data-linea></span><span>Domande</span></p>
+        <h2 id="faq-titolo" data-titolo>Prima di <em>cominciare</em></h2>
+        <p class="intro" data-sale>Le domande che ci fanno più spesso. Per tutto il resto, scrivici.</p>
       </div>
       <div class="faq" data-faq></div>
     </div>
   </section>
 
-  <!-- Contatti -->
-  <section class="sez" id="contatti" aria-labelledby="contatti-titolo">
-    <div class="contenitore contatti">
+  <!-- 09 Contatti -->
+  <section class="sez" id="contatti" aria-labelledby="contatti-titolo" data-fondo="avorio">
+    <div class="contenitore contatti__griglia">
       <div>
         <div class="sez-testa">
-          <p class="etichetta"><span>07</span>Contatti</p>
-          <h2 id="contatti-titolo" data-rivela>Parliamo del tuo lavoro</h2>
+          <p class="etichetta"><span>09</span><span class="etichetta__linea" data-linea></span><span>Contatti</span></p>
+          <h2 id="contatti-titolo" data-titolo>Parliamo della <em>tua</em> casa</h2>
         </div>
-        <ul class="contatti__lista" role="list">
-          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-pin"/></svg><div><small>Ufficio</small><span data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</span></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-tel"/></svg><div><small>Telefono</small><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-mail"/></svg><div><small>Email</small><a data-mail href="#" data-cfg="impresa.email">info@esempio.it</a></div></li>
-          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-orologio"/></svg><div><small>Orari dell'ufficio</small><span class="stato" data-stato>Orari</span><ul class="orari" role="list" data-orari></ul></div></li>
-        </ul>
+        <dl class="contatti__lista" data-sale-gruppo>
+          <div><dt>Studio</dt><dd data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</dd></div>
+          <div><dt>Telefono</dt><dd><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a></dd></div>
+          <div><dt>Email</dt><dd><a data-mail href="#" data-cfg="impresa.email">info@esempio.it</a></dd></div>
+          <div><dt>Orari dello studio</dt><dd><span class="stato" data-stato>Orari</span><ul class="orari" role="list" data-orari></ul></dd></div>
+        </dl>
         <div class="contatti__azioni">
-          <a class="btn btn--wa" data-wa href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</a>
-          <a class="btn btn--linea" data-tel href="#"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-tel"/></svg>Chiama</a>
+          <a class="btn btn--wa" data-wa href="#" target="_blank" rel="noopener"><span class="btn__in"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</span></a>
+          <a class="btn btn--linea" data-tel href="#"><span class="btn__in"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-tel"/></svg>Chiama</span></a>
         </div>
       </div>
-      <div class="mappa" data-mappa>
-        <div class="mappa__disegno" aria-hidden="true"></div>
+      <div class="mappa" data-mappa data-tenda>
+        <svg class="mappa__disegno" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M318 0C300 110 344 196 322 312S350 452 338 500H400V0Z" fill="#DDD3C2"/>
+          <path d="M0 292C70 280 150 318 224 300S300 270 322 276" fill="none" stroke="#C9BCA6" stroke-width="7"/>
+          <g fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M20 0L120 500M90 0L170 500M160 0L230 500M230 0L280 500M0 60L320 120M0 140L316 196M0 220L320 250M0 360L330 400M0 440L336 470M40 500L300 330"/>
+          </g>
+          <g fill="none" stroke="#BDAF97" stroke-width="2.4"><path d="M0 100L318 170M150 0L210 500"/></g>
+        </svg>
         <div class="mappa__scheda">
-          <svg class="ic ic-pin" aria-hidden="true"><use href="img/icone.svg#i-pin"/></svg>
+          <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-pin"/></svg>
           <strong data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</strong>
-          <button class="btn btn--scuro" type="button" data-mappa-mostra>Mostra la mappa</button>
+          <button class="btn btn--linea btn--piccolo" type="button" data-mappa-mostra><span class="btn__in">Mostra la mappa</span></button>
           <p class="mappa__nota">Caricando la mappa, Google riceverà alcuni dati di navigazione.</p>
-          <a class="link-freccia" data-mappa-link href="#" target="_blank" rel="noopener">Apri in Google Maps <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
+          <a class="link-freccia" data-mappa-link href="#" target="_blank" rel="noopener">Apri in Google Maps <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Invito finale -->
-  <section class="finale scuro" aria-labelledby="finale-titolo">
-    <div class="contenitore finale__in">
-      <div>
-        <h2 id="finale-titolo" data-rivela>Quanto costa il tuo lavoro? Scoprilo in 2 minuti.</h2>
-        <p data-rivela>Rispondi a poche domande e vedi subito una stima indicativa. Poi, se vuoi, ce la mandi su WhatsApp con foto e planimetria.</p>
-      </div>
-      <div class="finale__azioni">
-        <a class="btn btn--giallo btn--grande" href="preventivo.html">Calcola il preventivo <svg class="ic ic-freccia" aria-hidden="true"><use href="img/icone.svg#i-freccia"/></svg></a>
-        <a class="btn btn--linea btn--grande" data-wa href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>WhatsApp</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="piede">
-  <div class="contenitore piede__in">
-    <div class="piede__marchio">
-      <a class="piede__logo" href="./" aria-label="Squadra &amp; Livella, torna all'inizio"><img src="img/logo-chiaro.svg" width="224" height="18" alt="Squadra &amp; Livella"></a>
-      <p>Ristrutturazioni chiavi in mano a Pescara e provincia: bagni, cucine, impianti e case intere.</p>
+<footer class="piede" data-fondo="grafite">
+  <div class="contenitore">
+    <div class="piede__chiamata">
+      <h2 class="piede__titolo" data-titolo>Raccontaci la <em>tua</em> casa</h2>
+      <div class="piede__lato">
+        <p data-sale>Rispondi a poche domande e vedi subito una stima indicativa. Poi, se vuoi, prenoti il sopralluogo gratuito.</p>
+        <div class="piede__azioni" data-sale>
+          <a class="btn btn--ottone btn--grande" href="preventivo.html" data-magnete><span class="btn__in">Calcola il preventivo<svg class="ic ic-lunga" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></span></a>
+          <a class="btn btn--linea btn--grande" data-wa href="#" target="_blank" rel="noopener"><span class="btn__in"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>WhatsApp</span></a>
+        </div>
+      </div>
     </div>
-    <div>
-      <h2>Contatti</h2>
-      <ul role="list">
-        <li><span data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</span></li>
-        <li><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a></li>
-        <li><a data-mail href="#" data-cfg="impresa.email">info@esempio.it</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>Orari dell'ufficio</h2>
-      <ul class="orari" role="list" data-orari></ul>
-    </div>
-    <div>
-      <h2>Pagine</h2>
-      <ul role="list">
-        <li><a href="preventivo.html">Calcola il preventivo</a></li>
-        <li><a href="lavori.html">Lavori realizzati</a></li>
-        <li><a href="#domande">Domande frequenti</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-      </ul>
+    <div class="piede__info">
+      <div class="piede__marchio">
+        <a class="logo" href="./" aria-label="Squadra &amp; Livella, torna all'inizio"><span>Squadra</span><i>&amp;</i><span>Livella</span></a>
+        <p>Ristrutturazioni di pregio a Pescara e provincia: bagni, cucine, impianti e case intere, chiavi in mano.</p>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <ul role="list">
+          <li><span data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</span></li>
+          <li><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a></li>
+          <li><a data-mail href="#" data-cfg="impresa.email">info@esempio.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Orari dello studio</h2>
+        <ul class="orari" role="list" data-orari></ul>
+      </div>
+      <div>
+        <h2>Pagine</h2>
+        <ul role="list">
+          <li><a href="preventivo.html">Calcola il preventivo</a></li>
+          <li><a href="lavori.html">Lavori realizzati</a></li>
+          <li><a href="#domande">Domande frequenti</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
     </div>
     <div class="piede__fondo">
       <p data-legale>Nome impresa S.r.l. – P.IVA 00000000000 – Sede legale di esempio, Pescara</p>
@@ -263,8 +322,9 @@
 </footer>
 
 <nav class="barra-mobile nascosta" aria-label="Azioni rapide" data-barra>
-  <a class="btn btn--giallo" href="preventivo.html">Preventivo gratuito</a>
-  <a class="btn btn--wa" data-wa href="#" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>WhatsApp</a>
+  <a class="btn btn--ottone" href="preventivo.html"><span class="btn__in">Calcola il preventivo</span></a>
+  <a class="btn btn--linea btn--icona" data-tel href="#" aria-label="Chiama"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-tel"/></svg></a>
+  <a class="btn btn--wa btn--icona" data-wa href="#" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg></a>
 </nav>
 </body>
 </html>
