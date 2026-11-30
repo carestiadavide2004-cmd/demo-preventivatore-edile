@@ -118,12 +118,12 @@ window.CONFIG = {
      Foto in assets/img/lavori/<id>-prima e <id>-dopo. Immagini dimostrative.
      "tipi" = in quali filtri compare il lavoro; "home: true" = compare nel "Prima e dopo" della home. */
   progetti: [
-    { id: 'bagno', tipi: ['bagni', 'impianti'], titolo: 'Bagno con doccia a filo pavimento', luogo: 'Pescara centro', durata: '3 settimane', testo: 'Rivestimenti nuovi, mobile laccato su misura, doccia a filo pavimento e rubinetteria nera opaca.', home: true },
-    { id: 'cucina', tipi: ['cucine', 'impianti'], titolo: 'Cucina verde salvia con penisola', luogo: 'Montesilvano', durata: '2 settimane', testo: 'Impianti rifatti, mobili su misura, piano in legno e una penisola per la colazione.', home: true },
-    { id: 'completa', tipi: ['case', 'pavimenti', 'impianti', 'imbiancature'], titolo: 'Appartamento di 95 m², tutto nuovo', luogo: 'Spoltore', durata: '11 settimane', testo: 'Ristrutturazione completa: impianti, pavimenti in legno, cucina a isola aperta sul soggiorno, infissi nuovi.', home: true },
-    { id: 'imbiancatura', tipi: ['imbiancature'], titolo: 'Trilocale imbiancato e armadi a muro', luogo: 'Francavilla al Mare', durata: '5 giorni', testo: 'Stuccatura delle crepe, pareti e soffitti bianchi, armadi a muro scuri lungo tutta la parete.' },
-    { id: 'pavimenti', tipi: ['pavimenti'], titolo: 'Zona giorno con pavimento nuovo', luogo: 'Chieti Scalo', durata: '1 settimana', testo: 'Rimozione del vecchio pavimento, massetto livellato e posa di laminato effetto rovere.' },
-    { id: 'impianti', tipi: ['impianti', 'imbiancature'], titolo: 'Impianto elettrico rifatto', luogo: 'San Giovanni Teatino', durata: '2 settimane', testo: 'Nuovi punti luce e prese, quadro elettrico a norma, pareti rasate e tinteggiate.' }
+    { id: 'bagno', tipi: ['bagni', 'impianti'], titolo: 'Bagno in marmo grigio venato', luogo: 'Pescara centro', durata: '4 settimane', testo: 'Lastre di marmo grigio dal pavimento al soffitto, piano sospeso con lavabo d’appoggio, specchio tondo e luce ad anello.', home: true },
+    { id: 'cucina', tipi: ['cucine', 'impianti'], titolo: 'Cucina con isola in marmo bianco', luogo: 'Montesilvano', durata: '5 settimane', testo: 'Isola in marmo Calacatta, colonne scure con elettrodomestici a scomparsa, pavimento in pietra e impianti rifatti.', home: true },
+    { id: 'completa', tipi: ['case', 'pavimenti', 'impianti', 'imbiancature'], titolo: 'Attico di 140 m², chiavi in mano', luogo: 'Spoltore', durata: '14 settimane', testo: 'Impianti, pavimenti e infissi nuovi, parete in pietra naturale nel soggiorno e controsoffitto a cornice con luce a binario.', home: true },
+    { id: 'imbiancatura', tipi: ['imbiancature'], titolo: 'Sala da pranzo color terracotta', luogo: 'Francavilla al Mare', durata: '6 giorni', testo: 'Pareti rasate e dipinte a calce color terracotta, soffitto bianco e una sospensione a sfera al centro della stanza.' },
+    { id: 'pavimenti', tipi: ['pavimenti', 'imbiancature'], titolo: 'Parquet a spina di pesce', luogo: 'Chieti', durata: '3 settimane', testo: 'Rovere a spina di pesce in tutta la zona giorno, battiscopa nuovi e archi riportati al bianco.' },
+    { id: 'impianti', tipi: ['impianti'], titolo: 'Impianto elettrico e luci a binario', luogo: 'Pescara', durata: '4 settimane', testo: 'Impianto rifatto a norma e certificato, con binari LED incassati nel soffitto e luce regolabile in ogni stanza.' }
   ],
   tipiProgetto: { bagni: 'Bagni', cucine: 'Cucine', case: 'Case intere', pavimenti: 'Pavimenti', imbiancature: 'Imbiancature', impianti: 'Impianti' },
 
