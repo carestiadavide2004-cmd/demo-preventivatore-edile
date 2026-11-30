@@ -101,3 +101,15 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Apertura: la stessa casa fotografata in orizzontale (computer) e in verticale (telefono), così il taglio è sempre giusto.
 - Le foto "prima" dei lavori restano quelle di prima (case vere da ristrutturare); le foto "dopo" sono nuove, tutte di pregio.
 - Le foto dei servizi si mostrano al massimo a ~640px di larghezza, quindi usano le misure 640 e 1280.
+
+## Preventivatore "cantiere animato" (30/11/2026)
+- Le scene sono SVG isometriche scritte nel codice (js/cantiere.js): niente immagini, nitide a ogni misura, leggere. Si animano solo transform, opacità e il tratto dei tubi (stroke-dashoffset). I materiali cambiano con variabili CSS (Base bianchi, Medio legno chiaro e grigi, Premium marmo, ottone e LED) nel momento stesso della scelta, con un breve respiro della scena.
+- Ogni passo ha la sua fase: 1 stato di partenza, 2 stanze scelte con i vecchi arredi, 3 demolizione e impianti (con polvere), 4 posa e finiture, 5 extra (condizionatore, arredo bagno, bagliore della pulizia), 6 linea del tempo (sopralluogo, inizio, consegna con la durata calcolata), 7 luci accese, risultato con la galleria.
+- Con più lavori, il pannello ha le schede delle stanze; al passo 3 la scena segue la scheda di dettaglio che si sta guardando (o il campo toccato).
+- Pavimenti e infissi non toccano le pareti: lì i muri restano puliti e cambia solo quello che si rifà. Per l'idraulico, a lavori finiti i tubi restano visibili "in trasparenza" per far capire il lavoro.
+- Al passo 1 senza lavori scelti si vede una stanza vecchia generica ("La tua casa").
+- Telefono: fascia scura fissa sotto la testata (31% dello schermo), si riduce a una striscia di 52px con un tocco (la scelta resta per la sessione) e si nasconde mentre si scrive, come la barra in basso. Nel risultato la fascia sparisce: le stanze finite sono nella galleria. Computer: pannello scuro a destra, fisso, a tutta altezza; la barra con Indietro/Avanti copre solo la colonna delle domande.
+- Testata del preventivatore scura e sempre ferma (data-testata-fissa), cursore personalizzato spento (data-senza-cursore): è un modulo.
+- Sopralluogo: facoltativo, nei 14 giorni di apertura dopo oggi; esclusi domeniche, festivi nazionali (in config.js) e Pasquetta (calcolata); il sabato solo mattina perché lo studio chiude alle 12:30. Il giorno scelto entra subito nel messaggio WhatsApp ("Sopralluogo richiesto: mercoledì 2 dicembre, pomeriggio"); se il giorno salvato è passato, la scelta si azzera.
+- Riepilogo PDF: si stampa dal browser con un CSS da documento (logo, contatti, data, cifra, voci, risposte, sopralluogo, avviso "stima indicativa", dati legali). Le illustrazioni nel PDF sono di giorno (senza la sera) per non sprecare inchiostro.
+- Testi delle finiture riscritti per coincidere con le scene; prezzi e calcolo non toccati.

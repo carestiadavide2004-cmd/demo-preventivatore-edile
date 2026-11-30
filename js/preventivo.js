@@ -389,7 +389,7 @@
         ${R.extra.length ? `<p class="voci__sotto">Extra</p><ul class="voci" role="list">${R.extra.map(x => voce(x, true)).join('')}</ul>` : ''}
       </section>
       <details class="risposte" data-risposte><summary>Le tue risposte ${icona('giu')}</summary>
-        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><dd>${n ? `<button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button>` : ''}</dd></div>`).join('')}</dl>
+        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd${n ? '' : ' data-sop-risposta'}>${esc(v)}</dd><dd>${n ? `<button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button>` : ''}</dd></div>`).join('')}</dl>
       </details>
     </div>`;
   }
@@ -402,6 +402,8 @@
     $$('input[name="sop-fascia"]', form).forEach(i => { i.disabled = !g || !g[i.value]; i.checked = !!g && i.value === S.sopralluogo.fascia; });
     const p = $('[data-sop-testo]', form);
     if (p) p.innerHTML = testoSop();
+    const d = $('[data-sop-risposta]', form);
+    if (d) d.textContent = sopralluogoTesto() || 'Da concordare';
     const link = SL.linkWhatsApp(messaggio(SL.calcola(S, C)));
     const inv = $('[data-invia]', form);
     if (inv) inv.href = link;
