@@ -27,7 +27,7 @@ window.CONFIG = {
     piva: '00000000000',
     sede: 'Sede legale di esempio, Pescara',
     emailPrivacy: 'privacy@esempio.it',
-    aggiornamentoPrivacy: '29 novembre 2026'
+    aggiornamentoPrivacy: '30 novembre 2026'
   },
 
   /* ---------- Orari dell'ufficio ----------

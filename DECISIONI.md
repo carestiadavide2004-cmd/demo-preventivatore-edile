@@ -113,3 +113,11 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Sopralluogo: facoltativo, nei 14 giorni di apertura dopo oggi; esclusi domeniche, festivi nazionali (in config.js) e Pasquetta (calcolata); il sabato solo mattina perché lo studio chiude alle 12:30. Il giorno scelto entra subito nel messaggio WhatsApp ("Sopralluogo richiesto: mercoledì 2 dicembre, pomeriggio"); se il giorno salvato è passato, la scelta si azzera.
 - Riepilogo PDF: si stampa dal browser con un CSS da documento (logo, contatti, data, cifra, voci, risposte, sopralluogo, avviso "stima indicativa", dati legali). Le illustrazioni nel PDF sono di giorno (senza la sera) per non sprecare inchiostro.
 - Testi delle finiture riscritti per coincidere con le scene; prezzi e calcolo non toccati.
+
+## Pulizia file (30/11/2026)
+- Tolti solo file verificati come non usati (cercati in tutti gli HTML, CSS, JS e config.js): i vecchi loghi in SVG (ora il logo è testo in Bodoni), il carattere Archivo della versione precedente, la vecchia foto d'apertura cucina-living e la foto studio/scala mai usata. Le immagini casa/stato-* restano: le usa js/casa.js.
+
+## Lavori, privacy e 404 (30/11/2026)
+- Testi dei 6 lavori riscritti per coincidere con le foto "dopo" nuove (marmo grigio, isola in marmo, terracotta, spina di pesce, luci a binario, attico): i titoli compaiono anche nella home.
+- Lavori: griglia editoriale alternata (foto a sinistra, poi a destra), filtri a testo con il numero; dalla home "lavori.html#id" porta dritti al lavoro, segnato con "il lavoro che hai scelto". Le foto a tutto schermo restano come prima (X grande, frecce, contatore, swipe, Esc, tocco per prima/dopo).
+- Privacy e 404 senza animazioni allo scorrimento (pagine leggere). Privacy: aggiunto il giorno e la fascia del sopralluogo tra i dati; data di aggiornamento 30 novembre 2026 in config.js. 404 scura, "Questa stanza non esiste", con base del repository per funzionare a ogni profondità.

@@ -26,7 +26,6 @@ Tutte le foto vengono da **Pexels** (licenza Pexels: uso gratuito, anche commerc
 
 ## Studio
 - studio/campioni — https://www.pexels.com/photo/4977410/
-- studio/scala — https://www.pexels.com/photo/40211701/
 
 ## Finiture (preventivatore)
 - finiture/base — https://www.pexels.com/photo/6238611/
