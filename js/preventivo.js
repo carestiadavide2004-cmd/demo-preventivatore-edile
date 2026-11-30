@@ -11,12 +11,12 @@
   const NOMI = ['Immobile', 'Lavori', 'Dettagli', 'Finiture', 'Extra', 'Tempi e luogo', 'I tuoi dati'];
   const TOT = 7, RISULTATO = 8;
 
-  const form = $('[data-passo]'), lato = $('[data-lato]'), annuncio = $('[data-annuncio]');
+  const form = $('[data-passo]'), annuncio = $('[data-annuncio]'), colonna = $('[data-colonna]'), pannello = $('[data-cantiere]');
   const nav = $('[data-nav]'), bIndietro = $('[data-indietro]'), bAvanti = $('[data-avanti]'), tAvanti = $('[data-avanti-testo]'), navWa = $('[data-nav-wa]');
   const dlg = $('#dlg-ricomincia');
 
   /* ---------- Stato ---------- */
-  const vuoto = () => ({ passo: 1, massimo: 1, immobile: '', lavori: [], dettagli: {}, finitura: 'medio', extra: [], quanti: {}, tempi: '', comune: '', comuneAltro: '', nome: '', telefono: '', contatto: 'whatsapp', fascia: 'indifferente', note: '' });
+  const vuoto = () => ({ passo: 1, massimo: 1, immobile: '', lavori: [], dettagli: {}, finitura: 'medio', extra: [], quanti: {}, tempi: '', comune: '', comuneAltro: '', nome: '', telefono: '', contatto: 'whatsapp', fascia: 'indifferente', note: '', sopralluogo: { giorno: '', fascia: '' } });
   let S = Object.assign(vuoto(), SL.leggi(CHIAVE) || {});
   const salva = () => SL.scrivi(CHIAVE, S);
 
@@ -41,6 +41,40 @@
   S.extra = (Array.isArray(S.extra) ? S.extra : []).filter(id => C.extra.some(e => e.id === id));
   S.lavori.forEach(inizializza);
   if (!C.finiture.some(f => f.id === S.finitura)) S.finitura = 'medio';
+  const ICONE = { arredoBagno: 'bagno' };
+  const NOMI_STANZE = {};
+  C.lavori.forEach(l => { NOMI_STANZE[l.id] = l.id === 'completa' ? 'Tutta la casa' : (l.breve || l.nome); });
+
+  /* ---------- Sopralluogo: i prossimi giorni di apertura (festivi esclusi) ---------- */
+  const due = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${due(d.getMonth() + 1)}-${due(d.getDate())}`;
+  function pasqua(y) {
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1, 12);
+  }
+  function giorniSopralluogo() {
+    const cfg = C.sopralluogo || { giorni: 14 }, fest = new Set(C.festivi || []), out = [];
+    const d = new Date(); d.setHours(12, 0, 0, 0);
+    for (let guardia = 0; out.length < cfg.giorni && guardia < 60; guardia++) {
+      d.setDate(d.getDate() + 1);
+      const ore = (C.orari || {})[d.getDay()] || [];
+      const pq = pasqua(d.getFullYear()); pq.setDate(pq.getDate() + 1);
+      if (!ore.length || fest.has(iso(d).slice(5)) || iso(d) === iso(pq)) continue;
+      out.push({ id: iso(d), data: new Date(d), mattina: ore.some(o => o[0] < '13:00'), pomeriggio: ore.some(o => o[1] > '14:00') });
+    }
+    return out;
+  }
+  const GIORNI = giorniSopralluogo();
+  const giornoDi = id => GIORNI.find(g => g.id === id);
+  S.sopralluogo = Object.assign({ giorno: '', fascia: '' }, S.sopralluogo || {});
+  if (S.sopralluogo.giorno && !giornoDi(S.sopralluogo.giorno)) S.sopralluogo = { giorno: '', fascia: '' };
+  function sopralluogoTesto() {
+    const g = giornoDi(S.sopralluogo.giorno);
+    if (!g) return '';
+    const f = testoDi((C.sopralluogo || {}).fasce || [], S.sopralluogo.fascia);
+    return g.data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + (f ? ', ' + f.toLowerCase() : '');
+  }
 
   /* ---------- Lavori già scelti dalla home (preventivo.html?lavori=bagno) ---------- */
   let avvisoPre = '';
@@ -227,7 +261,7 @@
           const sel = S.extra.includes(x.id);
           const q = x.quanti ? campoNumero(`q-${x.id}`, { etichetta: 'Quanti apparecchi?', unita: 'pezzi', min: x.quanti.min, max: x.quanti.max, passo: 1, predefinito: x.quanti.predefinito }, (S.quanti || {})[x.id] == null ? String(x.quanti.predefinito) : S.quanti[x.id], ` data-quanti="${x.id}"`, !sel) : '';
           return `<div class="extra"><label class="scelta scelta--multi${x.quanti ? ' scelta--con-quanti' : ''}"><input type="checkbox" name="extra" value="${x.id}"${sel ? ' checked' : ''}>
-            <span class="scelta__corpo">${icona(x.id)}<span class="scelta__nome">${esc(x.nome)}</span><span class="scelta__testo">${esc(x.testo)}</span><span class="scelta__prezzo">${esc(x.prezzoTesto)}</span><span class="scelta__segno">${segno}</span></span></label>
+            <span class="scelta__corpo">${icona(ICONE[x.id] || x.id)}<span class="scelta__nome">${esc(x.nome)}</span><span class="scelta__testo">${esc(x.testo)}</span><span class="scelta__prezzo">${esc(x.prezzoTesto)}</span><span class="scelta__segno">${segno}</span></span></label>
             ${q ? `<div class="extra-quanti"${sel ? '' : ' hidden'}>${q}</div>` : ''}</div>`;
         }).join('')}
       </fieldset></div>`;
@@ -283,6 +317,7 @@
     if (R.durata) r.push(`Durata indicativa: ${R.durata.testo}`);
     r.push('', `Nome: ${S.nome.trim()}`, `Telefono: ${S.telefono.trim()}`);
     r.push(`Contatto preferito: ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}`);
+    if (sopralluogoTesto()) r.push(`Sopralluogo richiesto: ${sopralluogoTesto()}`);
     r.push('', `Immobile: ${imm.toLowerCase()} a ${comuneScelto()}`, `Quando: ${testoDi(C.tempistiche, S.tempi).toLowerCase()}`, `Finiture: ${R.finitura.nome}`);
     r.push('', '*Lavori*');
     R.righe.forEach(x => r.push(`• ${x.nome}: ${x.dettaglio}${x.compreso ? ' – già compreso' : ` – ${fasciaTesto(x.fascia)}`}`));
@@ -314,8 +349,13 @@
       [6, 'Quando e dove', `${testoDi(C.tempistiche, S.tempi)} · ${comuneScelto()}`],
       [7, 'I tuoi dati', `${S.nome.trim()} · ${S.telefono.trim()} · ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}${S.note.trim() ? ' · Note: ' + S.note.trim() : ''}`]
     ];
+    const fasce = (C.sopralluogo || {}).fasce || [];
+    const g = giornoDi(S.sopralluogo.giorno);
+    const corto = (d, o) => d.toLocaleDateString('it-IT', o).replace('.', '');
+    const giorni = GIORNI.map(x => `<label class="giorno"><input type="radio" name="sop-giorno" value="${x.id}"${x.id === S.sopralluogo.giorno ? ' checked' : ''} aria-label="${esc(x.data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))}${x.pomeriggio ? '' : ', solo mattina'}"><span class="giorno__corpo" aria-hidden="true"><small>${corto(x.data, { weekday: 'short' })}</small><b>${x.data.getDate()}</b><small>${corto(x.data, { month: 'short' })}</small></span></label>`).join('');
+    risposte.push([0, 'Sopralluogo', sopralluogoTesto() || 'Da concordare']);
     return `<div class="risultato">
-      <div class="risultato__testa">${testa('La tua stima indicativa', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
+      <div class="risultato__testa">${testa('La tua stima <em>indicativa</em>', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
       <div class="fascia${lunga ? ' fascia--lunga' : ''}">
         <p class="vh">Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}${C.notaIva ? ', ' + esc(C.notaIva) : ''}.</p>
         <div class="fascia__etichette" aria-hidden="true"><span>da</span><span>a</span></div>
@@ -323,24 +363,49 @@
       </div>
       <p class="fascia__sotto">${R.durata ? `<span>${icona('calendario')}Durata indicativa: <strong>${esc(R.durata.testo)}</strong></span>` : ''}<span>${icona('documento')}${R.righe.length === 1 ? '1 lavoro' : R.righe.length + ' lavori'}${R.extra.length ? ` + ${R.extra.length} extra` : ''}</span>${C.notaIva ? `<span>${icona('info')}Prezzi ${esc(C.notaIva)}</span>` : ''}</p>
       <p class="avviso">${icona('info')}<span>${esc(C.avviso)}</span></p>
+      <section class="sopralluogo" aria-labelledby="sop-titolo">
+        <div class="sopralluogo__testa"><h2 id="sop-titolo">Prenota il <em>sopralluogo</em></h2><p>Facoltativo e gratuito. Scegli giorno e fascia: li scriviamo nel messaggio e ti confermiamo l’orario su WhatsApp.</p></div>
+        <fieldset class="giorni"><legend class="vh">Giorno del sopralluogo (prossimi ${GIORNI.length} giorni di apertura)</legend><div class="giorni__lista">${giorni}</div></fieldset>
+        <fieldset class="segmenti sopralluogo__fasce"><legend class="vh">Fascia del sopralluogo</legend><div class="segmenti__opzioni">${fasce.map(([v, t]) => `<label><input type="radio" name="sop-fascia" value="${v}"${S.sopralluogo.fascia === v && g ? ' checked' : ''}${!g || !g[v] ? ' disabled' : ''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>
+        <p class="sopralluogo__scelta" data-sop-testo role="status">${testoSop()}</p>
+      </section>
       <div class="risultato__azioni">
-        <a class="btn btn--wa btn--grande" data-invia href="${SL.linkWhatsApp(messaggio(R))}" target="_blank" rel="noopener">${icona('wa')}Invia la richiesta su WhatsApp</a>
+        <a class="btn btn--wa btn--grande" data-invia href="${SL.linkWhatsApp(messaggio(R))}" target="_blank" rel="noopener"><span class="btn__in">${icona('wa')}Invia la richiesta su WhatsApp</span></a>
         <div class="risultato__secondarie">
-          <button type="button" class="btn-testo" data-stampa>${icona('stampa')}Scarica il riepilogo</button>
+          <button type="button" class="btn-testo" data-stampa>${icona('stampa')}Scarica il riepilogo (PDF)</button>
           <button type="button" class="btn-testo" data-modifica>${icona('matita')}Modifica le risposte</button>
         </div>
       </div>
       <div class="inviato" data-inviato role="status"></div>
+      <section class="galleria" aria-labelledby="gal-titolo">
+        <h2 id="gal-titolo">Il tuo progetto, <em>finito</em></h2>
+        <div class="galleria__griglia${S.lavori.length === 1 ? ' galleria__griglia--una' : ''}">${SL.cantiereGalleria ? SL.cantiereGalleria(datiCantiere()) : ''}</div>
+        <p class="testo-piccolo">Illustrazioni indicative, non in scala.</p>
+      </section>
       <section class="dettaglio" aria-labelledby="det-titolo">
-        <h2 id="det-titolo">Dettaglio voce per voce</h2>
+        <h2 id="det-titolo">Voce per voce</h2>
         <p class="testo-piccolo">Ogni voce con la sua fascia di prezzo${R.righe.some(x => x.durata) ? ' e la durata indicativa' : ''}.</p>
         <ul class="voci" role="list">${R.righe.map(x => voce(x, false)).join('')}</ul>
         ${R.extra.length ? `<p class="voci__sotto">Extra</p><ul class="voci" role="list">${R.extra.map(x => voce(x, true)).join('')}</ul>` : ''}
       </section>
       <details class="risposte" data-risposte><summary>Le tue risposte ${icona('giu')}</summary>
-        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><dd><button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button></dd></div>`).join('')}</dl>
+        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd><dd>${n ? `<button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button>` : ''}</dd></div>`).join('')}</dl>
       </details>
     </div>`;
+  }
+  const testoSop = () => S.sopralluogo.giorno && sopralluogoTesto()
+    ? `<span>Hai scelto <strong>${esc(sopralluogoTesto())}</strong>: lo trovi già scritto nel messaggio.</span> <button type="button" class="btn-testo" data-sop-togli>Togli</button>`
+    : '<span>Nessun giorno scelto: va bene anche così, ti richiamiamo noi.</span>';
+  function aggiornaSopralluogo() {
+    const g = giornoDi(S.sopralluogo.giorno);
+    $$('input[name="sop-giorno"]', form).forEach(i => { i.checked = i.value === S.sopralluogo.giorno; });
+    $$('input[name="sop-fascia"]', form).forEach(i => { i.disabled = !g || !g[i.value]; i.checked = !!g && i.value === S.sopralluogo.fascia; });
+    const p = $('[data-sop-testo]', form);
+    if (p) p.innerHTML = testoSop();
+    const link = SL.linkWhatsApp(messaggio(SL.calcola(S, C)));
+    const inv = $('[data-invia]', form);
+    if (inv) inv.href = link;
+    navWa.href = link;
   }
 
   function animaRisultato() {
@@ -370,9 +435,8 @@
     const n = S.passo, fine = n === RISULTATO;
     form.innerHTML = PASSI[n]();
     // avanzamento
-    $('[data-avanz-testo]').innerHTML = fine ? '<strong>Stima pronta</strong>' : `Passo <strong>${n}</strong> di ${TOT} · ${NOMI[n - 1]}`;
+    $('[data-avanz-testo]').innerHTML = fine ? '<strong>Stima pronta</strong>' : `Passo <strong>${due(n)}</strong> / ${due(TOT)}<span class="avanz__nome">${NOMI[n - 1]}</span>`;
     $('[data-avanz-barra]').style.setProperty('--a', fine ? 1 : (n - 1) / TOT);
-    $('[data-avanz-tacche]').innerHTML = Array.from({ length: TOT + 1 }, (_, i) => `<i${i < n ? ' class="fatta"' : ''}></i>`).join('');
     $('[data-ricomincia]').hidden = n === 1 && !S.lavori.length && !S.immobile;
     // barra in basso
     bIndietro.hidden = n === 1 || fine;
@@ -391,33 +455,97 @@
       }
       animaRisultato();
     }
-    $$('[data-pd]', form).forEach(SL.primaDopo);
-    disegnaLato();
+    document.documentElement.classList.toggle('al-risultato', fine);
+    if (n === 3 && S.lavori.length && !S.lavori.includes(attivo)) attivo = S.lavori[0];
+    aggiornaCantiere();
+    osservaGruppi();
   }
 
-  function disegnaLato() {
-    if (!lato) return;
-    if (S.passo === RISULTATO) {
-      lato.innerHTML = `<h2>Cosa succede adesso</h2><ol class="lato__passi">
-        <li><strong>Invia la richiesta</strong> su WhatsApp: arriva già completa.</li>
-        <li><strong>Ti richiamiamo</strong> nella fascia oraria che hai scelto.</li>
-        <li><strong>Sopralluogo gratuito</strong> per prendere le misure.</li>
-        <li><strong>Preventivo definitivo</strong>, scritto voce per voce.</li></ol>
-        <p class="lato__nota">${icona('foto')}<span>Nella chat puoi mandarci foto e planimetria.</span></p>`;
-      return;
+  /* =======================================================================
+     IL CANTIERE ANIMATO (js/cantiere.js): a ogni risposta i lavori vanno avanti
+     ======================================================================= */
+  const html = document.documentElement;
+  const cant = pannello && SL.cantiere ? SL.cantiere(pannello) : null;
+  let attivo = null, osservatore = null, bloccaIO = 0;
+  function datiCantiere() {
+    let tempi = null;
+    if (S.passo === 6 && S.tempi) {
+      let d = '';
+      try { const R = SL.calcola(S, C); d = R.durata ? R.durata.testo : ''; } catch (e) { d = ''; }
+      tempi = { inizio: testoDi(C.tempistiche, S.tempi), durata: d };
     }
-    const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome;
-    const fin = (C.finiture.find(f => f.id === S.finitura) || {}).nome;
-    const righe = [
-      ['Immobile', imm, 1],
-      ['Lavori', S.lavori.map(id => lavoro(id).nome).join(', '), 2],
-      ['Finiture', S.massimo >= 4 ? fin : '', 4],
-      ['Extra', S.massimo >= 5 ? (S.extra.length ? S.extra.map(id => C.extra.find(e => e.id === id).nome).join(', ') : (S.massimo > 5 ? 'Nessuno' : '')) : '', 5],
-      ['Quando', testoDi(C.tempistiche, S.tempi), 6],
-      ['Comune', comuneScelto(), 6]
-    ];
-    lato.innerHTML = `<h2>Le tue scelte</h2><dl>${righe.map(([k, v]) => `<div><dt>${k}</dt><dd${v ? '' : ' class="vuoto"'}>${v ? esc(v) : 'Da scegliere'}</dd></div>`).join('')}</dl>
-      <p class="lato__nota">${icona('info')}<span>Le risposte restano salvate su questo dispositivo: puoi chiudere e riprendere quando vuoi.</span></p>`;
+    return {
+      passo: S.passo === RISULTATO ? 8 : S.passo, lavori: S.lavori.slice(), attivo, finitura: S.finitura,
+      finituraNome: (C.finiture.find(f => f.id === S.finitura) || {}).nome, extra: S.extra.slice(),
+      valori: id => SL.valori(C, S, id), nomi: NOMI_STANZE, tempi
+    };
+  }
+  function aggiornaCantiere() {
+    if (!cant) return;
+    if (attivo && !S.lavori.includes(attivo)) attivo = null;
+    cant.aggiorna(datiCantiere());
+  }
+  // i materiali cambiano subito: la scena "respira" un attimo
+  function lampo() {
+    if (ridotto() || !pannello) return;
+    const v = $('.cantiere__vista.attiva', pannello);
+    if (v && v.animate) v.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.22,.61,.36,1)' });
+  }
+  // quanto spazio occupano in alto testata e fascia (telefono)
+  function altoOccupato() {
+    const t = $('[data-testata]');
+    let h = t ? t.offsetHeight : 0;
+    if (pannello && getComputedStyle(pannello).position === 'fixed' && !html.classList.contains('al-risultato')) h += html.classList.contains('fascia-ridotta') ? 52 : pannello.offsetHeight;
+    return h;
+  }
+  // passo 3 con più lavori: la scena segue la scheda di dettaglio che si sta guardando
+  function osservaGruppi() {
+    if (osservatore) { osservatore.disconnect(); osservatore = null; }
+    if (S.passo !== 3 || S.lavori.length < 2 || !('IntersectionObserver' in window)) return;
+    osservatore = new IntersectionObserver(voci => {
+      if (Date.now() < bloccaIO) return;
+      voci.forEach(v => {
+        const id = v.target.id.slice(2);
+        if (v.isIntersecting && id !== attivo) { attivo = id; aggiornaCantiere(); }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    $$('.gruppo', form).forEach(g => osservatore.observe(g));
+  }
+  if (cant) {
+    const sc = $('[data-scene]', pannello);
+    if (sc) sc.setAttribute('aria-hidden', 'true');
+    cant.alScegliere(id => {
+      attivo = id;
+      if (S.passo !== 3) return;
+      const g = document.getElementById('g-' + id);
+      if (!g) return;
+      bloccaIO = Date.now() + 1100;
+      window.scrollTo({ top: Math.max(0, window.scrollY + g.getBoundingClientRect().top - altoOccupato() - 18), behavior: ridotto() ? 'auto' : 'smooth' });
+    });
+    // telefono: la fascia si riduce (e si riapre) con un tocco
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cantiere__riduci';
+    b.innerHTML = icona('giu');
+    pannello.appendChild(b);
+    const etichetta = () => {
+      const r = html.classList.contains('fascia-ridotta');
+      b.setAttribute('aria-expanded', String(!r));
+      b.setAttribute('aria-label', r ? 'Mostra l’illustrazione del cantiere' : 'Riduci l’illustrazione del cantiere');
+    };
+    etichetta();
+    b.addEventListener('click', () => {
+      const prima = colonna.getBoundingClientRect().top;
+      const r = !html.classList.contains('fascia-ridotta');
+      html.classList.toggle('fascia-ridotta', r);
+      try { sessionStorage.setItem('sl-fascia-ridotta', r ? '1' : '0'); } catch (e) { /* niente */ }
+      etichetta();
+      const dopo = colonna.getBoundingClientRect().top;
+      if (!ridotto() && colonna.animate && Math.abs(prima - dopo) > 1) {
+        colonna.animate([{ transform: `translate3d(0,${(prima - dopo).toFixed(1)}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: 640, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+    });
+    pannello.addEventListener('click', e => { if (html.classList.contains('fascia-ridotta') && e.target.closest('.cantiere__piede')) b.click(); });
   }
 
   let animando = false;
@@ -478,6 +606,7 @@
     const v = e.target.closest('[data-vai]');
     if (v) { vai(+v.dataset.vai, -1); return; }
     if (e.target.closest('[data-copia]')) { copia(); return; }
+    if (e.target.closest('[data-sop-togli]')) { S.sopralluogo = { giorno: '', fascia: '' }; salva(); aggiornaSopralluogo(); return; }
     if (e.target.closest('[data-invia]')) inviato();
   });
 
@@ -502,6 +631,7 @@
       if (t.checked) {
         if (lavoro(id).esclusivo) S.lavori = [id]; else if (!S.lavori.includes(id)) S.lavori.push(id);
         inizializza(id);
+        attivo = id;
       } else S.lavori = S.lavori.filter(x => x !== id);
       S.lavori = C.lavori.filter(l => S.lavori.includes(l.id)).map(l => l.id); // ordine del listino
       const completa = S.lavori.includes('completa');
@@ -518,8 +648,10 @@
       const l = lavoro(id);
       $$(`[data-lavoro="${id}"]`, form).forEach(el => { const q = l.domande.find(x => x.id === el.dataset.domanda); if (q && q.se) el.hidden = !visibile(l, q); });
       togliErrore('g-' + id);
+      attivo = id;
+      lampo();
     }
-    else if (t.name === 'finitura') { S.finitura = t.value; togliErrore('g-finitura'); }
+    else if (t.name === 'finitura') { S.finitura = t.value; togliErrore('g-finitura'); lampo(); }
     else if (t.name === 'extra') {
       S.extra = t.checked ? C.extra.filter(x => x.id === t.value || S.extra.includes(x.id)).map(x => x.id) : S.extra.filter(x => x !== t.value);
       const box = t.closest('.extra').querySelector('.extra-quanti');
@@ -533,9 +665,17 @@
     }
     else if (t.name === 'contatto') S.contatto = t.value;
     else if (t.name === 'fascia') S.fascia = t.value;
+    else if (t.name === 'sop-giorno') {
+      const g = giornoDi(t.value);
+      if (!g) return;
+      S.sopralluogo.giorno = t.value;
+      if (!S.sopralluogo.fascia || !g[S.sopralluogo.fascia]) S.sopralluogo.fascia = g.mattina ? 'mattina' : 'pomeriggio';
+      aggiornaSopralluogo();
+    }
+    else if (t.name === 'sop-fascia') { S.sopralluogo.fascia = t.value; aggiornaSopralluogo(); }
     else return;
     salva();
-    disegnaLato();
+    aggiornaCantiere();
   });
 
   form.addEventListener('input', e => {
@@ -549,13 +689,23 @@
     else if (t.id === 'note') { S.note = t.value; const k = $('[data-contatore]', form); if (k) k.textContent = t.value.length; }
     else return;
     salva();
-    if (t.id === 'comune-altro') disegnaLato();
   });
 
   /* ---------- Tastiera aperta sul telefono: la barra in basso si fa da parte ---------- */
   const touch = window.matchMedia('(pointer: coarse)');
-  form.addEventListener('focusin', e => { if (touch.matches && e.target.matches('input[type="text"], input[type="tel"], textarea')) nav.classList.add('wiz-nav--via'); });
-  form.addEventListener('focusout', () => { setTimeout(() => { if (!form.contains(document.activeElement) || !document.activeElement.matches('input[type="text"], input[type="tel"], textarea')) nav.classList.remove('wiz-nav--via'); }, 80); });
+  const scrive = el => el && el.matches && el.matches('input[type="text"], input[type="tel"], textarea, select');
+  form.addEventListener('focusin', e => {
+    if (touch.matches && scrive(e.target)) { nav.classList.add('wiz-nav--via'); if (pannello) pannello.classList.add('via'); }
+    const g = S.passo === 3 && e.target.closest('.gruppo');
+    if (g && g.id.slice(2) !== attivo) { attivo = g.id.slice(2); aggiornaCantiere(); }
+  });
+  form.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (form.contains(document.activeElement) && scrive(document.activeElement)) return;
+      nav.classList.remove('wiz-nav--via');
+      if (pannello) pannello.classList.remove('via');
+    }, 80);
+  });
 
   /* ---------- Risultato: invio, copia, stampa ---------- */
   function inviato() {
@@ -597,7 +747,7 @@
   if (dlg) {
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-chiudi]')) dlg.close(); if (e.target.closest('[data-conferma]')) { dlg.close(); ricomincia(); } });
   }
-  function ricomincia() { S = vuoto(); avvisoPre = ''; salva(); vai(1, -1); }
+  function ricomincia() { S = vuoto(); avvisoPre = ''; attivo = null; salva(); vai(1, -1); }
 
   disegna();
 })();

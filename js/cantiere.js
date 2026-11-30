@@ -394,7 +394,7 @@
   /* =======================================================================
      PANNELLO: scena attiva, didascalia, schede delle stanze, tempi
      ======================================================================= */
-  const FASI = ['', 'Lo stato di partenza', 'Le stanze da rifare', 'Demolizione e impianti', 'Posa e finiture', 'Gli ultimi dettagli', 'I tempi del cantiere', 'Finito, con le luci accese', 'Il tuo progetto, finito'];
+  const FASI = ['', 'Lo stato di partenza', 'Le stanze scelte', 'Demolizione e impianti', 'Posa e finiture', 'Gli ultimi dettagli', 'I tempi del cantiere', 'Finito, con le luci accese', 'Il tuo progetto, finito'];
   const FASI_ID = { pavimenti: { 3: 'Rimozione del pavimento' }, imbiancatura: { 3: 'Stuccatura e protezioni', 4: 'Pittura' }, elettrico: { 3: 'Tracce e cavi', 4: 'Prese e punti luce' }, idraulico: { 3: 'Tubi nuovi' }, infissi: { 3: 'Rimozione dei vecchi infissi', 4: 'Posa dei nuovi infissi' }, cartongesso: { 3: 'Struttura metallica', 4: 'Lastre e controsoffitto' } };
 
   function classiDi(o, id) {
@@ -442,7 +442,7 @@
     function aggiorna(o) {
       const lavori = o.lavori || [];
       let id = o.attivo && lavori.includes(o.attivo) ? o.attivo : (lavori[0] || null);
-      const vista = id || 'pavimenti';
+      const vista = id || 'imbiancatura';
       const indietro = o.passo < ultimoPasso;
       // scena attiva: dissolvenza tra le stanze
       const w = scena(vista);
@@ -483,6 +483,7 @@
       if (lavori.length > 1 && o.passo >= 2 && o.passo <= 7) {
         schede.innerHTML = lavori.map(l => `<button type="button" data-scheda="${l}" aria-pressed="${l === id}">${NOMI[l] || l}</button>`).join('');
       } else schede.innerHTML = '';
+      radice.classList.toggle('con-schede', !!schede.firstChild);
       // tempi (passo 6)
       radice.classList.toggle('con-tempi', o.passo === 6 && !!o.tempi);
       if (o.passo === 6 && o.tempi) {

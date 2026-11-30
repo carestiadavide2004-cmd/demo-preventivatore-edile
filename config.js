@@ -258,9 +258,9 @@ window.CONFIG = {
 
   /* Passo 4 — finiture: moltiplicano il costo di ogni lavoro (non gli extra). */
   finiture: [
-    { id: 'base', nome: 'Base', fattore: 0.85, testo: 'Materiali di buona qualità e scelte essenziali.', pos: '40% 55%' },
-    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Materiali di marca, grandi piastrelle e qualche dettaglio in più.', pos: '50% 50%' },
-    { id: 'premium', nome: 'Premium', fattore: 1.35, testo: 'Materiali pregiati, grandi formati e lavorazioni su misura.', pos: '50% 60%' }
+    { id: 'base', nome: 'Base', fattore: 0.85, testo: 'Bianchi puliti, materiali di buona qualità e scelte essenziali.', pos: '40% 55%' },
+    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Legno chiaro, grigi caldi e grandi formati di marca.', pos: '50% 50%' },
+    { id: 'premium', nome: 'Premium', fattore: 1.35, testo: 'Marmo, ottone e luci LED, con lavorazioni su misura.', pos: '50% 60%' }
   ],
 
   /* Passo 5 — extra (non moltiplicati dalla finitura) */
@@ -291,6 +291,12 @@ window.CONFIG = {
   /* Passo 7 */
   fasceRichiamo: [['mattina', 'Mattina (9–13)'], ['pomeriggio', 'Pomeriggio (14–18)'], ['indifferente', 'Indifferente']],
   limiti: { nome: 60, note: 300 },
+
+  /* Sopralluogo: si prenota nei prossimi 14 giorni di apertura (domeniche, giorni di chiusura e festivi esclusi).
+     Mattina e pomeriggio seguono gli orari qui sopra: il sabato, per esempio, solo mattina. */
+  sopralluogo: { giorni: 14, fasce: [['mattina', 'Mattina'], ['pomeriggio', 'Pomeriggio']] },
+  // festivi nazionali (mese-giorno); la Pasquetta si calcola da sola
+  festivi: ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'],
 
   /* Avviso sotto la fascia di prezzo */
   avviso: 'Stima indicativa basata su prezzi medi. Il preventivo definitivo viene fatto dopo il sopralluogo gratuito.',

@@ -101,6 +101,7 @@
     const h = document.documentElement;
     const hero = $('[data-hero]');
     const menu = $('#menu');
+    const fissa = t.hasAttribute('data-testata-fissa'); // preventivatore: la testata resta sempre al suo posto
     let fineHero = 0, ultimo = window.scrollY, attesa = false;
     const misura = () => { fineHero = hero ? hero.offsetHeight - t.offsetHeight : 0; };
     const aggiorna = () => {
@@ -108,7 +109,7 @@
       const y = window.scrollY;
       t.classList.toggle('scorsa', y > 10);
       if (hero) t.classList.toggle('su-foto', y < fineHero);
-      if (y > ultimo + 4 && y > 180 && !(menu && menu.open) && !t.contains(document.activeElement)) t.classList.add('via');
+      if (!fissa && y > ultimo + 4 && y > 180 && !(menu && menu.open) && !t.contains(document.activeElement)) t.classList.add('via');
       else if (y < ultimo - 4 || y < 180) t.classList.remove('via');
       ultimo = y;
     };
