@@ -88,7 +88,7 @@ window.CONFIG = {
 
   /* ---------- Comuni serviti (anche nel preventivatore, più "Altro") ---------- */
   comuni: ['Pescara', 'Montesilvano', 'Spoltore', 'Francavilla al Mare', 'Chieti', 'San Giovanni Teatino',
-    'Città Sant\'Angelo', 'Silvi', 'Cepagatti', 'Pianella', 'Moscufo', 'Loreto Aprutino', 'Penne', 'Ortona'],
+    'Città Sant’Angelo', 'Silvi', 'Cepagatti', 'Pianella', 'Moscufo', 'Loreto Aprutino', 'Penne', 'Ortona'],
 
   /* ---------- Servizi in home page (la foto è in assets/img/servizi/) ----------
      "lavori" = quali lavori vengono già scelti nel preventivatore aprendo la scheda. */
@@ -272,7 +272,7 @@ window.CONFIG = {
     // costo = aBagno × bagni dei lavori scelti (almeno 1)
     { id: 'arredoBagno', nome: 'Arredo bagno', testo: 'Mobile, specchio e accessori', aBagno: 1100, prezzoTesto: '1.100 € a bagno' },
     // costo = aPezzo × quanti
-    { id: 'condizionatori', nome: 'Condizionatori', testo: 'Fornitura e installazione', aPezzo: 950, prezzoTesto: '950 € l\'uno', quanti: { min: 1, max: 8, predefinito: 2 } },
+    { id: 'condizionatori', nome: 'Condizionatori', testo: 'Fornitura e installazione', aPezzo: 950, prezzoTesto: '950 € l’uno', quanti: { min: 1, max: 8, predefinito: 2 } },
     // costo = fisso
     { id: 'pulizia', nome: 'Pulizia finale professionale', testo: 'Casa pronta da abitare', fisso: 350, prezzoTesto: '350 €' }
   ],

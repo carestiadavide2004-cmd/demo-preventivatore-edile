@@ -14,7 +14,7 @@ Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
 - [x] 7. Preventivatore: prenota il sopralluogo (giorno + fascia) nel messaggio WhatsApp, riepilogo PDF elegante
 - [x] 8. Lavori: restyling
 - [x] 9. Privacy e 404 nello stile nuovo
-- [ ] 10. Revisione da art director (390/768/1440), due giri di rifinitura
+- [x] 10. Revisione da art director (390/768/1440), due giri di rifinitura
 - [ ] 11. Controlli Playwright (Chromium, max 5 minuti) + fluidità
 - [ ] 12. Commit, push, verifica online, riassunto finale
 
@@ -25,4 +25,5 @@ Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
 - 30/11/2026 — Preventivatore finito (punti 6–7): js/cantiere.js disegna 9 scene isometriche in SVG (bagno, cucina, pavimenti, imbiancatura, elettrico, idraulico, infissi, cartongesso, casa intera) che avanzano a ogni passo; telefono = fascia scura fissa in alto (30% dello schermo, si riduce con un tocco, si nasconde mentre si scrive); computer = pannello a destra fisso. Sopralluogo prenotabile (14 giorni di apertura, festivi esclusi, sabato solo mattina) nel messaggio WhatsApp; galleria delle stanze finite; riepilogo PDF sobrio. Prove: 7.900–10.800 € ok, Indietro ripristina scena e risposte, nessun errore in console.
 - 30/11/2026 — Lavori finita (punto 8): titolo grande, filtri a testo con i numeri, griglia editoriale alternata con foto prima/dopo che si rivelano, arrivo diretto da lavori.html#id (dalla home), foto a tutto schermo con X grande, frecce, contatore 01 / 06, Prima/Dopo, swipe ed Esc. Testi dei 6 lavori riscritti in config.js per coincidere con le nuove foto.
 - 30/11/2026 — Privacy e 404 nello stile nuovo (punto 9); file vecchi non usati tolti.
-- Prossimo: og.jpg e icone nello stile nuovo, poi revisione da art director (punto 10). Ancora niente push finché privacy, lavori e 404 non sono nello stile nuovo.
+- 30/11/2026 — og.jpg e icone nuove; revisione da art director a 390/768/1440 (home, Come lavoriamo 5 passi, materiali, preventivo bagno e cucina con le 3 finiture, risultato) con due giri di rifinitura (punto 10).
+- Prossimo: punto 11 (controlli Playwright e fluidità), poi push e verifica online. Ancora niente push finché privacy, lavori e 404 non sono nello stile nuovo.

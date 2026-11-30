@@ -394,10 +394,11 @@ html[data-fondo-attivo="travertino"] [data-fondo="grafite"] > * { opacity: 0; }
 }
 
 /* ---------- 17. Zone ---------- */
-.zone__lista { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; font: 400 clamp(1.5rem, 3.6vw, 3.25rem)/1.3 var(--f-titolo); }
+/* il rombo sta prima di ogni comune; quello a inizio riga resta fuori dalla zona visibile: nessuna riga comincia o finisce con un separatore */
+.zone__lista { --sep: calc(6px + 2 * clamp(12px, 1.6vw, 24px)); display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; margin-left: calc(var(--sep) * -1); clip-path: inset(-24px -24px -24px var(--sep)); font: 400 clamp(1.5rem, 3.6vw, 3.25rem)/1.3 var(--f-titolo); }
 .zone__lista li { display: inline-flex; align-items: center; }
 .zone__lista li:nth-child(3n+2) { font-style: italic; }
-.zone__lista li:not(:last-child)::after { content: ""; width: 6px; height: 6px; margin-inline: clamp(12px, 1.6vw, 24px); background: var(--ottone); transform: rotate(45deg); }
+.zone__lista li::before { content: ""; flex: none; width: 6px; height: 6px; margin-inline: clamp(12px, 1.6vw, 24px); background: var(--ottone); transform: rotate(45deg); }
 .zone__nota { margin-top: clamp(28px, 4vw, 48px); max-width: 34em; color: var(--fumo); }
 
 /* ---------- 18. Domande frequenti ---------- */

@@ -121,3 +121,10 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Testi dei 6 lavori riscritti per coincidere con le foto "dopo" nuove (marmo grigio, isola in marmo, terracotta, spina di pesce, luci a binario, attico): i titoli compaiono anche nella home.
 - Lavori: griglia editoriale alternata (foto a sinistra, poi a destra), filtri a testo con il numero; dalla home "lavori.html#id" porta dritti al lavoro, segnato con "il lavoro che hai scelto". Le foto a tutto schermo restano come prima (X grande, frecce, contatore, swipe, Esc, tocco per prima/dopo).
 - Privacy e 404 senza animazioni allo scorrimento (pagine leggere). Privacy: aggiunto il giorno e la fascia del sopralluogo tra i dati; data di aggiornamento 30 novembre 2026 in config.js. 404 scura, "Questa stanza non esiste", con base del repository per funzionare a ogni profondità.
+
+## Revisione da art director (30/11/2026)
+- Primo giro: sul fondo chiaro la sezione scura che sta uscendo sparisce del tutto (prima restava al 10% e le foto sembravano sbiadite per errore); sul fondo scuro la sezione chiara resta in penombra al 10%, che è elegante. Un elemento con il focus da tastiera resta sempre visibile.
+- Tablet in verticale (640–1023 px, alto almeno 860): in "Come lavoriamo" casa più grande e testi più ampi, senza il vuoto in basso.
+- Computer: i fogli "Approvato" del passo Pratiche spostati verso la casa, staccati dal testo.
+- Secondo giro: elenco dei comuni con il rombo solo tra due nomi sulla stessa riga (nessuna riga comincia o finisce con un separatore); apostrofi tipografici (’) nei testi visibili.
+- Anteprima social e icone rifatte con i caratteri del sito: "&" in Bodoni corsivo color ottone su grafite.

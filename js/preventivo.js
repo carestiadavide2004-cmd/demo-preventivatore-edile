@@ -274,7 +274,7 @@
         <fieldset class="segmenti segmenti--colonna" id="g-tempi"><legend>Quando vorresti iniziare?</legend><div class="segmenti__opzioni">
           ${C.tempistiche.map(([v, t]) => `<label><input type="radio" name="tempi" value="${v}"${S.tempi === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
         </div>${erroreHtml('g-tempi')}</fieldset>
-        <div class="campo"><label class="campo__etichetta" for="comune">In quale comune si trova l'immobile?</label>
+        <div class="campo"><label class="campo__etichetta" for="comune">In quale comune si trova l’immobile?</label>
           <select class="ingresso" id="comune" aria-describedby="comune-e"><option value="">Scegli il comune</option>
             ${C.comuni.map(c => `<option${S.comune === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}<option value="altro"${altro ? ' selected' : ''}>Altro comune</option>
           </select>${erroreHtml('comune')}</div>
@@ -300,7 +300,7 @@
         </div></fieldset>
         <p class="info-foto">${icona('foto')}<span>Potrai inviare foto e planimetria direttamente nella chat di WhatsApp.</span></p>
         <div class="campo"><label class="campo__etichetta" for="note">Note <span class="testo-piccolo">(facoltative)</span></label>
-          <textarea class="ingresso" id="note" rows="4" maxlength="${C.limiti.note}" placeholder="Per esempio: secondo piano senza ascensore, vorrei iniziare dopo l'estate…" aria-describedby="note-c">${esc(S.note)}</textarea>
+          <textarea class="ingresso" id="note" rows="4" maxlength="${C.limiti.note}" placeholder="Per esempio: secondo piano senza ascensore, vorrei iniziare dopo l’estate…" aria-describedby="note-c">${esc(S.note)}</textarea>
           <p class="contatore" id="note-c"><span data-contatore>${S.note.length}</span>/${C.limiti.note}</p></div>
         <p class="nota-privacy">I dati inviati servono solo per rispondere alla tua richiesta. Leggi l'<a href="privacy.html">informativa privacy</a>.</p>
       </div>`;
