@@ -16,7 +16,7 @@ Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
 - [x] 9. Privacy e 404 nello stile nuovo
 - [x] 10. Revisione da art director (390/768/1440), due giri di rifinitura
 - [x] 11. Controlli Playwright (Chromium, max 5 minuti) + fluidità
-- [ ] 12. Commit, push, verifica online, riassunto finale
+- [x] 12. Commit, push, verifica online, riassunto finale
 
 ## Dove sono arrivato
 (aggiornato a ogni passo)
@@ -27,4 +27,4 @@ Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
 - 30/11/2026 — Privacy e 404 nello stile nuovo (punto 9); file vecchi non usati tolti.
 - 30/11/2026 — og.jpg e icone nuove; revisione da art director a 390/768/1440 (home, Come lavoriamo 5 passi, materiali, preventivo bagno e cucina con le 3 finiture, risultato) con due giri di rifinitura (punto 10).
 - 30/11/2026 — Controlli Playwright (punto 11), 62 su 62 in 79 secondi, Chromium a 390 e 1440: console pulita e nessuno scorrimento laterale su tutte le 5 pagine, nessuna richiesta esterna e nessun cookie, scenario di prova 7.900–10.800 €, Avanti/Indietro conservano risposte e scena, WhatsApp 393240806426 con tutte le risposte e il giorno del sopralluogo, casa a 36°/108°/180°/252°/324° a metà dei passi (72° per passo), scorrendo tutta la home 0 fotogrammi oltre 50 ms e solo 8–12 ms di impaginazione in tutto (animazioni solo transform, opacity, clip-path).
-- Prossimo: push e verifica online (punto 12). Ancora niente push finché privacy, lavori e 404 non sono nello stile nuovo.
+- 30/11/2026 — Push fatto, GitHub Pages aggiornato; online gli stessi 62 controlli passano tutti (88 secondi). File di lavoro esclusi dal sito con _config.yml (punto 12). Lavoro del brief LUSSO completato. Ancora niente push finché privacy, lavori e 404 non sono nello stile nuovo.

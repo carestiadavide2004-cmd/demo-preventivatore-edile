@@ -128,3 +128,6 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 - Computer: i fogli "Approvato" del passo Pratiche spostati verso la casa, staccati dal testo.
 - Secondo giro: elenco dei comuni con il rombo solo tra due nomi sulla stessa riga (nessuna riga comincia o finisce con un separatore); apostrofi tipografici (’) nei testi visibili.
 - Anteprima social e icone rifatte con i caratteri del sito: "&" in Bodoni corsivo color ottone su grafite.
+
+## Pubblicazione (30/11/2026)
+- I file di lavoro (BRIEF-LUSSO, DECISIONI, DIREZIONE, PROGRESSO) venivano pubblicati da GitHub Pages come pagine leggibili (per esempio /BRIEF-LUSSO.md). Aggiunto _config.yml che li esclude dal sito: restano nel repository per riprendere il lavoro. I crediti delle foto (credits.md) restano pubblici.
