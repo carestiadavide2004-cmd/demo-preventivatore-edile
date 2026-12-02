@@ -593,7 +593,7 @@
   /* =======================================================================
      PANNELLO: scena attiva, didascalia, schede delle stanze, tempi
      ======================================================================= */
-  const FASI = ['', 'Lo stato di partenza', 'Le stanze scelte', 'Demolizione e impianti', 'Posa e finiture', 'Gli ultimi dettagli', 'I tempi del cantiere', 'Finito, con le luci accese', 'Il tuo progetto, finito'];
+  const FASI = ['', 'Lo stato di partenza', 'I lavori scelti', 'Demolizione e impianti', 'Posa e finiture', 'Gli ultimi dettagli', 'I tempi del cantiere', 'Finito, con le luci accese', 'Il tuo progetto, finito'];
   const FASI_ID = { pavimenti: { 3: 'Rimozione del pavimento' }, imbiancatura: { 3: 'Stuccatura e protezioni', 4: 'Pittura' }, elettrico: { 3: 'Tracce e cavi', 4: 'Prese e punti luce' }, idraulico: { 3: 'Tubi nuovi' }, infissi: { 3: 'Rimozione dei vecchi infissi', 4: 'Posa dei nuovi infissi' }, cartongesso: { 3: 'Struttura metallica', 4: 'Lastre e stuccatura' }, intonaci: { 3: 'Pareti pulite e guide', 4: 'Intonaco e finitura' }, facciata: { 3: 'Ponteggio e preparazione', 4: 'Finitura e tinta' }, tetto: { 3: 'Via il vecchio manto', 4: 'Posa delle tegole' }, nuova: { 2: 'Il terreno e le misure', 3: 'Fondazioni e struttura', 7: 'La casa finita' } };
 
   function classiDi(o, id) {

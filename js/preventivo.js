@@ -222,9 +222,11 @@
   const compresoTesto = () => senzaPrezzo() ? 'Si valuta sul progetto' : 'Già compreso';
   function passo2() {
     const escl = esclusivo();
+    const normali = C.lavori.filter(l => !l.esclusivo);
+    const ultimaSola = normali.length % 2 ? normali[normali.length - 1].id : '';
     const card = l => {
       const larga = !!l.esclusivo, sel = S.lavori.includes(l.id), off = !l.esclusivo && !!escl;
-      return `<label class="scelta scelta--multi${larga ? ' scelta--larga' : ''}"><input type="checkbox" name="lavori" value="${l.id}"${sel ? ' checked' : ''}${off ? ' disabled' : ''}>
+      return `<label class="scelta scelta--multi${larga ? ' scelta--larga' : ''}${ultimaSola === l.id ? ' scelta--piena' : ''}"><input type="checkbox" name="lavori" value="${l.id}"${sel ? ' checked' : ''}${off ? ' disabled' : ''}>
         <span class="scelta__corpo">${icona(l.id)}${larga ? '<div>' : ''}<span class="scelta__nome">${esc(l.nome)}</span>
         <span class="scelta__testo${larga ? '' : ' scelta__testo--breve'}">${esc(l.testo)}</span>${larga ? '</div>' : ''}
         <span class="scelta__compreso">${compresoTesto()}</span><span class="scelta__segno">${segno}</span></span></label>`;
