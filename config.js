@@ -8,8 +8,8 @@ window.CONFIG = {
   /* ---------- L'impresa ---------- */
   impresa: {
     nome: 'Squadra & Livella',
-    attivita: 'Ristrutturazioni chiavi in mano',
-    zona: 'Pescara e provincia',
+    attivita: 'Impresa edile',
+    zona: 'Chieti, Pescara e Val Pescara',
     indirizzo: 'Via Esempio 12, 65121 Pescara',
     telefono: '324 080 6426',
     telefonoLink: '+393240806426',
@@ -27,7 +27,7 @@ window.CONFIG = {
     piva: '00000000000',
     sede: 'Sede legale di esempio, Pescara',
     emailPrivacy: 'privacy@esempio.it',
-    aggiornamentoPrivacy: '30 novembre 2026'
+    aggiornamentoPrivacy: '2 dicembre 2026'
   },
 
   /* ---------- Orari dell'ufficio ----------
@@ -45,87 +45,90 @@ window.CONFIG = {
 
   /* ---------- Testi della home ---------- */
   testi: {
-    heroEtichetta: 'Ristrutturazioni di pregio · Pescara',
+    heroEtichetta: 'Impresa edile · Chieti e Pescara',
     // tra *asterischi* la parola in corsivo
-    heroTitolo: 'Spazi che *durano* nel tempo',
-    heroSotto: 'Case e appartamenti di pregio, dal progetto alla consegna delle chiavi, con un solo referente.',
+    heroTitolo: 'Dal primo mattone all’ultima *finitura*',
+    heroSotto: 'Nuove costruzioni, ristrutturazioni, intonaci e cartongesso tra Chieti e Pescara. Un solo referente, un preventivo chiaro, un cantiere in ordine.',
     // messaggio già scritto dei pulsanti "Scrivici su WhatsApp"
-    messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro di ristrutturazione.'
+    messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro edile.'
   },
 
-  /* Come lavoriamo (5 passi) */
+  /* Come lavoriamo (5 passi): valgono per una casa nuova e per una ristrutturazione */
   passi: [
-    { titolo: 'Sopralluogo gratuito', testo: 'Veniamo a vedere casa tua, prendiamo le misure e ascoltiamo cosa ti serve. Senza impegno.' },
-    { titolo: 'Progetto e preventivo dettagliato', testo: 'Ricevi un preventivo scritto voce per voce, con materiali, tempi e costi. Niente sorprese a lavori iniziati.' },
-    { titolo: 'Pratiche', testo: 'Il nostro tecnico prepara il progetto e presenta le pratiche in Comune, quando servono.' },
-    { titolo: 'Lavori con un unico referente', testo: 'Un solo responsabile coordina muratori, idraulici ed elettricisti e ti aggiorna ogni settimana.' },
-    { titolo: 'Consegna e pulizia finale', testo: 'Ti consegniamo la casa pulita e pronta da abitare, con le certificazioni degli impianti.' }
+    { titolo: 'Sopralluogo', testo: 'Veniamo sul posto, che sia un terreno, una casa abitata o un rustico. Prendiamo le misure e ascoltiamo cosa ti serve.' },
+    { titolo: 'Progetto e preventivo scritto', testo: 'Ricevi il preventivo voce per voce: lavorazioni, materiali, tempi e costi. Lo leggi con calma e lo capisci.' },
+    { titolo: 'Pratiche e permessi', testo: 'Prima si mettono a posto i documenti in Comune, poi si monta il ponteggio. Ti diciamo noi cosa serve.' },
+    { titolo: 'Cantiere con un solo referente', testo: 'Muratori, intonacatori, cartongessisti e impiantisti li coordina una persona sola. Tu hai un numero da chiamare.' },
+    { titolo: 'Consegna', testo: 'Finiture controllate insieme, cantiere smontato, tutto pulito. Le chiavi e i documenti sono tuoi.' }
   ],
 
   /* Perché sceglierci: punti di forza SENZA numeri inventati (icona = nome in img/icone.svg) */
   puntiForza: [
-    { icona: 'referente', titolo: 'Un solo referente', testo: 'Parli sempre con la stessa persona, dal sopralluogo alla consegna delle chiavi.' },
-    { icona: 'documento', titolo: 'Preventivo voce per voce', testo: 'Sai cosa paghi e perché: materiali, lavorazioni e tempi scritti nero su bianco.' },
-    { icona: 'calendario', titolo: 'Tempi scritti nel contratto', testo: 'Concordiamo un calendario dei lavori. Se qualcosa cambia, lo sai subito, non a fine mese.' },
-    { icona: 'squadra', titolo: 'Squadre nostre', testo: 'Muratori, idraulici ed elettricisti abituati a lavorare insieme, senza rimpalli tra ditte.' },
-    { icona: 'pulito', titolo: 'Cantiere pulito e protetto', testo: 'Proteggiamo pavimenti e mobili e a fine giornata lasciamo tutto in ordine.' },
-    { icona: 'scudo', titolo: 'Lavori garantiti', testo: 'Impianti a norma con le dichiarazioni di conformità e la garanzia di legge sui lavori.' }
+    { icona: 'referente', titolo: 'Un solo referente', testo: 'Dal sopralluogo alla consegna parli con la stessa persona. Niente rimpalli tra ditte.' },
+    { icona: 'documento', titolo: 'Preventivo scritto', testo: 'Voce per voce, con materiali e quantità. Se in cantiere cambia qualcosa, prima si scrive e poi si fa.' },
+    { icona: 'calendario', titolo: 'Tempi messi nero su bianco', testo: 'Nel contratto ci sono la data di inizio e quella di fine. Se il meteo ci ferma, lo sai subito.' },
+    { icona: 'pulito', titolo: 'Cantiere in ordine', testo: 'Pavimenti e mobili protetti, attrezzi raccolti, passaggi liberi. A fine giornata si pulisce.' },
+    { icona: 'scudo', titolo: 'Smaltimento a norma', testo: 'Le macerie vanno in un impianto autorizzato e ricevi i documenti del trasporto.' },
+    { icona: 'squadra', titolo: 'Tutti i mestieri insieme', testo: 'Muratura, intonaci, cartongesso, pavimenti e impianti seguono un solo calendario.' }
   ],
 
   /* Domande frequenti */
   faq: [
-    { domanda: 'Il prezzo del preventivatore è quello finale?', risposta: 'No: è una stima indicativa basata su prezzi medi. Il prezzo definitivo arriva dopo il sopralluogo gratuito, scritto voce per voce.' },
-    { domanda: 'Il sopralluogo è davvero gratuito?', risposta: 'Sì. Veniamo a vedere casa tua, prendiamo le misure e ti lasciamo un preventivo scritto, senza impegno.' },
-    { domanda: 'Quanto durano i lavori?', risposta: 'Dipende dal lavoro: un bagno richiede di solito 3–4 settimane, una casa intera qualche mese. Nel preventivo trovi il calendario con le date di inizio e fine.' },
-    { domanda: 'Posso vivere in casa durante i lavori?', risposta: 'Per i lavori in una stanza, di solito sì: chiudiamo e proteggiamo la zona del cantiere. Per una ristrutturazione completa conviene trasferirsi per qualche settimana: lo valutiamo insieme al sopralluogo.' },
-    { domanda: 'Come si paga?', risposta: 'Con bonifico, a stati di avanzamento: un acconto alla firma, poi rate legate ai lavori fatti e il saldo alla consegna. Tutto scritto nel contratto.' },
-    { domanda: 'I lavori sono garantiti?', risposta: 'Sì: i lavori hanno la garanzia di legge e per gli impianti ricevi le dichiarazioni di conformità.' },
-    { domanda: 'Vi occupate voi delle pratiche?', risposta: 'Sì, se scegli "Progettazione e pratiche": il nostro tecnico prepara il progetto e presenta le pratiche in Comune.' }
+    { domanda: 'Il prezzo del preventivatore è quello finale?', risposta: 'No, è una stima indicativa con prezzi medi. Il prezzo vero arriva dopo il sopralluogo, scritto voce per voce.' },
+    { domanda: 'Perché per una casa nuova non vedo il prezzo?', risposta: 'Perché dipende dal terreno, dal progetto e dalle strutture. Nel preventivatore ci dici metri e tipo di costruzione e prenoti il sopralluogo: il prezzo si fa sul progetto.' },
+    { domanda: 'Quanto durano i lavori?', risposta: 'Dipende dal lavoro e, per facciate e tetti, anche dal meteo. Il preventivatore ti dà una durata indicativa. Nel contratto trovi la data di inizio e quella di fine.' },
+    { domanda: 'Posso restare in casa durante i lavori?', risposta: 'Per una stanza, una facciata o un tetto di solito sì: chiudiamo e proteggiamo la zona del cantiere. Per una ristrutturazione completa conviene spostarsi: lo decidiamo insieme al sopralluogo.' },
+    { domanda: 'Chi porta via le macerie?', risposta: 'Noi. Le portiamo in un impianto autorizzato. Nel preventivo lo smaltimento è una voce a parte, così vedi quanto pesa.' },
+    { domanda: 'Il ponteggio è compreso?', risposta: 'Nella voce «Facciata e cappotto termico» sì. Per gli altri lavori esterni lo valutiamo al sopralluogo e lo scriviamo nel preventivo.' },
+    { domanda: 'Fate anche lavori piccoli?', risposta: 'Sì: una parete in cartongesso, una rasatura, un bagno. Con il preventivatore vedi subito un ordine di prezzo.' }
   ],
 
   /* Social (lasciare vuoto se l'impresa non li usa). Esempio: [{ nome: 'Instagram', url: 'https://www.instagram.com/…' }] */
   social: [],
 
   /* ---------- Comuni serviti (anche nel preventivatore, più "Altro") ---------- */
-  comuni: ['Pescara', 'Montesilvano', 'Spoltore', 'Francavilla al Mare', 'Chieti', 'San Giovanni Teatino',
-    'Città Sant’Angelo', 'Silvi', 'Cepagatti', 'Pianella', 'Moscufo', 'Loreto Aprutino', 'Penne', 'Ortona'],
+  comuni: ['Chieti', 'Chieti Scalo', 'Pescara', 'Cepagatti', 'Rosciano', 'Manoppello', 'Scafa', 'Alanno',
+    'Torre de’ Passeri', 'San Giovanni Teatino', 'Spoltore', 'Francavilla al Mare', 'Montesilvano'],
 
   /* ---------- Servizi in home page (la foto è in assets/img/servizi/) ----------
      "lavori" = quali lavori vengono già scelti nel preventivatore aprendo la scheda. */
   servizi: [
-    { id: 'bagno', nome: 'Bagni', testo: 'Marmi, rubinetteria di design e docce a filo pavimento.', lavori: ['bagno'], pos: '50% 50%' },
-    { id: 'cucina', nome: 'Cucine', testo: 'Su misura, con piani in pietra e impianti rifatti.', lavori: ['cucina'], pos: '50% 55%' },
-    { id: 'pavimenti', nome: 'Pavimenti', testo: 'Parquet, pietra naturale, gres in grandi lastre e resina.', lavori: ['pavimenti'], pos: '50% 60%' },
-    { id: 'imbiancatura', nome: 'Pareti e finiture', testo: 'Rasature, stucchi, calce e pitture minerali.', lavori: ['imbiancatura'], pos: '50% 45%' },
-    { id: 'impianti', nome: 'Impianti', testo: 'Elettrico e idraulico nuovi, a norma e certificati.', lavori: ['elettrico', 'idraulico'], pos: '50% 45%' },
-    { id: 'infissi', nome: 'Infissi', testo: 'Serramenti nuovi, posati senza rovinare le pareti.', lavori: ['infissi'], pos: '50% 50%' },
-    { id: 'cartongesso', nome: 'Controsoffitti', testo: 'Cartongesso, nicchie e luci incassate.', lavori: ['cartongesso'], pos: '55% 45%' },
-    { id: 'completa', nome: 'Case intere', testo: 'Tutta la casa, dal progetto alla consegna delle chiavi.', lavori: ['completa'], pos: '50% 55%' }
+    { id: 'nuova', nome: 'Nuove costruzioni e ampliamenti', testo: 'Case in muratura, stanze in più e sopraelevazioni, dalle fondazioni alle chiavi.', lavori: ['nuova'], pos: '50% 60%' },
+    { id: 'completa', nome: 'Ristrutturazioni complete', testo: 'Appartamenti, case singole e centri storici: tutto il cantiere con un solo responsabile.', lavori: ['completa'], pos: '50% 60%' },
+    { id: 'bagno', nome: 'Bagni e cucine', testo: 'Demolizione, impianti, massetti e rivestimenti, fino all’ultimo rubinetto.', lavori: ['bagno', 'cucina'], pos: '50% 50%' },
+    { id: 'facciata', nome: 'Facciate e cappotto termico', testo: 'Ponteggio, ripristino dell’intonaco, pannelli isolanti e tinta.', lavori: ['facciata'], pos: '50% 50%' },
+    { id: 'intonaci', nome: 'Intonaci, rasature e finiture', testo: 'Intonaco civile, pareti lisce e finiture decorative, dentro e fuori.', lavori: ['intonaci'], pos: '50% 50%' },
+    { id: 'cartongesso', nome: 'Cartongesso e controsoffitti', testo: 'Pareti divisorie, contropareti isolanti, velette e luci nascoste.', lavori: ['cartongesso'], pos: '50% 50%' },
+    { id: 'pavimenti', nome: 'Pavimenti e rivestimenti', testo: 'Massetti in piano, gres, parquet e resina.', lavori: ['pavimenti'], pos: '50% 50%' },
+    { id: 'tetto', nome: 'Tetti e coperture', testo: 'Manto nuovo, isolamento e gronde, con le tegole giuste per la casa.', lavori: ['tetto'], pos: '50% 50%' },
+    { id: 'impianti', nome: 'Impianti elettrici e idraulici', testo: 'Impianti nuovi con dichiarazione di conformità.', lavori: ['elettrico', 'idraulico'], pos: '50% 50%' }
   ],
 
   /* ---------- Materiali (home): primi piani in assets/img/materiali/ ---------- */
   materiali: [
-    { id: 'marmo', nome: 'Marmo', uso: 'Bagni e piani', pos: '50% 50%' },
-    { id: 'rovere', nome: 'Rovere', uso: 'Pavimenti e porte', pos: '50% 50%' },
-    { id: 'pietra', nome: 'Pietra naturale', uso: 'Soglie e rivestimenti', pos: '50% 50%' },
-    { id: 'ottone', nome: 'Ottone', uso: 'Rubinetti e dettagli', pos: '50% 40%' },
-    { id: 'gres', nome: 'Gres', uso: 'Grandi lastre', pos: '50% 50%' }
+    { id: 'calce', nome: 'Calce', uso: 'Intonaci e rasature', pos: '50% 45%' },
+    { id: 'rovere', nome: 'Legno', uso: 'Pavimenti e travi', pos: '50% 50%' },
+    { id: 'pietra', nome: 'Pietra', uso: 'Muri, soglie, zoccoli', pos: '50% 30%' },
+    { id: 'gres', nome: 'Gres', uso: 'Pavimenti e bagni', pos: '50% 50%' },
+    { id: 'cartongesso', nome: 'Cartongesso', uso: 'Pareti e controsoffitti', pos: '50% 60%' }
   ],
   // la striscia che scorre sotto i materiali
-  nastroMateriali: ['Marmo', 'Rovere', 'Travertino', 'Ottone spazzolato', 'Gres', 'Noce', 'Calce', 'Pietra'],
+  nastroMateriali: ['Mattone', 'Calce', 'Pietra', 'Cartongesso', 'Rovere', 'Gres', 'Coppi', 'Cemento'],
 
   /* ---------- Lavori di esempio (lavori.html e "Prima e dopo" in home) ----------
      Foto in assets/img/lavori/<id>-prima e <id>-dopo. Immagini dimostrative.
      "tipi" = in quali filtri compare il lavoro; "home: true" = compare nel "Prima e dopo" della home. */
   progetti: [
-    { id: 'bagno', tipi: ['bagni', 'impianti'], titolo: 'Bagno in marmo grigio venato', luogo: 'Pescara centro', durata: '4 settimane', testo: 'Lastre di marmo grigio dal pavimento al soffitto, piano sospeso con lavabo d’appoggio, specchio tondo e luce ad anello.', home: true },
-    { id: 'cucina', tipi: ['cucine', 'impianti'], titolo: 'Cucina con isola in marmo bianco', luogo: 'Montesilvano', durata: '5 settimane', testo: 'Isola in marmo Calacatta, colonne scure con elettrodomestici a scomparsa, pavimento in pietra e impianti rifatti.', home: true },
-    { id: 'completa', tipi: ['case', 'pavimenti', 'impianti', 'imbiancature'], titolo: 'Attico di 140 m², chiavi in mano', luogo: 'Spoltore', durata: '14 settimane', testo: 'Impianti, pavimenti e infissi nuovi, parete in pietra naturale nel soggiorno e controsoffitto a cornice con luce a binario.', home: true },
-    { id: 'imbiancatura', tipi: ['imbiancature'], titolo: 'Sala da pranzo color terracotta', luogo: 'Francavilla al Mare', durata: '6 giorni', testo: 'Pareti rasate e dipinte a calce color terracotta, soffitto bianco e una sospensione a sfera al centro della stanza.' },
-    { id: 'pavimenti', tipi: ['pavimenti', 'imbiancature'], titolo: 'Parquet a spina di pesce', luogo: 'Chieti', durata: '3 settimane', testo: 'Rovere a spina di pesce in tutta la zona giorno, battiscopa nuovi e archi riportati al bianco.' },
-    { id: 'impianti', tipi: ['impianti'], titolo: 'Impianto elettrico e luci a binario', luogo: 'Pescara', durata: '4 settimane', testo: 'Impianto rifatto a norma e certificato, con binari LED incassati nel soffitto e luce regolabile in ogni stanza.' }
+    { id: 'villetta', scheda: 'Villetta', tipi: ['nuove'], titolo: 'Villetta nuova in muratura', luogo: 'Cepagatti', lavoro: 'Nuova costruzione', testo: 'Struttura, tetto, intonaco chiaro e muri esterni in pietra. Un solo cantiere, dalle fondazioni alla consegna.' },
+    { id: 'facciata', scheda: 'Facciata', tipi: ['facciate'], titolo: 'Facciata con cappotto termico', luogo: 'Pescara', lavoro: 'Facciata e cappotto', testo: 'Ponteggio su tutto il palazzo, pannelli isolanti, rasatura armata e finitura chiara che riflette il sole.', home: true },
+    { id: 'centro', scheda: 'Centro storico', tipi: ['ristrutturazioni'], titolo: 'Appartamento nel centro storico', luogo: 'Chieti', lavoro: 'Ristrutturazione completa', testo: 'Impianti rifatti, pareti a calce e vecchi infissi recuperati. La casa è tornata comoda senza perdere il suo carattere.', home: true },
+    { id: 'intonaci', scheda: 'Intonaci', tipi: ['intonaci'], titolo: 'Intonaci e rasature di una casa', luogo: 'Alanno', lavoro: 'Intonaci e finiture', testo: 'Intonaco civile in tutte le stanze, rasatura liscia e una finitura decorativa a calce nella zona giorno.' },
+    { id: 'controsoffitto', scheda: 'Controsoffitto', tipi: ['cartongesso'], titolo: 'Controsoffitto con luci nascoste', luogo: 'Manoppello', lavoro: 'Cartongesso', testo: 'Lastre posate con il laser, veletta con strisce LED e faretti. La luce scende morbida sulle pareti.', home: true },
+    { id: 'bagno', scheda: 'Bagno', tipi: ['ristrutturazioni'], titolo: 'Bagno in gres effetto marmo', luogo: 'Chieti Scalo', lavoro: 'Bagno completo', testo: 'Demolizione, scarichi nuovi, grandi lastre scure dal pavimento al soffitto e lavabo d’appoggio.', home: true },
+    { id: 'tetto', scheda: 'Tetto', tipi: ['tetti'], titolo: 'Tetto rifatto con isolamento', luogo: 'Rosciano', lavoro: 'Tetto completo', testo: 'Via il vecchio manto, strato isolante, guaina traspirante e coppi nuovi su tutte le falde.' },
+    { id: 'pavimenti', scheda: 'Pavimenti', tipi: ['pavimenti'], titolo: 'Parquet a spina di pesce', luogo: 'Spoltore', lavoro: 'Pavimenti', testo: 'Massetto in piano, rovere a spina di pesce in tutta la zona giorno e battiscopa nuovi.' }
   ],
-  tipiProgetto: { bagni: 'Bagni', cucine: 'Cucine', case: 'Case intere', pavimenti: 'Pavimenti', imbiancature: 'Imbiancature', impianti: 'Impianti' },
+  tipiProgetto: { nuove: 'Nuove costruzioni', facciate: 'Facciate', ristrutturazioni: 'Ristrutturazioni', intonaci: 'Intonaci', cartongesso: 'Cartongesso', tetti: 'Tetti', pavimenti: 'Pavimenti' },
 
   /* =======================================================================
      PREVENTIVATORE
@@ -234,12 +237,49 @@ window.CONFIG = {
     },
     {
       id: 'cartongesso', nome: 'Cartongesso e controsoffitti', breve: 'Cartongesso',
-      testo: 'Pareti, nicchie e controsoffitti',
-      // costo = alMq × m²
-      prezzi: { alMq: 48, minimo: 600 },
-      // giorni = 1 + m² / 12
+      testo: 'Pareti, controsoffitti e contropareti',
+      // costo = prezzo al m² del tipo scelto × m²  (+ ledFisso + ledAlMq × m² con veletta e luci LED)
+      prezzi: { pareti: 48, controsoffitti: 46, contropareti: 52, ledFisso: 350, ledAlMq: 9, minimo: 600 },
+      // giorni = 1 + m² / 12 (+ 2 con veletta e luci LED)
       domande: [
-        { id: 'mq', tipo: 'numero', etichetta: 'Superficie di cartongesso', unita: 'm²', min: 2, max: 300, passo: 1, predefinito: 20 }
+        { id: 'tipo', tipo: 'scelta', etichetta: 'Cosa vuoi realizzare?', opzioni: [['pareti', 'Pareti divisorie'], ['controsoffitti', 'Controsoffitti'], ['contropareti', 'Contropareti isolanti']], predefinito: 'pareti' },
+        { id: 'mq', tipo: 'numero', etichetta: 'Superficie di cartongesso', unita: 'm²', min: 2, max: 300, passo: 1, predefinito: 20 },
+        { id: 'led', tipo: 'scelta', etichetta: 'Con veletta e luci LED?', opzioni: [['no', 'No'], ['si', 'Sì, con veletta e LED']], predefinito: 'no' }
+      ]
+    },
+    {
+      id: 'intonaci', nome: 'Intonaci e rasature', breve: 'Intonaci',
+      testo: 'Intonaco civile, rasatura o finitura decorativa',
+      // costo = m² × (prezzo al m² del tipo scelto + esterno se fuori casa)
+      prezzi: { civile: 24, rasatura: 15, decorativa: 42, esterno: 7, minimo: 800 },
+      // giorni = 2 + m² / resa al giorno (civile 30, rasatura 40, decorativa 16)
+      resa: { civile: 30, rasatura: 40, decorativa: 16 },
+      domande: [
+        { id: 'mq', tipo: 'numero', etichetta: 'Superficie delle pareti', unita: 'm²', min: 10, max: 2000, passo: 5, predefinito: 120 },
+        { id: 'dove', tipo: 'scelta', etichetta: 'Dentro o fuori?', opzioni: [['interno', 'Interno'], ['esterno', 'Esterno (ponteggio escluso)']], predefinito: 'interno' },
+        { id: 'tipo', tipo: 'scelta', etichetta: 'Che lavorazione ti serve?', opzioni: [['civile', 'Intonaco civile'], ['rasatura', 'Rasatura'], ['decorativa', 'Finitura decorativa']], predefinito: 'civile' }
+      ]
+    },
+    {
+      id: 'facciata', nome: 'Facciata e cappotto termico', breve: 'Facciata',
+      testo: 'Ponteggio compreso',
+      // costo = prezzo al m² del tipo scelto × m² di facciata (ponteggio già dentro)
+      prezzi: { intonaco: 58, cappotto: 118, minimo: 4500 },
+      // giorni = intonaco 6 + m² / 18   oppure   cappotto 8 + m² / 12
+      domande: [
+        { id: 'mq', tipo: 'numero', etichetta: 'Superficie della facciata', unita: 'm²', min: 20, max: 2000, passo: 5, predefinito: 150 },
+        { id: 'tipo', tipo: 'scelta', etichetta: 'Cosa vuoi fare?', opzioni: [['intonaco', 'Solo intonaco e tinteggiatura'], ['cappotto', 'Cappotto termico']], predefinito: 'cappotto' }
+      ]
+    },
+    {
+      id: 'tetto', nome: 'Tetto e coperture', breve: 'Tetto',
+      testo: 'Manto nuovo o tetto completo con isolamento',
+      // costo = prezzo al m² del tipo scelto × m² di tetto
+      prezzi: { manto: 95, completo: 210, minimo: 4000 },
+      // giorni = manto 5 + m² / 15   oppure   completo 8 + m² / 9
+      domande: [
+        { id: 'mq', tipo: 'numero', etichetta: 'Superficie del tetto', unita: 'm²', min: 15, max: 1000, passo: 5, predefinito: 120 },
+        { id: 'tipo', tipo: 'scelta', etichetta: 'Cosa vuoi fare?', opzioni: [['manto', 'Rifacimento del manto'], ['completo', 'Tetto completo con isolamento']], predefinito: 'manto' }
       ]
     },
     {
@@ -253,14 +293,24 @@ window.CONFIG = {
         { id: 'mq', tipo: 'numero', etichetta: 'Metri quadri della casa', unita: 'm²', min: 30, max: 500, passo: 1, predefinito: 90 },
         { id: 'bagni', tipo: 'numero', etichetta: 'Numero di bagni', unita: 'bagni', min: 1, max: 5, passo: 1, predefinito: 1 }
       ]
+    },
+    {
+      id: 'nuova', nome: 'Nuova costruzione o ampliamento', breve: 'Casa nuova',
+      testo: 'Casa nuova, stanza in più o sopraelevazione: il prezzo si fa sul progetto',
+      esclusivo: true,      // se scelto, gli altri lavori si disattivano
+      senzaPrezzo: true,    // niente prezzo e niente durata: si passa subito al sopralluogo
+      domande: [
+        { id: 'tipo', tipo: 'scelta', etichetta: 'Cosa vuoi costruire?', opzioni: [['casa', 'Casa nuova'], ['ampliamento', 'Ampliamento'], ['sopraelevazione', 'Sopraelevazione']], predefinito: 'casa' },
+        { id: 'mq', tipo: 'numero', etichetta: 'Superficie da costruire', unita: 'm²', min: 10, max: 1000, passo: 5, predefinito: 120 }
+      ]
     }
   ],
 
   /* Passo 4 — finiture: moltiplicano il costo di ogni lavoro (non gli extra). */
   finiture: [
-    { id: 'base', nome: 'Base', fattore: 0.85, testo: 'Bianchi puliti, materiali di buona qualità e scelte essenziali.', pos: '40% 55%' },
-    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Legno chiaro, grigi caldi e grandi formati di marca.', pos: '50% 50%' },
-    { id: 'premium', nome: 'Premium', fattore: 1.35, testo: 'Marmo, ottone e luci LED, con lavorazioni su misura.', pos: '50% 60%' }
+    { id: 'base', nome: 'Base', fattore: 0.85, testo: 'Materiali di buona qualità e lavorazioni essenziali: tinte chiare, formati standard.', pos: '40% 55%' },
+    { id: 'medio', nome: 'Medio', fattore: 1, testo: 'Materiali di marca, superfici più curate e più scelta di colori, formati e spessori.', pos: '50% 50%' },
+    { id: 'premium', nome: 'Premium', fattore: 1.35, testo: 'Materiali di pregio e posa su misura: calce, pietra, legno, dettagli e luci integrate.', pos: '50% 60%' }
   ],
 
   /* Passo 5 — extra (non moltiplicati dalla finitura) */
@@ -274,7 +324,7 @@ window.CONFIG = {
     // costo = aPezzo × quanti
     { id: 'condizionatori', nome: 'Condizionatori', testo: 'Fornitura e installazione', aPezzo: 950, prezzoTesto: '950 € l’uno', quanti: { min: 1, max: 8, predefinito: 2 } },
     // costo = fisso
-    { id: 'pulizia', nome: 'Pulizia finale professionale', testo: 'Casa pronta da abitare', fisso: 350, prezzoTesto: '350 €' }
+    { id: 'pulizia', nome: 'Pulizia finale professionale', testo: 'Spazi pronti da usare', fisso: 350, prezzoTesto: '350 €' }
   ],
 
   /* Fascia di prezzo: totale −/+ oscillazione, arrotondata alle centinaia
@@ -299,7 +349,21 @@ window.CONFIG = {
   festivi: ['01-01', '01-06', '04-25', '05-01', '06-02', '08-15', '11-01', '12-08', '12-25', '12-26'],
 
   /* Avviso sotto la fascia di prezzo */
-  avviso: 'Stima indicativa basata su prezzi medi. Il preventivo definitivo viene fatto dopo il sopralluogo gratuito.',
+  avviso: 'Stima indicativa basata su prezzi medi. Il prezzo vero si fa dopo il sopralluogo.',
+
+  /* Nuova costruzione: al posto del prezzo si legge questo */
+  senzaPrezzo: {
+    titolo: 'Qui il prezzo si fa sul progetto',
+    testo: 'Una costruzione nuova dipende dal terreno, dalle strutture e dai permessi. Darti una cifra adesso non sarebbe serio: prima guardiamo il posto e il progetto, poi ricevi un preventivo scritto voce per voce.',
+    avviso: 'Nessuna stima automatica per le nuove costruzioni: il prezzo si fa dopo progetto e sopralluogo.'
+  },
+
+  /* "Prova tu" nella pagina per-imprese.html: preventivo.html?esempio=<id> apre il preventivatore già impostato */
+  esempi: [
+    { id: 'bagno', titolo: 'Un bagno da rifare', testo: 'Bagno di 6 m², pareti imbiancate e macerie portate via.', immobile: 'appartamento', comune: 'Chieti Scalo', lavori: ['bagno', 'imbiancatura'], risposte: { bagno: { mq: 6, sanitari: 'no', tipo: 'doccia' }, imbiancatura: { misura: 'mq', mq: 80, soffitti: 'si' } }, finitura: 'medio', extra: ['smaltimento'], tempi: '3mesi' },
+    { id: 'facciata', titolo: 'Una facciata con cappotto', testo: 'Casa singola, 180 m² di facciata, ponteggio compreso.', immobile: 'casa', comune: 'Cepagatti', lavori: ['facciata'], risposte: { facciata: { mq: 180, tipo: 'cappotto' } }, finitura: 'medio', extra: ['smaltimento'], tempi: '3mesi' },
+    { id: 'cartongesso', titolo: 'Un controsoffitto con i LED', testo: 'Soggiorno di 35 m², veletta e luci nascoste.', immobile: 'appartamento', comune: 'Manoppello', lavori: ['cartongesso'], risposte: { cartongesso: { tipo: 'controsoffitti', mq: 35, led: 'si' } }, finitura: 'medio', extra: [], tempi: 'subito' }
+  ],
 
   /* Nota sui prezzi, accanto alla stima e nel messaggio WhatsApp.
      I prezzi del listino qui sopra sono IVA esclusa: se l'impresa li scrive IVA inclusa, cambiare in 'IVA inclusa'. */

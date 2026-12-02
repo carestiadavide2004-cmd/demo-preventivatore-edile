@@ -73,7 +73,7 @@
     const tabs = $('[data-pd-tabs]'), scena = $('[data-pd-scena]');
     if (!tabs || !scena) return;
     const lista = C.progetti.filter(p => p.home);
-    const nomeTab = p => ({ bagno: 'Bagno', cucina: 'Cucina', completa: 'Casa intera' }[p.id] || C.tipiProgetto[p.tipi[0]] || p.titolo);
+    const nomeTab = p => p.scheda || p.titolo;
     tabs.innerHTML = lista.map((p, i) => `<button type="button" role="tab" id="tab-${p.id}" aria-controls="pd-pannello" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-i="${i}">${esc(nomeTab(p))}</button>`).join('');
     const mostra = (i, primaVolta) => {
       const p = lista[i];
@@ -81,7 +81,7 @@
       scena.innerHTML = `${SL.htmlPrimaDopo(p, { sizes: '(min-width: 1024px) 66vw, 100vw', suggerisci: primaVolta, lazy: true })}
         <div class="pd-didascalia">
           <h3>${esc(p.titolo)}</h3>
-          <p class="pd-meta"><span>${esc(p.luogo)}</span><span>${esc(p.durata)}</span></p>
+          <p class="pd-meta"><span>${esc(p.luogo)}</span><span>${esc(p.lavoro)}</span></p>
           <p>${esc(p.testo)}</p>
           <a class="link-freccia" href="lavori.html">Tutti i lavori ${icona('freccia-lunga')}</a>
         </div>`;
@@ -138,7 +138,7 @@
       return `<li class="lavoro-card"><a href="lavori.html#${esc(p.id)}">
         <div class="lavoro-card__foto" data-tenda><img src="${b}-640.webp" srcset="${b}-640.webp 640w, ${b}-1280.webp 1280w" sizes="(min-width: 1024px) 34vw, (min-width: 640px) 48vw, 80vw" width="640" height="800" alt="${esc(p.titolo)} (immagine dimostrativa)" loading="lazy"></div>
         <h3>${esc(p.titolo)}</h3>
-        <p>${esc(p.luogo)} · ${esc(p.durata)}</p>
+        <p>${esc(p.luogo)} · ${esc(p.lavoro)}</p>
       </a></li>`;
     }).join('') + `<li class="lavoro-card lavoro-card--tutti"><a href="lavori.html"><strong>Tutti i <em>lavori</em></strong>${icona('freccia-lunga')}</a></li>`;
 

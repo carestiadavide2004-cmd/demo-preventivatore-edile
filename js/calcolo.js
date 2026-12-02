@@ -91,7 +91,42 @@
       };
     },
     cartongesso(p, v) {
-      return { costo: p.alMq * v.mq, giorni: 1 + v.mq / 12, testo: `${num(v.mq)} m²` };
+      const nomi = { pareti: 'pareti divisorie', controsoffitti: 'controsoffitti', contropareti: 'contropareti isolanti' };
+      const led = v.led === 'si';
+      return {
+        costo: p[v.tipo] * v.mq + (led ? p.ledFisso + p.ledAlMq * v.mq : 0),
+        giorni: 1 + v.mq / 12 + (led ? 2 : 0),
+        testo: `${num(v.mq)} m² di ${nomi[v.tipo]}${led ? ', con veletta e luci LED' : ''}`
+      };
+    },
+    intonaci(p, v, r, val, l) {
+      const nomi = { civile: 'intonaco civile', rasatura: 'rasatura', decorativa: 'finitura decorativa' };
+      return {
+        costo: v.mq * (p[v.tipo] + (v.dove === 'esterno' ? p.esterno : 0)),
+        giorni: 2 + v.mq / l.resa[v.tipo],
+        testo: `${num(v.mq)} m² di ${nomi[v.tipo]}, ${v.dove === 'esterno' ? 'esterno' : 'interno'}`
+      };
+    },
+    facciata(p, v) {
+      const capp = v.tipo === 'cappotto';
+      return {
+        costo: p[v.tipo] * v.mq,
+        giorni: capp ? 8 + v.mq / 12 : 6 + v.mq / 18,
+        testo: `${num(v.mq)} m², ${capp ? 'cappotto termico' : 'solo intonaco e tinteggiatura'}, ponteggio compreso`
+      };
+    },
+    tetto(p, v) {
+      const tutto = v.tipo === 'completo';
+      return {
+        costo: p[v.tipo] * v.mq,
+        giorni: tutto ? 8 + v.mq / 9 : 5 + v.mq / 15,
+        testo: `${num(v.mq)} m², ${tutto ? 'tetto completo con isolamento' : 'rifacimento del manto'}`
+      };
+    },
+    // nuova costruzione: nessun prezzo e nessuna durata, solo i dati per il sopralluogo
+    nuova(p, v) {
+      const nomi = { casa: 'casa nuova', ampliamento: 'ampliamento', sopraelevazione: 'sopraelevazione' };
+      return { costo: 0, giorni: 0, testo: `${nomi[v.tipo]} di ${num(v.mq)} m²`, senzaPrezzo: true };
     },
     completa(p, v) {
       return {
@@ -117,10 +152,11 @@
 
     // 1. lavori: formula × finitura, mai meno del minimo
     const righe = scelti.map(l => {
-      const f = FORMULE[l.id](l.prezzi, val(l.id), r, val);
-      const costo = f.compreso ? 0 : Math.max(l.prezzi.minimo, f.costo * fin.fattore);
-      return { id: l.id, nome: l.nome, dettaglio: f.testo, base: f.costo, costo, giorni: f.compreso ? 0 : f.giorni, compreso: !!f.compreso };
+      const f = FORMULE[l.id](l.prezzi, val(l.id), r, val, l);
+      const costo = f.compreso || f.senzaPrezzo ? 0 : Math.max(l.prezzi.minimo, f.costo * fin.fattore);
+      return { id: l.id, nome: l.nome, dettaglio: f.testo, base: f.costo, costo, giorni: f.compreso ? 0 : f.giorni, compreso: !!f.compreso, senzaPrezzo: !!f.senzaPrezzo };
     });
+    const senzaPrezzo = righe.some(x => x.senzaPrezzo);
     const totaleLavori = righe.reduce((s, x) => s + x.costo, 0);
 
     // 2. extra
@@ -149,7 +185,7 @@
     const giorni = piuLungo + C.sovrapposizione * (g.reduce((s, x) => s + x, 0) - piuLungo);
     righe.forEach(x => { x.durata = durata(x.giorni); });
 
-    return { righe, extra, totaleLavori, totaleExtra, totale, min, max, giorni, durata: durata(giorni), finitura: fin };
+    return { righe, extra, totaleLavori, totaleExtra, totale, min, max, giorni, durata: durata(giorni), finitura: fin, senzaPrezzo };
   }
 
   /* Durata leggibile: sotto i 5 giorni lavorativi in giorni, altrimenti in settimane (5 giorni = 1 settimana).

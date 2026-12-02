@@ -22,7 +22,7 @@
         <p class="progetto__num">${due(i + 1)}</p>
         <ul class="progetto__tipi" role="list" aria-label="Tipo di lavoro">${p.tipi.map(t => `<li>${esc(C.tipiProgetto[t] || t)}</li>`).join('')}</ul>
         <h2>${esc(p.titolo)}</h2>
-        <p class="progetto__meta"><span>${esc(p.luogo)}</span><span>${esc(p.durata)}</span></p>
+        <p class="progetto__meta"><span>${esc(p.luogo)}</span></p>
         <p class="progetto__testo">${esc(p.testo)}</p>
         <button class="link-freccia progetto__apri" type="button" data-apri="${i}" aria-haspopup="dialog" aria-label="Apri le foto a tutto schermo: ${esc(p.titolo)}">Apri le foto${icona('freccia-lunga')}</button>
       </div>
@@ -146,7 +146,7 @@
     });
     if (!img.dopo.isConnected) figura.append(img.prima, img.dopo);
     $('#lb-titolo', lb).textContent = p.titolo;
-    $('[data-lb-meta]', lb).textContent = `${p.luogo} · ${p.durata} · ${p.tipi.map(t => C.tipiProgetto[t] || t).join(', ')}`;
+    $('[data-lb-meta]', lb).textContent = `${p.luogo} · ${p.lavoro}`;
     $('[data-lb-conta]', lb).textContent = `${due(pos + 1)} / ${due(lista.length)}`;
     const uno = lista.length < 2;
     naviga.hidden = uno;
