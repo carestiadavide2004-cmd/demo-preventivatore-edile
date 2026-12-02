@@ -11,10 +11,12 @@ Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
 - [x] 4. Lavori (8, filtri)
 - [x] 5. per-imprese.html
 - [x] 6. Privacy, 404, anteprima, icone, ?v, crediti, pulizia file vecchi
-- [ ] 7a. Revisione da art director, primo giro
-- [ ] 7b. Revisione da art director, secondo giro
-- [ ] 7c. Controlli Playwright
-- [ ] 7d. Push, verifica online, riassunto
+- [x] 7a. Revisione da art director, primo giro
+- [x] 7b. Revisione da art director, secondo giro
+- [x] 7c. Controlli Playwright
+- [x] 7d. Push, verifica online, riassunto
+
+- 02/12/2026 — Controlli Playwright (Chromium, 390/768/1440): 244 su 244 in 114 secondi, nessun fotogramma lento. Poi push e verifica online.
 
 ---
 (versione precedente)
