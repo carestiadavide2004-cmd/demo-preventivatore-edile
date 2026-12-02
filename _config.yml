@@ -1,6 +1,7 @@
 # GitHub Pages: i file di lavoro restano nel repository ma non vengono pubblicati sul sito
 exclude:
   - BRIEF-LUSSO.md
+  - BRIEF-IMPRESE.md
   - BRIEF-NOTTE.md
   - DECISIONI.md
   - DIREZIONE.md
