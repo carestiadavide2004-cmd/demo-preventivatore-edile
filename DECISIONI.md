@@ -176,3 +176,10 @@ Prezzi di esempio, IVA esclusa, livello Medio. Poi valgono le regole di sempre: 
 - Il messaggio di esempio e i prezzi dei tre esempi si calcolano da config.js: se cambia il listino cambiano da soli.
 - Il codice QR si vede solo da computer e tablet: sul telefono non serve.
 - `?v=3` su css, js, icone e favicon: al prossimo cambio si alza il numero.
+
+## Nessun limite di zona (02/12/2026)
+- Tolta la sezione "Zone servite". `zona` e `comuni` in config.js sono vuoti. Se `comuni` ha dei nomi, js/home.js ricrea la sezione (titolo in `testi.zoneTitolo`) e rinumera le altre: per questo resta il CSS dell'elenco.
+- Con `comuni` vuoto, al passo 6 del preventivatore il comune si scrive a mano (il menù avrebbe avuto solo "Altro comune"). Calcoli invariati.
+- Titoli e descrizioni proprie di Lavori, Preventivo, Per le imprese, Privacy e 404 lasciati: non nominavano zone e descrivono la loro pagina.
+- og.jpg rifatta senza "Chieti e Pescara". Restano l'indirizzo segnaposto dell'ufficio e i paesi dei lavori ed esempi.
+- 404: "non esiste" in ocra chiara, prima si leggeva male.

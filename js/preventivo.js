@@ -16,9 +16,12 @@
   const dlg = $('#dlg-ricomincia');
 
   /* ---------- Stato ---------- */
-  const vuoto = () => ({ passo: 1, massimo: 1, immobile: '', lavori: [], dettagli: {}, finitura: 'medio', extra: [], quanti: {}, tempi: '', comune: '', comuneAltro: '', nome: '', telefono: '', contatto: 'whatsapp', fascia: 'indifferente', note: '', sopralluogo: { giorno: '', fascia: '' } });
+  const elenco = C.comuni || []; // vuoto = il comune si scrive a mano
+  const vuoto = () => ({ passo: 1, massimo: 1, immobile: '', lavori: [], dettagli: {}, finitura: 'medio', extra: [], quanti: {}, tempi: '', comune: elenco.length ? '' : 'altro', comuneAltro: '', nome: '', telefono: '', contatto: 'whatsapp', fascia: 'indifferente', note: '', sopralluogo: { giorno: '', fascia: '' } });
   let S = Object.assign(vuoto(), SL.leggi(CHIAVE) || {});
   const salva = () => SL.scrivi(CHIAVE, S);
+  const comuneLibero = () => { if (!elenco.length && S.comune !== 'altro') { S.comuneAltro = S.comune; S.comune = 'altro'; } };
+  comuneLibero();
 
   const lavoro = id => C.lavori.find(l => l.id === id);
   const fmt = n => String(n).replace('.', ',');
@@ -99,6 +102,7 @@
   const es = (C.esempi || []).find(x => x.id === qs.get('esempio'));
   if (es) {
     S = Object.assign(vuoto(), { immobile: es.immobile, lavori: es.lavori.slice(), finitura: es.finitura, extra: es.extra.slice(), tempi: es.tempi, comune: es.comune, passo: 3, massimo: 6 });
+    comuneLibero();
     S.lavori.forEach(id => {
       S.dettagli[id] = {};
       Object.keys(es.risposte[id] || {}).forEach(k => { const v = es.risposte[id][k]; S.dettagli[id][k] = typeof v === 'number' ? fmt(v) : v; });
@@ -299,11 +303,11 @@
         <fieldset class="segmenti segmenti--colonna" id="g-tempi"><legend>Quando vorresti iniziare?</legend><div class="segmenti__opzioni">
           ${C.tempistiche.map(([v, t]) => `<label><input type="radio" name="tempi" value="${v}"${S.tempi === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
         </div>${erroreHtml('g-tempi')}</fieldset>
-        <div class="campo"><label class="campo__etichetta" for="comune">In quale comune si trova l’immobile?</label>
+        ${elenco.length ? `<div class="campo"><label class="campo__etichetta" for="comune">In quale comune si trova l’immobile?</label>
           <select class="ingresso" id="comune" aria-describedby="comune-e"><option value="">Scegli il comune</option>
-            ${C.comuni.map(c => `<option${S.comune === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}<option value="altro"${altro ? ' selected' : ''}>Altro comune</option>
-          </select>${erroreHtml('comune')}</div>
-        <div class="campo" data-altro${altro ? '' : ' hidden'}><label class="campo__etichetta" for="comune-altro">Quale comune?</label>
+            ${elenco.map(c => `<option${S.comune === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}<option value="altro"${altro ? ' selected' : ''}>Altro comune</option>
+          </select>${erroreHtml('comune')}</div>` : ''}
+        <div class="campo" data-altro${altro ? '' : ' hidden'}><label class="campo__etichetta" for="comune-altro">${elenco.length ? 'Quale comune?' : 'In quale comune si trova l’immobile?'}</label>
           <input class="ingresso" id="comune-altro" type="text" autocomplete="address-level2" maxlength="40" value="${esc(S.comuneAltro)}" aria-describedby="comune-altro-e">${erroreHtml('comune-altro')}</div>
       </div>`;
   }

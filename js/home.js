@@ -1,5 +1,5 @@
 /* =========================================================================
-   Home: servizi, prima e dopo, materiali, lavori, perché, zone, domande
+   Home: servizi, prima e dopo, materiali, lavori, perché, zone (solo se ci sono comuni), domande
    (tutti i contenuti arrivano da config.js; le animazioni sono in movimento.js)
    ========================================================================= */
 (function () {
@@ -167,20 +167,34 @@
     aggiorna();
   }
 
-  /* ---------- 06 Perché, 07 zone, 08 domande ---------- */
+  /* ---------- 06 Perché, 07 domande ---------- */
   function testi() {
     const punti = $('[data-punti]');
     if (punti) punti.innerHTML = C.puntiForza.map((p, i) => `<li class="punto" data-sale><span class="punto__num">${due(i + 1)}</span><h3>${esc(p.titolo)}</h3><p>${esc(p.testo)}</p></li>`).join('');
-    const zone = $('[data-zone]');
-    if (zone) zone.innerHTML = C.comuni.map(c => `<li>${esc(c)}</li>`).join('');
     const faq = $('[data-faq]');
     if (faq) faq.innerHTML = C.faq.map(f => `<details data-sale><summary>${esc(f.domanda)}<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>${esc(f.risposta)}</p></div></details>`).join('');
+  }
+
+  /* ---------- Zone servite: esiste solo se "comuni" in config.js ha dei nomi ---------- */
+  function zone() {
+    const dopo = $('#domande');
+    if (!dopo || !(C.comuni || []).length) return;
+    dopo.insertAdjacentHTML('beforebegin', `<section class="sez" id="zone" aria-labelledby="zone-titolo" data-fondo="cemento"><div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span></span><span class="etichetta__linea" data-linea></span><span>Zone servite</span></p>
+        <h2 id="zone-titolo" data-titolo>${SL.ricco(C.testi.zoneTitolo)}</h2>
+        ${C.impresa.zona ? `<p class="intro" data-sale>${esc(C.impresa.zona)}</p>` : ''}
+      </div>
+      <ul class="zone__lista" role="list">${C.comuni.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div></section>`);
+    // numerazione continua
+    $$('main .etichetta').filter(e => e.querySelector('.etichetta__linea')).forEach((e, i) => { e.firstElementChild.textContent = due(i + 1); });
   }
 
   servizi();
   primaDopo();
   materiali();
   lavori();
+  zone();
   testi();
   SL.magneti();
 })();

@@ -9,7 +9,7 @@ window.CONFIG = {
   impresa: {
     nome: 'Squadra & Livella',
     attivita: 'Impresa edile',
-    zona: 'Chieti, Pescara e Val Pescara',
+    zona: '',                            // vuota = nessun limite di zona
     indirizzo: 'Via Esempio 12, 65121 Pescara',
     telefono: '324 080 6426',
     telefonoLink: '+393240806426',
@@ -45,10 +45,12 @@ window.CONFIG = {
 
   /* ---------- Testi della home ---------- */
   testi: {
-    heroEtichetta: 'Impresa edile · Chieti e Pescara',
+    heroEtichetta: 'Impresa edile',
     // tra *asterischi* la parola in corsivo
     heroTitolo: 'Dal primo mattone all’ultima *finitura*',
-    heroSotto: 'Nuove costruzioni, ristrutturazioni, intonaci e cartongesso tra Chieti e Pescara. Un solo referente, un preventivo chiaro, un cantiere in ordine.',
+    heroSotto: 'Nuove costruzioni, ristrutturazioni, intonaci e cartongesso. Un solo referente, un preventivo chiaro, un cantiere in ordine.',
+    // titolo della sezione con i comuni: si vede solo se "comuni" (più sotto) ha dei nomi
+    zoneTitolo: 'Dove *lavoriamo*',
     // messaggio già scritto dei pulsanti "Scrivici su WhatsApp"
     messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro edile.'
   },
@@ -86,9 +88,11 @@ window.CONFIG = {
   /* Social (lasciare vuoto se l'impresa non li usa). Esempio: [{ nome: 'Instagram', url: 'https://www.instagram.com/…' }] */
   social: [],
 
-  /* ---------- Comuni serviti (anche nel preventivatore, più "Altro") ---------- */
-  comuni: ['Chieti', 'Chieti Scalo', 'Pescara', 'Cepagatti', 'Rosciano', 'Manoppello', 'Scafa', 'Alanno',
-    'Torre de’ Passeri', 'San Giovanni Teatino', 'Spoltore', 'Francavilla al Mare', 'Montesilvano'],
+  /* ---------- Comuni (facoltativi) ----------
+     Vuoto = nessun limite di zona: in home la sezione non esiste e nel preventivatore il comune si scrive a mano.
+     Con dei nomi, p.es. ['Roma', 'Tivoli'], in home torna la sezione "Zone servite" (titolo in testi.zoneTitolo,
+     riga sotto da impresa.zona) e nel preventivatore torna il menù, con "Altro comune". */
+  comuni: [],
 
   /* ---------- Servizi in home page (la foto è in assets/img/servizi/) ----------
      "lavori" = quali lavori vengono già scelti nel preventivatore aprendo la scheda. */
