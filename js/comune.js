@@ -9,7 +9,7 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const ridotto = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mouse = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const icona = (nome, classe) => `<svg class="ic${classe ? ' ' + classe : ''}" aria-hidden="true"><use href="img/icone.svg#i-${nome}"/></svg>`;
+  const icona = (nome, classe) => `<svg class="ic${classe ? ' ' + classe : ''}" aria-hidden="true"><use href="img/icone.svg?v=3#i-${nome}"/></svg>`;
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // testo con *parola* in corsivo (titoli dal config)
   const ricco = s => esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>');

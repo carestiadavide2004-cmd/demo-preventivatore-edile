@@ -1,3 +1,24 @@
+# PROGRESSO — Squadra & Livella versione "imprese"
+
+Richiesta completa: BRIEF-IMPRESE.md (rileggerla dopo ogni pausa), più le regole comuni di ../BRIEF-NOTTE.md.
+Scelte fatte: DECISIONI.md · Stile: DIREZIONE.md.
+
+## Piano
+- [x] 0. Tag versione-lusso pubblicato
+- [x] 1. Direzione artistica, caratteri, palette, foto
+- [x] 2. Home
+- [x] 3. Preventivatore: lavori e scene nuove, nuova costruzione senza prezzo, esempi
+- [x] 4. Lavori (8, filtri)
+- [x] 5. per-imprese.html
+- [x] 6. Privacy, 404, anteprima, icone, ?v, crediti, pulizia file vecchi
+- [ ] 7a. Revisione da art director, primo giro
+- [ ] 7b. Revisione da art director, secondo giro
+- [ ] 7c. Controlli Playwright
+- [ ] 7d. Push, verifica online, riassunto
+
+---
+(versione precedente)
+
 # PROGRESSO — Squadra & Livella versione "lusso"
 
 Richiesta completa: BRIEF-LUSSO.md (rileggerla dopo ogni pausa), più le regole comuni di ../BRIEF-NOTTE.md.

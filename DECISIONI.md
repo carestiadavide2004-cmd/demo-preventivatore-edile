@@ -131,3 +131,48 @@ Per le domande non indicate valgono le risposte già proposte: sanitari al loro 
 
 ## Pubblicazione (30/11/2026)
 - I file di lavoro (BRIEF-LUSSO, DECISIONI, DIREZIONE, PROGRESSO) venivano pubblicati da GitHub Pages come pagine leggibili (per esempio /BRIEF-LUSSO.md). Aggiunto _config.yml che li esclude dal sito: restano nel repository per riprendere il lavoro. I crediti delle foto (credits.md) restano pubblici.
+
+# Versione "imprese" (richiesta in BRIEF-IMPRESE.md, 2/12/2026)
+La versione precedente resta nel tag git `versione-lusso`.
+
+## Stile
+- Caratteri: Bodoni sostituito da **Besley** (grazie robuste, da insegna e da costruzione), testi in **Hanken Grotesk**. Nessuna altra demo li usa.
+- Accento: l'ottone è diventato **ocra**, il colore di terra, mattone e intonaco. Contrasti in DIREZIONE.md.
+- Firma: la **linea di quota** del disegno tecnico accanto a ogni etichetta. Fondo nuovo "cemento" con grana leggera.
+
+## Preventivatore: lavori nuovi
+Prezzi di esempio, IVA esclusa, livello Medio. Poi valgono le regole di sempre: finitura × costo, mai sotto il minimo, fascia −15/+15% arrotondata.
+
+| Lavoro | Formula | Minimo | Giorni lavorativi |
+|---|---|---|---|
+| Facciata, solo intonaco e tinta | 58 × m² | 4.500 | 6 + m²/18 |
+| Facciata, cappotto termico | 118 × m² | 4.500 | 8 + m²/12 |
+| Intonaco civile / rasatura / decorativa | (24 / 15 / 42, +7 se esterno) × m² | 800 | 2 + m² / (30 / 40 / 16) |
+| Tetto, manto | 95 × m² | 4.000 | 5 + m²/15 |
+| Tetto completo con isolamento | 210 × m² | 4.000 | 8 + m²/9 |
+| Cartongesso pareti / controsoffitti / contropareti | (48 / 46 / 52) × m² | 600 | 1 + m²/12 |
+| Cartongesso con veletta e LED | + 350 + 9 × m² | — | + 2 |
+| Nuova costruzione | nessun prezzo | — | — |
+
+- Perché: sono cifre medie, plausibili per l'Abruzzo, da sostituire con quelle dell'impresa in config.js. Il ponteggio è già dentro la facciata (lo chiede il brief) ed escluso negli intonaci esterni (scritto nella domanda). La finitura decorativa rende meno metri al giorno, quindi dura di più. Il minimo serve per i lavori piccoli: ponteggio e trasporto costano comunque.
+- Le pareti divisorie di cartongesso tengono il prezzo di prima (48).
+- **Nuova costruzione**: 5 passi invece di 7 (si saltano Finiture ed Extra, che servono solo al prezzo). Alla fine: spiegazione, sopralluogo, WhatsApp. È un lavoro "esclusivo" come la casa intera: se lo scegli gli altri si disattivano con la scritta "Si valuta sul progetto".
+- Ogni lavoro con `senzaPrezzo: true` in config.js funziona allo stesso modo.
+- Scenario di controllo invariato: 7.900–10.800 €. Esempi: facciata 180 m² con cappotto + macerie = 19.100–25.900 €; controsoffitto 35 m² con LED = 1.900–2.700 €; tetto 120 m² manto = 9.600–13.200 €; intonaco civile 120 m² = 2.400–3.400 €.
+- Scene nuove: facciata, tetto, casa nuova e intonaco esterno sono viste da fuori, su un pezzo di terreno, con lo stesso angolo delle stanze.
+- `preventivo.html?esempio=bagno|facciata|cartongesso` apre il passo 3 con le risposte già messe (dati in config.js → esempi). Mancano solo nome e telefono.
+
+## Testi
+- Non si dice mai se il sopralluogo è gratuito o a pagamento.
+- Nei lavori di esempio niente durate (sarebbero numeri inventati). Nel preventivo le durate restano: sono una stima calcolata.
+
+## Foto
+- La facciata "prima" mostra il ponteggio con le lastre di isolamento: serve a far vedere il cappotto.
+- L'operaio nella fascia di per-imprese ha mascherina e caschetto: il viso non si riconosce.
+- Le foto delle finiture (tre bagni) restano: mostrano lo stesso ambiente a tre livelli. I testi valgono per tutti i lavori.
+- Tolti 57 file del vecchio stile dopo averne controllato l'uso in HTML, CSS, JS e config.js.
+
+## Per le imprese
+- Il messaggio di esempio e i prezzi dei tre esempi si calcolano da config.js: se cambia il listino cambiano da soli.
+- Il codice QR si vede solo da computer e tablet: sul telefono non serve.
+- `?v=3` su css, js, icone e favicon: al prossimo cambio si alza il numero.
