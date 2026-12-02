@@ -36,8 +36,14 @@
   const visibile = (l, q) => !q.se || (S.dettagli[l.id] || {})[q.se[0]] === q.se[1];
 
   // pulizia dello stato salvato (es. config cambiato)
+  // un lavoro "esclusivo" (casa intera, nuova costruzione) resta da solo
+  const esclusivo = () => S.lavori.find(id => lavoro(id).esclusivo) || '';
+  const soloEsclusivo = () => { const e = esclusivo(); if (e) S.lavori = [e]; };
+  // nuova costruzione: niente prezzo, quindi niente finiture ed extra
+  const senzaPrezzo = () => S.lavori.some(id => lavoro(id).senzaPrezzo);
+  const sequenza = () => senzaPrezzo() ? [1, 2, 3, 6, 7] : [1, 2, 3, 4, 5, 6, 7];
   S.lavori = (Array.isArray(S.lavori) ? S.lavori : []).filter(id => lavoro(id));
-  if (S.lavori.includes('completa')) S.lavori = ['completa'];
+  soloEsclusivo();
   S.extra = (Array.isArray(S.extra) ? S.extra : []).filter(id => C.extra.some(e => e.id === id));
   S.lavori.forEach(inizializza);
   if (!C.finiture.some(f => f.id === S.finitura)) S.finitura = 'medio';
@@ -83,12 +89,25 @@
   if (pre.length) {
     const tieni = { nome: S.nome, telefono: S.telefono, contatto: S.contatto, fascia: S.fascia };
     S = Object.assign(vuoto(), tieni);
-    S.lavori = pre.includes('completa') ? ['completa'] : pre;
+    S.lavori = pre;
+    soloEsclusivo();
     S.lavori.forEach(inizializza);
     avvisoPre = 'Abbiamo già selezionato: ' + S.lavori.map(id => lavoro(id).nome).join(', ') + '. Puoi cambiarlo al passo 2.';
     salva();
-    try { history.replaceState(null, '', location.pathname); } catch (e) { /* niente */ }
   }
+  /* ---------- Esempi già compilati (preventivo.html?esempio=bagno, dalla pagina "Per le imprese") ---------- */
+  const es = (C.esempi || []).find(x => x.id === qs.get('esempio'));
+  if (es) {
+    S = Object.assign(vuoto(), { immobile: es.immobile, lavori: es.lavori.slice(), finitura: es.finitura, extra: es.extra.slice(), tempi: es.tempi, comune: es.comune, passo: 3, massimo: 6 });
+    S.lavori.forEach(id => {
+      S.dettagli[id] = {};
+      Object.keys(es.risposte[id] || {}).forEach(k => { const v = es.risposte[id][k]; S.dettagli[id][k] = typeof v === 'number' ? fmt(v) : v; });
+      inizializza(id);
+    });
+    avvisoPre = `Esempio già compilato: ${es.titolo.toLowerCase()}. Premi Avanti fino alla stima, o cambia quello che vuoi.`;
+    salva();
+  }
+  if (pre.length || es) { try { history.replaceState(null, '', location.pathname); } catch (e) { /* niente */ } }
 
   /* =======================================================================
      CONTROLLI DI OGNI PASSO → lista di [id del campo, messaggio]
@@ -145,6 +164,7 @@
 
   // ripresa: mai oltre il primo passo con risposte mancanti
   S.passo = Math.min(Math.max(1, +S.passo || 1), RISULTATO, primoNonValido());
+  if (S.passo < RISULTATO && !sequenza().includes(S.passo)) S.passo = 3;
   S.massimo = Math.max(S.passo, Math.min(+S.massimo || 1, RISULTATO));
 
   /* ---------- Messaggi di errore ---------- */
@@ -188,25 +208,27 @@
   const testa = (titolo, aiuto) => `<h1 class="passo-wiz__titolo" tabindex="-1" data-titolo>${titolo}</h1>${aiuto ? `<p class="passo-wiz__aiuto">${aiuto}</p>` : ''}`;
   const segno = icona('check');
 
+  const preHtml = () => avvisoPre ? `<p class="avviso-pre">${icona('info')}<span>${esc(avvisoPre)}</span></p>` : '';
   function passo1() {
-    return testa('Che immobile è?', 'Scegli il tipo di immobile da ristrutturare.')
-      + (avvisoPre ? `<p class="avviso-pre">${icona('info')}<span>${esc(avvisoPre)}</span></p>` : '')
+    return testa('Che immobile è?', 'Scegli il tipo di immobile su cui lavorare.')
+      + preHtml()
       + `<div class="passo-wiz__corpo"><fieldset class="scelte scelte--4" id="g-immobile"><legend class="vh">Tipo di immobile</legend>
         ${C.immobili.map(i => `<label class="scelta"><input type="radio" name="immobile" value="${i.id}"${S.immobile === i.id ? ' checked' : ''}>
           <span class="scelta__corpo">${icona(i.id)}<span class="scelta__nome">${esc(i.nome)}</span><span class="scelta__segno">${segno}</span></span></label>`).join('')}
       </fieldset>${erroreHtml('g-immobile')}</div>`;
   }
 
+  const compresoTesto = () => senzaPrezzo() ? 'Si valuta sul progetto' : 'Già compreso';
   function passo2() {
-    const completa = S.lavori.includes('completa');
+    const escl = esclusivo();
     const card = l => {
-      const larga = !!l.esclusivo, sel = S.lavori.includes(l.id), off = !l.esclusivo && completa;
+      const larga = !!l.esclusivo, sel = S.lavori.includes(l.id), off = !l.esclusivo && !!escl;
       return `<label class="scelta scelta--multi${larga ? ' scelta--larga' : ''}"><input type="checkbox" name="lavori" value="${l.id}"${sel ? ' checked' : ''}${off ? ' disabled' : ''}>
         <span class="scelta__corpo">${icona(l.id)}${larga ? '<div>' : ''}<span class="scelta__nome">${esc(l.nome)}</span>
         <span class="scelta__testo${larga ? '' : ' scelta__testo--breve'}">${esc(l.testo)}</span>${larga ? '</div>' : ''}
-        <span class="scelta__compreso">Già compreso</span><span class="scelta__segno">${segno}</span></span></label>`;
+        <span class="scelta__compreso">${compresoTesto()}</span><span class="scelta__segno">${segno}</span></span></label>`;
     };
-    return testa('Quali lavori vuoi fare?', 'Puoi sceglierne più di uno. La ristrutturazione completa li comprende tutti.')
+    return testa('Quali lavori vuoi fare?', 'Puoi sceglierne più di uno. La ristrutturazione completa li comprende tutti; per le nuove costruzioni si parte dal sopralluogo.')
       + `<div class="passo-wiz__corpo"><fieldset class="scelte" id="g-lavori"><legend class="vh">Lavori da fare (scelta multipla)</legend>
         ${C.lavori.filter(l => !l.esclusivo).map(card).join('')}${C.lavori.filter(l => l.esclusivo).map(card).join('')}
       </fieldset>${erroreHtml('g-lavori')}</div>`;
@@ -238,7 +260,7 @@
       }).join('');
       return `<fieldset class="gruppo" id="g-${id}"><legend>${icona(id)}${esc(l.nome)}</legend>${campi}${erroreHtml('g-' + id)}</fieldset>`;
     }).join('');
-    return testa('Qualche dettaglio', 'Abbiamo già scritto dei valori tipici: cambiali con le tue misure, anche approssimative.') + `<div class="passo-wiz__corpo">${gruppi}</div>`;
+    return testa('Qualche dettaglio', 'Abbiamo già scritto dei valori tipici: cambiali con le tue misure, anche approssimative.') + preHtml() + `<div class="passo-wiz__corpo">${senzaPrezzo() ? `<p class="avviso">${icona('info')}<span>${esc(C.senzaPrezzo.avviso)}</span></p>` : ''}${gruppi}</div>`;
   }
 
   function passo4() {
@@ -269,7 +291,7 @@
 
   function passo6() {
     const altro = S.comune === 'altro';
-    return testa('Quando e dove?', 'Ci serve per organizzare il sopralluogo gratuito.')
+    return testa('Quando e dove?', 'Ci serve per organizzare il sopralluogo.')
       + `<div class="passo-wiz__corpo">
         <fieldset class="segmenti segmenti--colonna" id="g-tempi"><legend>Quando vorresti iniziare?</legend><div class="segmenti__opzioni">
           ${C.tempistiche.map(([v, t]) => `<label><input type="radio" name="tempi" value="${v}"${S.tempi === v ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('')}
@@ -284,7 +306,7 @@
   }
 
   function passo7() {
-    return testa('A chi mandiamo la stima?', 'Ci servono per richiamarti. Restano su questo telefono finché non decidi di inviarci la richiesta.')
+    return testa(senzaPrezzo() ? 'Chi dobbiamo richiamare?' : 'A chi mandiamo la stima?', 'Ci servono per richiamarti. Restano su questo telefono finché non decidi di inviarci la richiesta.')
       + `<div class="passo-wiz__corpo">
         <div class="campo"><label class="campo__etichetta" for="nome">Nome e cognome</label>
           <input class="ingresso" id="nome" type="text" autocomplete="name" maxlength="${C.limiti.nome}" value="${esc(S.nome)}" aria-describedby="nome-e" enterkeyhint="next">${erroreHtml('nome')}</div>
@@ -312,27 +334,29 @@
   function messaggio(R) {
     const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome || '';
     const r = [];
-    r.push(`*Richiesta di preventivo – ${C.impresa.nome}*`, '');
-    r.push(`*Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}*${C.notaIva ? ` (${C.notaIva})` : ''}`);
+    r.push(`*Richiesta di ${R.senzaPrezzo ? 'sopralluogo' : 'preventivo'} – ${C.impresa.nome}*`, '');
+    r.push(R.senzaPrezzo ? '*Nuova costruzione: prezzo da fare dopo progetto e sopralluogo*' : `*Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}*${C.notaIva ? ` (${C.notaIva})` : ''}`);
     if (R.durata) r.push(`Durata indicativa: ${R.durata.testo}`);
     r.push('', `Nome: ${S.nome.trim()}`, `Telefono: ${S.telefono.trim()}`);
     r.push(`Contatto preferito: ${S.contatto === 'telefono' ? 'telefonata' : 'WhatsApp'}, ${testoDi(C.fasceRichiamo, S.fascia).toLowerCase()}`);
     if (sopralluogoTesto()) r.push(`Sopralluogo richiesto: ${sopralluogoTesto()}`);
-    r.push('', `Immobile: ${imm.toLowerCase()} a ${comuneScelto()}`, `Quando: ${testoDi(C.tempistiche, S.tempi).toLowerCase()}`, `Finiture: ${R.finitura.nome}`);
+    r.push('', `Immobile: ${imm.toLowerCase()} a ${comuneScelto()}`, `Quando: ${testoDi(C.tempistiche, S.tempi).toLowerCase()}`);
+    if (!R.senzaPrezzo) r.push(`Finiture: ${R.finitura.nome}`);
     r.push('', '*Lavori*');
-    R.righe.forEach(x => r.push(`• ${x.nome}: ${x.dettaglio}${x.compreso ? ' – già compreso' : ` – ${fasciaTesto(x.fascia)}`}`));
+    R.righe.forEach(x => r.push(`• ${x.nome}: ${x.dettaglio}${x.senzaPrezzo ? '' : x.compreso ? ' – già compreso' : ` – ${fasciaTesto(x.fascia)}`}`));
     if (R.extra.length) {
       r.push('', '*Extra*');
       R.extra.forEach(x => { const e = C.extra.find(y => y.id === x.id); r.push(`• ${x.nome}${e.aBagno || e.aPezzo ? ` (${x.dettaglio})` : ''} – ${fasciaTesto(x.fascia)}`); });
     }
     if (S.note.trim()) r.push('', `Note: ${S.note.trim().replace(/\s+/g, ' ')}`);
-    r.push('', 'Stima calcolata sul sito: il preventivo definitivo dopo il sopralluogo gratuito.');
+    r.push('', R.senzaPrezzo ? 'Richiesta inviata dal sito.' : 'Stima calcolata sul sito: il prezzo vero si fa dopo il sopralluogo.');
     return r.join('\n');
   }
 
   function risultato() {
     const R = SL.calcola(S, C);
     const imm = (C.immobili.find(i => i.id === S.immobile) || {}).nome || '';
+    const np = R.senzaPrezzo;
     const lunga = Math.max(migliaia(R.min).length, migliaia(R.max).length) > 6;
     const tutte = [...R.righe, ...R.extra];
     const maxCosto = Math.max(1, ...tutte.map(x => x.costo));
@@ -354,17 +378,18 @@
     const corto = (d, o) => d.toLocaleDateString('it-IT', o).replace('.', '');
     const giorni = GIORNI.map(x => `<label class="giorno"><input type="radio" name="sop-giorno" value="${x.id}"${x.id === S.sopralluogo.giorno ? ' checked' : ''} aria-label="${esc(x.data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }))}${x.pomeriggio ? '' : ', solo mattina'}"><span class="giorno__corpo" aria-hidden="true"><small>${corto(x.data, { weekday: 'short' })}</small><b>${x.data.getDate()}</b><small>${corto(x.data, { month: 'short' })}</small></span></label>`).join('');
     risposte.push([0, 'Sopralluogo', sopralluogoTesto() || 'Da concordare']);
-    return `<div class="risultato">
-      <div class="risultato__testa">${testa('La tua stima <em>indicativa</em>', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
-      <div class="fascia${lunga ? ' fascia--lunga' : ''}">
+    const righeRisposte = np ? risposte.filter(x => x[0] !== 4 && x[0] !== 5) : risposte;
+    return `<div class="risultato${np ? ' risultato--np' : ''}">
+      <div class="risultato__testa">${np ? testa(`${esc(C.senzaPrezzo.titolo)}`, `${esc(R.righe[0].dettaglio.charAt(0).toUpperCase() + R.righe[0].dettaglio.slice(1))}, a ${esc(comuneScelto())}.`) : testa('La tua stima <em>indicativa</em>', `${esc(imm)} a ${esc(comuneScelto())}, finiture ${esc(R.finitura.nome)}.`)}</div>
+      ${np ? `<p class="np-testo">${esc(C.senzaPrezzo.testo)}</p>` : `<div class="fascia${lunga ? ' fascia--lunga' : ''}">
         <p class="vh">Stima indicativa: da ${euro(R.min)} a ${euro(R.max)}${C.notaIva ? ', ' + esc(C.notaIva) : ''}.</p>
         <div class="fascia__etichette" aria-hidden="true"><span>da</span><span>a</span></div>
         <div class="fascia__riga" aria-hidden="true"><span class="fascia__num" data-conta="${R.min}">${euro(R.min)}</span><span class="fascia__quota" data-quota></span><span class="fascia__num" data-conta="${R.max}">${euro(R.max)}</span></div>
       </div>
       <p class="fascia__sotto">${R.durata ? `<span>${icona('calendario')}Durata indicativa: <strong>${esc(R.durata.testo)}</strong></span>` : ''}<span>${icona('documento')}${R.righe.length === 1 ? '1 lavoro' : R.righe.length + ' lavori'}${R.extra.length ? ` + ${R.extra.length} extra` : ''}</span>${C.notaIva ? `<span>${icona('info')}Prezzi ${esc(C.notaIva)}</span>` : ''}</p>
-      <p class="avviso">${icona('info')}<span>${esc(C.avviso)}</span></p>
+      <p class="avviso">${icona('info')}<span>${esc(C.avviso)}</span></p>`}
       <section class="sopralluogo" aria-labelledby="sop-titolo">
-        <div class="sopralluogo__testa"><h2 id="sop-titolo">Prenota il <em>sopralluogo</em></h2><p>Facoltativo e gratuito. Scegli giorno e fascia: li scriviamo nel messaggio e ti confermiamo l’orario su WhatsApp.</p></div>
+        <div class="sopralluogo__testa"><h2 id="sop-titolo">Prenota il <em>sopralluogo</em></h2><p>${np ? 'Scegli' : 'Se vuoi, scegli'} giorno e fascia: li scriviamo nel messaggio e ti confermiamo l’orario su WhatsApp.</p></div>
         <fieldset class="giorni"><legend class="vh">Giorno del sopralluogo (prossimi ${GIORNI.length} giorni di apertura)</legend><div class="giorni__lista">${giorni}</div></fieldset>
         <fieldset class="segmenti sopralluogo__fasce"><legend class="vh">Fascia del sopralluogo</legend><div class="segmenti__opzioni">${fasce.map(([v, t]) => `<label><input type="radio" name="sop-fascia" value="${v}"${S.sopralluogo.fascia === v && g ? ' checked' : ''}${!g || !g[v] ? ' disabled' : ''}><span>${esc(t)}</span></label>`).join('')}</div></fieldset>
         <p class="sopralluogo__scelta" data-sop-testo role="status">${testoSop()}</p>
@@ -382,14 +407,14 @@
         <div class="galleria__griglia${S.lavori.length === 1 ? ' galleria__griglia--una' : ''}">${SL.cantiereGalleria ? SL.cantiereGalleria(datiCantiere()) : ''}</div>
         <p class="testo-piccolo">Illustrazioni indicative, non in scala.</p>
       </section>
-      <section class="dettaglio" aria-labelledby="det-titolo">
+      ${np ? '' : `<section class="dettaglio" aria-labelledby="det-titolo">
         <h2 id="det-titolo">Voce per voce</h2>
         <p class="testo-piccolo">Ogni voce con la sua fascia di prezzo${R.righe.some(x => x.durata) ? ' e la durata indicativa' : ''}.</p>
         <ul class="voci" role="list">${R.righe.map(x => voce(x, false)).join('')}</ul>
         ${R.extra.length ? `<p class="voci__sotto">Extra</p><ul class="voci" role="list">${R.extra.map(x => voce(x, true)).join('')}</ul>` : ''}
-      </section>
+      </section>`}
       <details class="risposte" data-risposte><summary>Le tue risposte ${icona('giu')}</summary>
-        <dl>${risposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd${n ? '' : ' data-sop-risposta'}>${esc(v)}</dd><dd>${n ? `<button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button>` : ''}</dd></div>`).join('')}</dl>
+        <dl>${righeRisposte.map(([n, k, v]) => `<div><dt>${k}</dt><dd${n ? '' : ' data-sop-risposta'}>${esc(v)}</dd><dd>${n ? `<button type="button" class="btn-testo" data-vai="${n}">Modifica<span class="vh"> ${k.toLowerCase()}</span></button>` : ''}</dd></div>`).join('')}</dl>
       </details>
     </div>`;
   }
@@ -413,6 +438,7 @@
   function animaRisultato() {
     const barre = $$('.voce__barra i', form), quota = $('[data-quota]', form), num = $$('[data-conta]', form);
     if (ridotto()) { barre.forEach(b => b.style.setProperty('--r', b.dataset.r)); return; }
+    if (!quota) return;
     quota.style.setProperty('--q', 0);
     requestAnimationFrame(() => requestAnimationFrame(() => {
       quota.style.setProperty('--q', 1);
@@ -434,16 +460,16 @@
   let osservaWa = null;
 
   function disegna() {
-    const n = S.passo, fine = n === RISULTATO;
+    const n = S.passo, fine = n === RISULTATO, seq = sequenza(), np = senzaPrezzo(), pos = seq.indexOf(n) + 1;
     form.innerHTML = PASSI[n]();
     // avanzamento
-    $('[data-avanz-testo]').innerHTML = fine ? '<strong>Stima pronta</strong>' : `Passo <strong>${due(n)}</strong> / ${due(TOT)}<span class="avanz__nome">${NOMI[n - 1]}</span>`;
-    $('[data-avanz-barra]').style.setProperty('--a', fine ? 1 : (n - 1) / TOT);
+    $('[data-avanz-testo]').innerHTML = fine ? `<strong>${np ? 'Richiesta pronta' : 'Stima pronta'}</strong>` : `Passo <strong>${due(pos)}</strong> / ${due(seq.length)}<span class="avanz__nome">${NOMI[n - 1]}</span>`;
+    $('[data-avanz-barra]').style.setProperty('--a', fine ? 1 : (pos - 1) / seq.length);
     $('[data-ricomincia]').hidden = n === 1 && !S.lavori.length && !S.immobile;
     // barra in basso
     bIndietro.hidden = n === 1 || fine;
     bAvanti.hidden = fine;
-    tAvanti.textContent = n === TOT ? 'Calcola la stima' : 'Avanti';
+    tAvanti.textContent = n === TOT ? (np ? 'Scegli il sopralluogo' : 'Calcola la stima') : 'Avanti';
     navWa.hidden = !fine;
     nav.classList.toggle('wiz-nav--risultato', fine);
     if (osservaWa) { osservaWa.disconnect(); osservaWa = null; }
@@ -561,7 +587,7 @@
       window.scrollTo(0, 0);
       const t = $('[data-titolo]', form);
       if (t) t.focus({ preventScroll: true });
-      annuncia(n === RISULTATO ? 'Stima pronta.' : `Passo ${n} di ${TOT}: ${NOMI[n - 1]}.`);
+      annuncia(n === RISULTATO ? (senzaPrezzo() ? 'Richiesta pronta: scegli il giorno del sopralluogo.' : 'Stima pronta.') : `Passo ${sequenza().indexOf(n) + 1} di ${sequenza().length}: ${NOMI[n - 1]}.`);
     };
     if (ridotto() || !form.animate) { cambia(); return; }
     animando = true;
@@ -581,9 +607,10 @@
     if (S.passo >= RISULTATO) return;
     const e = controlla(S.passo);
     if (e.length) { mostraErrori(e); return; }
-    vai(S.passo + 1, 1);
+    const seq = sequenza();
+    vai(seq[seq.indexOf(S.passo) + 1] || RISULTATO, 1);
   }
-  function indietro() { if (S.passo > 1) vai(S.passo - 1, -1); }
+  function indietro() { const seq = sequenza(), k = seq.indexOf(S.passo); if (k > 0) vai(seq[k - 1], -1); }
 
   bAvanti.addEventListener('click', avanti);
   bIndietro.addEventListener('click', indietro);
@@ -636,12 +663,12 @@
         attivo = id;
       } else S.lavori = S.lavori.filter(x => x !== id);
       S.lavori = C.lavori.filter(l => S.lavori.includes(l.id)).map(l => l.id); // ordine del listino
-      const completa = S.lavori.includes('completa');
+      const escl = esclusivo();
       $$('input[name="lavori"]', form).forEach(c => {
-        if (lavoro(c.value).esclusivo) return;
-        c.disabled = completa;
-        c.checked = !completa && S.lavori.includes(c.value);
+        c.checked = S.lavori.includes(c.value);
+        if (!lavoro(c.value).esclusivo) c.disabled = !!escl;
       });
+      $$('.scelta__compreso', form).forEach(x => { x.textContent = compresoTesto(); });
       togliErrore('g-lavori');
     }
     else if (t.closest('.segmenti[data-lavoro]')) {
@@ -739,7 +766,7 @@
   window.addEventListener('beforeprint', () => {
     const r = $('[data-risposte]', form); if (r) { eraAperto = r.open; r.open = true; }
     $$('.voce__barra i', form).forEach(b => b.style.setProperty('--r', b.dataset.r));
-    const a = $('[data-avviso-stampa]'); if (a) a.textContent = C.avviso;
+    const a = $('[data-avviso-stampa]'); if (a) a.textContent = senzaPrezzo() ? C.senzaPrezzo.avviso : C.avviso;
   });
   window.addEventListener('afterprint', () => { const r = $('[data-risposte]', form); if (r) r.open = eraAperto; });
 

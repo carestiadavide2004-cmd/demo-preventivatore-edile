@@ -162,7 +162,7 @@
     // 2. extra
     const L = r.lavori || [];
     const bagniLavori = (L.includes('bagno') ? 1 : 0) + (L.includes('completa') ? val('completa').bagni : 0);
-    const extra = C.extra.filter(e => (r.extra || []).includes(e.id)).map(e => {
+    const extra = C.extra.filter(e => !senzaPrezzo && (r.extra || []).includes(e.id)).map(e => {
       let costo = 0, dettaglio = e.testo;
       if (e.percentuale) costo = Math.max(e.minimo || 0, totaleLavori * e.percentuale / 100);
       else if (e.aBagno) { const n = Math.max(1, bagniLavori); costo = e.aBagno * n; dettaglio = `${n} ${n === 1 ? 'bagno' : 'bagni'}`; }

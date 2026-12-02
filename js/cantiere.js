@@ -307,25 +307,33 @@
     const S = muroGrezzo() + muroVecchio(MACCHIE_S, CREPE_S) + muroNuovo(500) + battiscopa('battiscopa', 700);
     const D = muroGrezzo() + muroVecchio(MACCHIE_D, CREPE_D) + muroNuovo(500) + battiscopa('battiscopa', 700);
     const P0 = rp(0, 0, L, L, 's m-legno-fisso') + grigliaP(0, 0, L, L, 0, 10 / 11, 'fuga-legno');
-    // struttura metallica: montanti della parete e profili del controsoffitto
-    let montanti = '';
-    [0.2, 1.1, 2.0, 2.9, 3.8, 4.6].forEach((y, i) => { montanti += `<g class="montante an"${st({ d: (i * 70) + 'ms' })}>${cubo(5.2, y, 0, 0.12, 0.12, 6.25, 'm-acciaio')}</g>`; });
-    montanti += `<g class="montante an"${st({ d: '420ms' })}>${cubo(5.2, 0, 6.25, 0.12, 4.75, 0.1, 'm-acciaio')}${cubo(5.2, 0, 0, 0.12, 4.75, 0.06, 'm-acciaio')}</g>`;
-    [2.4, 4.4, 6.4, 8.4].forEach((x, i) => { montanti += `<g class="montante an"${st({ d: (480 + i * 60) + 'ms' })}>${cubo(x, 0, 6.3, 0.1, 1.6, 0.08, 'm-acciaio')}</g>`; });
-    [2.4, 4.4, 6.4, 8.4].forEach((y, i) => { montanti += `<g class="montante an"${st({ d: (560 + i * 60) + 'ms' })}>${cubo(0, y, 6.3, 1.6, 0.1, 0.08, 'm-acciaio')}</g>`; });
-    const struttura = `<g class="s-struttura">${montanti}</g>`;
-    // lastre: la parete nuova, la nicchia, il controsoffitto con i faretti
-    const parete = og(cubo(5.05, 0, 0, 0.42, 4.95, 6.3, 'm-cartone') + sulPiano(MX(5.48), rw(1.2, 2.2, 2.6, 2.2, 's m-nicchia') + `<g class="solo-premium"><rect class="led" x="1.25" y="${H - 4.36}" width="2.5" height=".06"/></g>` + grigliaW(0, 0, 4.95, 6.3, 1.2, 0, 'fuga-lastra no-premium')), 300, 0, -10);
-    const banda = og(poli([[0, 0, 6.3], [L, 0, 6.3], [L, 1.6, 6.3], [1.6, 1.6, 6.3], [1.6, L, 6.3], [0, L, 6.3]], 's ft m-cartone') +
+    // struttura metallica: montanti della parete, profili del controsoffitto, montanti della controparete
+    const mt = (ms, pezzi) => `<g class="montante an"${st({ d: ms + 'ms' })}>${pezzi}</g>`;
+    let mPareti = '', mSoff = '', mContro = '';
+    [0.2, 1.1, 2.0, 2.9, 3.8, 4.6].forEach((y, i) => { mPareti += mt(i * 70, cubo(5.2, y, 0, 0.12, 0.12, 6.25, 'm-acciaio')); });
+    mPareti += mt(420, cubo(5.2, 0, 6.25, 0.12, 4.75, 0.1, 'm-acciaio') + cubo(5.2, 0, 0, 0.12, 4.75, 0.06, 'm-acciaio'));
+    [2.4, 4.4, 6.4, 8.4].forEach((x, i) => { mSoff += mt(i * 60, cubo(x, 0, 6.3, 0.1, 1.6, 0.08, 'm-acciaio')); });
+    [2.4, 4.4, 6.4, 8.4].forEach((y, i) => { mSoff += mt(120 + i * 60, cubo(0, y, 6.3, 1.6, 0.1, 0.08, 'm-acciaio')); });
+    [0.3, 2.2, 4.1, 6.0, 7.9, 9.6].forEach((y, i) => { mContro += mt(i * 70, cubo(0, y, 0, 0.3, 0.12, 6.9, 'm-acciaio')); });
+    [0.4, 2.3, 4.2, 6.1, 8.0].forEach((y, i) => { mContro += mt(500 + i * 90, sulPiano(MX(0.05), rw(y, 0, 1.7, 6.9, 's m-lana') + `<path class="lana" d="M${y + .2} .6l1.2.5M${y + .3} 2l1.1-.4M${y + .2} 3.4l1.2.5M${y + .3} 4.8l1.1-.4M${y + .2} 6.1l1.2.4"${NS}/>`)); });
+    const struttura = `<g class="s-struttura"><g class="v-pareti">${mPareti}</g><g class="v-controsoffitti">${mSoff}</g><g class="v-contropareti">${mContro}</g></g>`;
+    // lastre: la parete nuova con la nicchia
+    const parete = `<g class="v-pareti">${og(cubo(5.05, 0, 0, 0.42, 4.95, 6.3, 'm-cartone') + sulPiano(MX(5.48), rw(1.2, 2.2, 2.6, 2.2, 's m-nicchia') + `<g class="v-led"><rect class="led-muro" x="1.25" y="${H - 4.36}" width="2.5" height=".06"/></g>` + grigliaW(0, 0, 4.95, 6.3, 1.2, 0, 'fuga-lastra no-premium')), 300, 0, -10)}</g>`;
+    // il controsoffitto con i faretti (e la veletta con i LED)
+    const banda = `<g class="v-controsoffitti">${og(poli([[0, 0, 6.3], [L, 0, 6.3], [L, 1.6, 6.3], [1.6, 1.6, 6.3], [1.6, L, 6.3], [0, L, 6.3]], 's ft m-cartone') +
       poli([[1.6, 1.6, 6.0], [L, 1.6, 6.0], [L, 1.6, 6.3], [1.6, 1.6, 6.3]], 's fy m-cartone') + poli([[1.6, 1.6, 6.0], [1.6, L, 6.0], [1.6, L, 6.3], [1.6, 1.6, 6.3]], 's fx m-cartone') +
+      `<g class="v-led">${linea([[L, 1.62, 5.99], [1.62, 1.62, 5.99], [1.62, L, 5.99]], 'led-linea')}</g>` +
       [3, 5, 7, 9].map(x => { const p = P(x, 1.6, 6.05); return `<ellipse class="faretto" cx="${p[0]}" cy="${p[1]}" rx="3.2" ry="1.6"/>`; }).join('') +
-      [3, 5, 7, 9].map(y => { const p = P(1.6, y, 6.05); return `<ellipse class="faretto" cx="${p[0]}" cy="${p[1]}" rx="3.2" ry="1.6"/>`; }).join(''), 650, 0, -12);
+      [3, 5, 7, 9].map(y => { const p = P(1.6, y, 6.05); return `<ellipse class="faretto" cx="${p[0]}" cy="${p[1]}" rx="3.2" ry="1.6"/>`; }).join(''), 650, 0, -12)}</g>`;
+    // la controparete isolante davanti al muro di sinistra
+    const controparete = `<g class="v-contropareti">${og(cubo(0, 0, 0, 0.5, L, 6.95, 'm-cartone') + sulPiano(MX(0.51), rw(0, 0, L, 0.22, 's m-battiscopa') + grigliaW(0, 0, L, 6.95, 1.67, 0, 'fuga-lastra no-premium') + `<g class="v-led"><rect class="led-muro" x=".2" y=".35" width="9.6" height=".07"/></g>`), 300, -10, -6)}</g>`;
     const X = condizionatore(4.2) + stelle();
     const coni = [3, 5, 7, 9].map(x => cono(u, [[x - .15, 1.6, 6.0], [x + .15, 1.6, 6.0], [x + .9, 2.6, 0], [x - .9, 2.6, 0]], .5)).join('') +
       [3, 5, 7, 9].map(y => cono(u, [[1.6, y - .15, 6.0], [1.6, y + .15, 6.0], [2.6, y + .9, 0], [2.6, y - .9, 0]], .45)).join('');
-    const E = coni + [3, 5, 7, 9].map(x => pozza(u, x, 2.6, 1.1, 1.1, .8)).join('') + [3, 5, 7, 9].map(y => pozza(u, 2.6, y, 1.1, 1.1, .7)).join('') +
-      `<g class="solo-premium">${alone(u, MX(5.48), 2.5, 3.2, 1.6, 1.2, .9)}</g>`;
-    return { S, D, P: P0, I: struttura, V: '', N: parete + banda, X, E, rx: 0, ry: 0, struttura: true };
+    const E = `<g class="v-controsoffitti">${coni}${[3, 5, 7, 9].map(x => pozza(u, x, 2.6, 1.1, 1.1, .8)).join('')}${[3, 5, 7, 9].map(y => pozza(u, 2.6, y, 1.1, 1.1, .7)).join('')}<g class="v-led">${alone(u, MY(0), 6, 6, 5, .9, .9)}${alone(u, MX(0), 6, 6, 5, .9, .8)}</g></g>` +
+      `<g class="v-pareti">${pozza(u, 7.4, 5, 3, 3, .8)}<g class="v-led">${alone(u, MX(5.48), 2.5, 3.2, 1.6, 1.2, .9)}</g></g>` +
+      `<g class="v-contropareti">${pozza(u, 5.6, 5, 3.4, 3.4, .8)}<g class="v-led">${alone(u, MX(0.51), 5, 5.7, 4.9, 1.1, .95)}</g></g>`;
+    return { S, D, P: P0, I: struttura, V: '', N: controparete + parete + banda, X, E, rx: 0, ry: 0, struttura: true };
   };
 
   /* ---------- Ristrutturazione completa: spaccato con quattro stanze ---------- */
@@ -358,6 +366,197 @@
     return { S, D, P: P0, I, V, N, X, E, rx: 0, ry: 14, tramezzi };
   };
 
+  /* =======================================================================
+     SCENE ESTERNE: la casa vista da fuori (facciata, tetto, casa nuova, intonaco esterno)
+     "fuori" = disegno completo, senza il guscio della stanza.
+     ======================================================================= */
+  // terreno: prato o marciapiede sopra la piastra
+  const suolo = (c, extra) => `${guscio()}<g transform="${MZ(0)}">${rp(-T, -T, L + T, L + T, 's ' + c)}${extra || ''}</g>`;
+  const ombraCasa = (x0, x1, y0, y1) => sulPiano(MZ(0), `<path class="ombra-terra" d="M${x0} ${y1}L${x0 + .9} ${y1 + 1.5}H${x1 + 1.1}V${y0 + 1.2}L${x1} ${y0}V${y1}Z"/>`);
+  // finestra su una facciata: vecchia sotto, nuova sopra
+  function finestraF(u, f, x, z, w, h, o) {
+    o = o || {};
+    const vecchia = rw(x, z, w, h, `s ${f} m-vtelaio`) + rw(x + .12, z + .12, w / 2 - .18, h - .24, `s ${f} m-vvetro`) + rw(x + w / 2 + .06, z + .12, w / 2 - .18, h - .24, `s ${f} m-vvetro`) +
+      (o.porta ? '' : rw(x - .42, z, .4, h, `s ${f} m-vpersiana`) + rw(x + w + .02, z, .4, h, `s ${f} m-vpersiana`));
+    const nuova = rw(x, z, w, h, `s ${f} m-telaio-n`) + rw(x + .1, z + .1, w - .2, h - .2, `s ${f} m-vetro-n`) + `<rect x="${x + .1}" y="${n2(H - z - h + .1)}" width="${n2(w - .2)}" height="${n2(h - .2)}" fill="url(#ve${u})" opacity=".55"/>` +
+      (o.porta ? rw(x + w - .42, z + h * .4, .1, .5, 's m-met') : rw(x + w / 2 - .04, z + .1, .08, h - .2, `s ${f} m-telaio-n`) + rw(x - .14, z - .12, w + .28, .12, `s ${f} m-davanzale`) + `<g class="no-premium">${rw(x - .42, z, .38, h, `s ${f} m-persiana`)}${rw(x + w + .04, z, .38, h, `s ${f} m-persiana`)}</g>`);
+    return { vecchia, nuova, luce: rw(x + .1, z + .1, w - .2, h - .2, 'vetro-acceso') };
+  }
+  // tetto a due falde con il colmo lungo x: la falda davanti, quella dietro e il timpano a destra
+  function faldeDi(o) {
+    const { x0, x1, y0, y1, h, colmo, sporto } = o, s = sporto || .45, ym = (y0 + y1) / 2;
+    const ze = h - s * (colmo - h) / (ym - y0);
+    const pt = t => [y1 + s + (ym - y1 - s) * t, ze + (colmo - ze) * t];       // t: 0 gronda, 1 colmo (davanti)
+    const striscia = (a, b, su) => { const [ya, za] = pt(a), [yb, zb] = pt(b), q = su || 0; return [[x0 - s, ya, za + q], [x1 + s, ya, za + q], [x1 + s, yb, zb + q], [x0 - s, yb, zb + q]]; };
+    const dietro = [[x0 - s, ym, colmo], [x1 + s, ym, colmo], [x1 + s, y0 - s, ze], [x0 - s, y0 - s, ze]];
+    const timpano = [[x1, y0, h], [x1, y1, h], [x1, ym, colmo - .12]];
+    return { striscia, pt, dietro, timpano, ym, ze, s, x0: x0 - s, x1: x1 + s };
+  }
+  function tettoFinito(t, c, righe) {
+    const n = righe || 8;
+    let s = poli(t.dietro, `s fx ${c}`);
+    for (let i = 0; i < n; i++) s += poli(t.striscia(i / n, (i + 1) / n), `s ${i % 2 ? 'fy' : 'ft2'} ${c}`);
+    return s;
+  }
+  // righe verticali dei coppi su una striscia
+  function coppi(t, a, b, su) {
+    let d = '';
+    const [ya, za] = t.pt(a), [yb, zb] = t.pt(b);
+    for (let x = t.x0 + .35; x < t.x1 - .1; x += .42) { const p = P(x, ya, za + (su || 0)), q = P(x, yb, zb + (su || 0)); d += `M${p[0]} ${p[1]}L${q[0]} ${q[1]}`; }
+    return `<path class="coppi" d="${d}"/>`;
+  }
+  // ponteggio davanti alle due facciate
+  function ponteggio(x0, x1, y0, y1, alto, ms) {
+    const g = .75, a = x1 + g, b = y1 + g, n = Math.round(alto / 2);
+    let s = '';
+    const monta = (pezzi, k) => `<g class="ponteggio an"${st({ d: (ms || 0) + k * 130 + 'ms' })}>${pezzi}</g>`;
+    for (let i = 0; i < n; i++) {
+      const z = i * 2, zt = Math.min(alto + .7, z + 2);
+      let tubi = '';
+      for (let x = x0; x <= a + .01; x += (a - x0) / 4) tubi += linea([[x, b, z], [x, b, zt]], 'tubo-pont');
+      for (let y = y0; y < b - .1; y += (b - y0) / 3) tubi += linea([[a, y, z], [a, y, zt]], 'tubo-pont');
+      const zp = z + 1.85;
+      tubi += poli([[x0, y1 + .12, zp], [x1 + .12, y1 + .12, zp], [x1 + .12, b, zp], [x0, b, zp]], 's ft m-tavola') + poli([[x0, b, zp - .12], [a, b, zp - .12], [a, b, zp], [x0, b, zp]], 's fy m-tavola') +
+        poli([[x1 + .12, y0, zp], [a, y0, zp], [a, b, zp], [x1 + .12, b, zp]], 's ft m-tavola') + poli([[a, y0, zp - .12], [a, b, zp - .12], [a, b, zp], [a, y0, zp]], 's fx m-tavola') +
+        linea([[x0, b, zp + .75], [a, b, zp + .75], [a, y0, zp + .75]], 'tubo-pont') + linea([[x0, b, z], [x0 + (a - x0) / 4, b, zt]], 'tubo-pont tubo-pont--sottile') + linea([[a, b, z], [a, b - (b - y0) / 3, zt]], 'tubo-pont tubo-pont--sottile');
+      s += monta(tubi, i);
+    }
+    return s;
+  }
+  const buio = a => `<g class="s-sera an">${a.map(q => poli(q, 'buio')).join('')}</g>`;
+  const seraTerra = () => buio([[[-T, -T, 0], [L, -T, 0], [L, L, 0], [-T, L, 0]]]);
+  const seraMuri = (o, z) => buio([[[o.x0, o.y1, z || 0], [o.x1, o.y1, z || 0], [o.x1, o.y1, o.h], [o.x0, o.y1, o.h]], [[o.x1, o.y0, z || 0], [o.x1, o.y1, z || 0], [o.x1, o.y1, o.h], [o.x1, o.y0, o.h]]]);
+  const seraTetto = (t, su) => buio([t.striscia(0, 1, su || 0), t.dietro, t.timpano]);
+  const alberello = (x, y, ms) => { const p = P(x, y, 0), q = P(x, y, 1.9); return og(`<path class="tronco" d="M${p[0]} ${p[1]}V${q[1] + 10}"/><ellipse class="foglia" cx="${q[0]}" cy="${q[1]}" rx="13" ry="19"/><ellipse class="foglia foglia--2" cx="${q[0] + 6}" cy="${q[1] + 5}" rx="8" ry="13"/>`, ms, 0, -8); };
+  const siepeBassa = (x, y, w, d) => cubo(x, y, 0, w, d, .7, 'm-siepe');
+  const unitaEsterna = (y, x1) => `<g class="s-x s-x-condizionatori an">${cubo(x1, y, .3, .5, 1.3, .95, 'm-ac')}${sulPiano(MX(x1 + .51), `<circle class="ventola" cx="${y + .65}" cy="${n2(H - .78)}" r=".34"${NS}/>`)}</g>`;
+
+  // le due facciate di una casa, a strati: grezzo, vecchio, pannelli, nuovo
+  function facciate(u, o, opz) {
+    opz = opz || {};
+    const { x0, x1, y0, y1, h } = o, W = x1 - x0, D = y1 - y0;
+    const finY = [], finX = [];
+    const piani = opz.piani || 2, passoZ = h / piani;
+    for (let p = 0; p < piani; p++) {
+      const z = p * passoZ + (p ? .75 : .95), hh = 1.55;
+      [0.16, 0.5, 0.84].forEach((k, i) => { const w = 1.05, x = x0 + W * k - w / 2; if (p === 0 && i === 1) finY.push(finestraF(u, 'fy', x - .05, 0, 1.15, 2.35, { porta: true })); else finY.push(finestraF(u, 'fy', x, z, w, hh)); });
+      [0.27, 0.73].forEach(k => { const w = 1.0; finX.push(finestraF(u, 'fx', y0 + D * k - w / 2, z, w, hh)); });
+    }
+    const pannelli = (a, f, lato) => { let s = ''; const nu = 5, nz = 6; for (let j = 0; j < nz; j++) for (let i = 0; i < nu; i++) s += `<g class="pannello an"${st({ d: (500 + j * 90 + i * 45) + 'ms' })}>${rw(a + i * lato / nu, j * h / nz, lato / nu, h / nz, `s ${f} m-isola${(i + j) % 2 ? '2' : ''}`, NS)}</g>`; return s; };
+    const strato = (f, a, lato) => { let s = ''; for (let i = 0; i < 5; i++) s += `<g class="fila an"${st({ d: (i * 130) + 'ms' })}>${rw(a, i * h / 5, lato, h / 5 + .02, `s ${f} m-fac`)}</g>`; return s; };
+    const zocc = (f, a, lato) => `<g class="s-nuovo an"${st({ d: '800ms' })}><g class="no-base">${rw(a, 0, lato, .75, `s ${f} m-zocc`)}${grigliaW(a, 0, lato, .75, .9, .375, 'fuga')}</g><g class="solo-base">${rw(a, 0, lato, .35, `s ${f} m-zocc`)}</g>${rw(a, h - .22, lato, .22, `s ${f} m-fascia solo-premium`)}${piani > 1 ? rw(a, h / 2 - .08, lato, .16, `s ${f} m-fascia no-base`) : ''}</g>`;
+    const lato = (m, f, a, l, fin, macchie) => sulPiano(m, `${rw(a, 0, l, h, `s ${f} ${opz.grezzo || 'm-grezzo'}`)}${opz.griglia ? grigliaW(a, 0, l, h, .7, .35, 'fuga-matt') : ''}${opz.fissa ? rw(a, 0, l, h, `s ${f} m-fac`) : `<g class="s-vec an">${rw(a, 0, l, h, `s ${f} m-vfac`)}${macchie}</g>`}${opz.pannelli ? `<g class="v-cappotto">${pannelli(a, f, l)}</g>` : ''}${opz.fissa ? '' : strato(f, a, l)}${zocc(f, a, l)}${opz.fissa ? fin.map(q => q.nuova).join('') : `<g class="s-vec2 an">${fin.map(q => q.vecchia).join('')}</g><g class="s-nuovo an"${st({ d: '650ms' })}>${fin.map(q => q.nuova).join('')}</g>`}`);
+    const my = `<ellipse class="macchia" cx="${x0 + 1.6}" cy="${n2(H - h + 1)}" rx="1.4" ry=".7"/><ellipse class="macchia" cx="${x1 - 1.7}" cy="${H - 1}" rx="1.5" ry=".7"/><ellipse class="rappezzo" cx="${x0 + 2.4}" cy="${H - 2.7}" rx=".7" ry=".4"/><ellipse class="rappezzo" cx="${x1 - 1.1}" cy="${n2(H - h + 1.7)}" rx=".55" ry=".6"/><path class="crepa" d="M${x0 + 4.6} ${n2(H - h + .2)}l.3.6-.2.6.35.6-.25.7"${NS}/>`;
+    const mx = `<ellipse class="macchia" cx="${y0 + 1.2}" cy="${H - .9}" rx="1.3" ry=".7"/><ellipse class="rappezzo" cx="${y1 - 2.9}" cy="${H - 3.1}" rx=".6" ry=".5"/><path class="crepa" d="M${y0 + 2.9} ${n2(H - h + .3)}l-.3.7.3.5-.2.8"${NS}/>`;
+    const svgLati = lato(MY(y1), 'fy', x0, W, finY, my) + lato(MX(x1), 'fx', y0, D, finX, mx);
+    const luci = sulPiano(MY(y1), finY.map(q => q.luce).join('')) + sulPiano(MX(x1), finX.map(q => q.luce).join(''));
+    return { svg: svgLati, luci };
+  }
+
+  /* ---------- Facciata e cappotto termico ---------- */
+  SCENE.facciata = u => {
+    const o = { x0: 1.1, x1: 8.1, y0: 1.2, y1: 7.2, h: 6 };
+    const t = faldeDi(Object.assign({ colmo: 7.7, sporto: .5 }, o));
+    const f = facciate(u, o, { pannelli: true });
+    const tetto = poli(t.timpano, 's fx m-fac') + tettoFinito(t, 'm-coppo', 7) + [0, 1, 2, 3, 4, 5, 6].map(i => coppi(t, i / 7, (i + 1) / 7)).join('') + cubo(3, 3.2, 7.1, .8, .8, 1.2, 'm-fac');
+    const giardino = `<g class="s-nuovo an"${st({ d: '900ms' })}>${siepeBassa(.5, 8.6, 2.6, .7)}${siepeBassa(6.4, 8.6, 2.4, .7)}</g>` + alberello(9.1, 8.9, 1000);
+    return { fuori: suolo('m-prato', `${rp(3.9, 7.2, 1.5, 2.8, 's m-lastra')}${rp(0, 7.2, L, .55, 's m-lastra')}${rp(8.1, 0, .55, 7.75, 's m-lastra')}`) + ombraCasa(o.x0, o.x1, o.y0, o.y1) + seraTerra() + `<g class="s-luce an">${pozza(u, 4.6, 8.4, 2.2, 1.4, .8)}</g>` + f.svg + seraMuri(o) + `<g class="s-luce an">${f.luci}</g>` + tetto + seraTetto(t) + giardino +
+      ponteggio(o.x0, o.x1, o.y0, o.y1, 6, 0) + unitaEsterna(2.6, o.x1) + stelle() };
+  };
+
+  /* ---------- Tetto e coperture ---------- */
+  SCENE.tetto = u => {
+    const o = { x0: 1.1, x1: 8.3, y0: 1.0, y1: 7.6, h: 2.9 };
+    const t = faldeDi(Object.assign({ colmo: 6.1, sporto: .6 }, o));
+    const f = facciate(u, o, { piani: 1, fissa: true });
+    const n = 10;
+    let vecchio = '', travi = '', isola = '', guaina = '', nuovo = '';
+    for (let i = 0; i < n; i++) vecchio += `<g class="fila-v an"${st({ d: ((n - i) * 55) + 'ms' })}>${poli(t.striscia(i / n, (i + 1) / n), `s ${i % 2 ? 'fy' : 'ft2'} m-vcoppo`)}${coppi(t, i / n, (i + 1) / n)}</g>`;
+    const muschio = `<g class="s-vec an">${[[2.2, .3], [5.4, .55], [6.8, .2], [3.8, .75]].map(([x, k]) => { const [y, z] = t.pt(k), p = P(x, y, z + .02); return `<ellipse class="muschio" cx="${p[0]}" cy="${p[1]}" rx="13" ry="6"/>`; }).join('')}${[[4.4, .4], [7.1, .62]].map(([x, k]) => poli([[x, t.pt(k)[0], t.pt(k)[1] + .02], [x + .8, t.pt(k)[0], t.pt(k)[1] + .02], [x + .8, t.pt(k + .1)[0], t.pt(k + .1)[1] + .02], [x, t.pt(k + .1)[0], t.pt(k + .1)[1] + .02]], 's m-scuro')).join('')}</g>`;
+    for (let k = 0; k < 9; k++) { const x = t.x0 + .25 + k * (t.x1 - t.x0 - .5) / 8; travi += `<g class="montante an"${st({ d: (250 + k * 60) + 'ms' })}>${poli([[x - .1, t.pt(0)[0], t.pt(0)[1]], [x + .1, t.pt(0)[0], t.pt(0)[1]], [x + .1, t.ym, o.h + 3.2], [x - .1, t.ym, o.h + 3.2]], 's ft2 m-trave')}</g>`; }
+    for (let i = 0; i < 5; i++) isola += `<g class="pannello an"${st({ d: (700 + i * 110) + 'ms' })}>${poli(t.striscia(i / 5, (i + 1) / 5, .1), `s ft2 m-isola${i % 2 ? '2' : ''}`)}</g>`;
+    for (let i = 0; i < 4; i++) guaina += `<g class="pannello an"${st({ d: (700 + i * 120) + 'ms' })}>${poli(t.striscia(i / 4, (i + 1) / 4, .06), `s ft2 m-guaina${i % 2 ? '2' : ''}`)}</g>`;
+    for (let i = 0; i < n; i++) nuovo += `<g class="fila-t an"${st({ d: (i * 120) + 'ms' })}>${poli(t.striscia(i / n, (i + 1) / n, .16), `s ${i % 2 ? 'fy' : 'ft2'} m-coppo`)}${coppi(t, i / n, (i + 1) / n, .16)}</g>`;
+    const [yg, zg] = t.pt(0);
+    const gronda = `<g class="s-vec an">${poli([[t.x0, yg, zg - .2], [t.x1, yg, zg - .2], [t.x1, yg, zg], [t.x0, yg, zg]], 's fy m-vgronda')}</g>` + og(poli([[t.x0, yg + .05, zg - .22], [t.x1, yg + .05, zg - .22], [t.x1, yg + .05, zg + .1], [t.x0, yg + .05, zg + .1]], 's fy m-gronda') + poli([[t.x0, t.ym + .16, 6.22], [t.x1, t.ym + .16, 6.22], [t.x1, t.ym - .1, 6.36], [t.x0, t.ym - .1, 6.36]], 's ft2 m-coppo2'), 1300, 0, -6);
+    const comignolo = cubo(6.2, 3.0, 5.0, 1, 1, 1.9, 'm-fac') + cubo(6.05, 2.85, 6.9, 1.3, 1.3, .18, 'm-coppo2');
+    const dietro = `<g class="s-vec an">${poli(t.dietro, 's fx m-vcoppo')}</g><g class="fila-t an"${st({ d: '300ms' })}>${poli(t.dietro, 's fx m-coppo')}</g>`;
+    return { fuori: suolo('m-prato', `${rp(4.0, 7.6, 1.5, 2.4, 's m-lastra')}`) + ombraCasa(o.x0, o.x1, o.y0, o.y1) + seraTerra() + `<g class="s-luce an">${pozza(u, 4.7, 8.8, 2.2, 1.2, .8)}</g>` + poli(t.dietro, 's fx m-trave') + f.svg + seraMuri(o) + `<g class="s-luce an">${f.luci}</g>` + poli(t.timpano, 's fx m-fac') +
+      poli(t.striscia(0, 1, -.08), 's ft2 m-sottotetto') + travi + `<g class="v-completo">${isola}</g><g class="v-manto">${guaina}</g>` + dietro + vecchio + muschio + nuovo + gronda + seraTetto(t, .16) + comignolo + buio([[[6.2, 4, 5], [7.2, 4, 5], [7.2, 4, 6.9], [6.2, 4, 6.9]], [[7.2, 3, 5], [7.2, 4, 5], [7.2, 4, 6.9], [7.2, 3, 6.9]], [[6.05, 2.85, 7.08], [7.35, 2.85, 7.08], [7.35, 4.15, 7.08], [6.05, 4.15, 7.08]]]) +
+      `<g class="s-nuovo an"${st({ d: '900ms' })}>${siepeBassa(.4, 8.9, 2.8, .6)}</g>` + alberello(9.1, 9.0, 1000) +
+      ponteggio(o.x0, o.x1, o.y0, o.y1, 2, 0) + unitaEsterna(2.2, o.x1) + stelle() };
+  };
+
+  /* ---------- Nuova costruzione: terreno, struttura, casa finita ---------- */
+  SCENE.nuova = u => {
+    // una casa in tre stati: struttura grezza (passo 3) e casa finita (alla fine)
+    const struttura = (o, z0, ms) => {
+      const { x0, x1, y0, y1 } = o, h = o.h - z0, q = .34;
+      const pil = (x, y, k) => `<g class="montante via an"${st({ d: (ms + 200 + k * 70) + 'ms' })}>${cubo(x, y, z0 + .3, q, q, h - .3, 'm-cls')}</g>`;
+      const muro = (m, f, a, l, k) => `<g class="montante via an"${st({ d: (ms + 900 + k * 180) + 'ms' })}>${sulPiano(m, rw(a, z0 + .3, l, h * .55, `s ${f} m-mattone`) + grigliaW(a, z0 + .3, l, h * .55, .6, .3, 'fuga-matt'))}</g>`;
+      return `<g class="montante via an"${st({ d: ms + 'ms' })}>${cubo(x0 - .15, y0 - .15, z0, x1 - x0 + .3, y1 - y0 + .3, .3, 'm-cls')}</g>` +
+        pil(x0, y0, 0) + pil(x1 - q, y0, 1) + pil(x0, y1 - q, 2) +
+        muro(MY(y1 - .05), 'fy', x0 + q, (x1 - x0) * .62, 0) + muro(MX(x1 - .05), 'fx', y0 + q, y1 - y0 - 2 * q, 1) +
+        pil((x0 + x1) / 2, y1 - q, 3) + pil(x1 - q, y1 - q, 4) +
+        `<g class="montante via an"${st({ d: (ms + 1400) + 'ms' })}>${cubo(x0 - .1, y0 - .1, o.h, x1 - x0 + .2, y1 - y0 + .2, .28, 'm-cls')}</g>`;
+    };
+    const finita = (o, opz, ms) => {
+      const t = opz.piatto ? null : faldeDi(Object.assign({ colmo: o.h + (opz.alza || 1.7), sporto: .5 }, o));
+      const { x0, x1, y0, y1, h } = o, z0 = opz.z0 || 0, W = x1 - x0, D = y1 - y0;
+      const fY = [], fX = [];
+      const piani = opz.piani || 1, pz = (h - z0) / piani;
+      for (let p = 0; p < piani; p++) {
+        const z = z0 + p * pz + .9;
+        opz.kY.forEach(k => fY.push(finestraF(u, 'fy', x0 + W * k - .6, opz.porta === k && p === 0 && !z0 ? 0 : z, 1.2, opz.porta === k && p === 0 && !z0 ? 2.3 : 1.5, { porta: opz.porta === k && p === 0 && !z0 })));
+        opz.kX.forEach(k => fX.push(finestraF(u, 'fx', y0 + D * k - .6, z, 1.2, 1.5)));
+      }
+      const corpo = sulPiano(MY(y1), rw(x0, z0, W, h - z0, 's fy m-fac') + (z0 ? '' : rw(x0, 0, W, .6, 's fy m-zocc')) + fY.map(q => q.nuova).join('')) + sulPiano(MX(x1), rw(y0, z0, D, h - z0, 's fx m-fac') + (z0 ? '' : rw(y0, 0, D, .6, 's fx m-zocc')) + fX.map(q => q.nuova).join(''));
+      const sopra = t ? poli(t.timpano, 's fx m-fac') + tettoFinito(t, 'm-coppo', 7) + [0, 1, 2, 3, 4, 5, 6].map(i => coppi(t, i / 7, (i + 1) / 7)).join('') : cubo(x0 - .25, y0 - .25, h, W + .5, D + .5, .3, 'm-fascia') ;
+      const luci = `<g class="s-luce an">${sulPiano(MY(y1), fY.map(q => q.luce).join(''))}${sulPiano(MX(x1), fX.map(q => q.luce).join(''))}</g>`;
+      const tutto = corpo + seraMuri(o, z0) + luci + sopra + (t ? seraTetto(t) : buio([[[x0 - .25, y0 - .25, h + .3], [x1 + .25, y0 - .25, h + .3], [x1 + .25, y1 + .25, h + .3], [x0 - .25, y1 + .25, h + .3]]]));
+      return ms === null ? tutto : og(tutto, ms, 0, -12);
+    };
+    const casa = { x0: 1.4, x1: 8.2, y0: 1.4, y1: 7.0, h: 5 };
+    const est1 = { x0: .9, x1: 5.3, y0: 1.2, y1: 6.8, h: 4.6 }, ala = { x0: 5.3, x1: 8.9, y0: 2.4, y1: 6.8, h: 2.9 };
+    const pt = { x0: 1.4, x1: 8.2, y0: 1.4, y1: 7.0, h: 2.7 }, su = { x0: 1.4, x1: 8.2, y0: 1.4, y1: 7.0, h: 5.2 };
+    const picchetti = o => `<g class="s-ogg-vec an">${[[o.x0, o.y0], [o.x1, o.y0], [o.x1, o.y1], [o.x0, o.y1]].map(([x, y]) => cubo(x - .08, y - .08, 0, .16, .16, .8, 'm-picchetto')).join('')}${linea([[o.x0, o.y0, .6], [o.x1, o.y0, .6], [o.x1, o.y1, .6], [o.x0, o.y1, .6], [o.x0, o.y0, .6]], 'filo-traccia')}</g>`;
+    const scavo = o => sulPiano(MZ(0), `<g class="scavo">${rp(o.x0 - .5, o.y0 - .5, o.x1 - o.x0 + 1, o.y1 - o.y0 + 1, 's m-scavo')}</g>`);
+    const terra = suolo('m-terra', `<g class="s-nuovo an">${rp(-T, -T, L + T, L + T, 's m-prato')}${rp(4.2, 7, 1.4, 3, 's m-lastra')}</g>`);
+    const bancale = `<g class="montante via an"${st({ d: '300ms' })}>${cubo(8.4, 8.2, 0, 1.2, 1.1, .15, 'm-legno-fisso')}${cubo(8.5, 8.3, .15, 1, .9, .8, 'm-mattone')}</g>`;
+    return { fuori: terra + seraTerra() +
+      `<g class="v-casa">${scavo(casa)}${picchetti(casa)}${struttura(casa, 0, 0)}${finita(casa, { piani: 2, kY: [.2, .5, .8], kX: [.28, .72], porta: .5 }, 200)}</g>` +
+      `<g class="v-ampliamento">${scavo(ala)}${finita(est1, { piani: 2, kY: [.25, .72], kX: [.5], porta: .25 }, null)}${picchetti(ala)}${struttura(ala, 0, 0)}${finita(ala, { piatto: true, kY: [.28, .72], kX: [.5] }, 250)}</g>` +
+      `<g class="v-sopraelevazione">${finita(pt, { piatto: true, kY: [.2, .5, .8], kX: [.28, .72], porta: .5 }, null)}<g class="s-ogg-vec an">${linea([[su.x0, su.y1, 3], [su.x0, su.y1, 5.2], [su.x1, su.y1, 5.2], [su.x1, su.y1, 3]], 'filo-traccia')}${linea([[su.x1, su.y1, 5.2], [su.x1, su.y0, 5.2], [su.x1, su.y0, 3]], 'filo-traccia')}</g>${struttura(su, 3, 0)}${finita(su, { z0: 2.95, kY: [.2, .5, .8], kX: [.28, .72], alza: 1.5 }, 250)}</g>` +
+      bancale + `<g class="s-nuovo an"${st({ d: '800ms' })}>${siepeBassa(.4, 8.7, 2.8, .6)}${siepeBassa(6.6, 8.7, 2.6, .6)}</g>` + alberello(9.2, 7.6, 900) + stelle() };
+  };
+
+  /* ---------- Intonaci e rasature: dentro (stanza) e fuori (facciata) ---------- */
+  SCENE.intonaci = u => {
+    const mattoni = `${rw(0, 0, L, H, 's m-mattone')}${grigliaW(0, 0, L, H, .8, .4, 'fuga-matt')}`;
+    const buchi = b => b.map(([x, z, w, h]) => `<g>${rw(x, z, w, h, 's m-mattone')}${grigliaW(x, z, w, h, .8, .4, 'fuga-matt')}</g>`).join('');
+    const strati = rit => {
+      let s = '';
+      for (let i = 0; i < 6; i++) s += `<g class="fila an"${st({ d: (rit + i * 150) + 'ms' })}><g class="v-civile">${rw(0, i * H / 6, L, H / 6 + .02, 's m-civile')}</g><g class="v-rasatura">${rw(0, i * H / 6, L, H / 6 + .02, 's m-rasa')}</g><g class="v-decorativa">${rw(0, i * H / 6, L, H / 6 + .02, 's m-deco')}</g></g>`;
+      const grana = [[1.4, 1.6, 1.1, .5], [3.6, 4.8, 1.3, .7], [6.2, 2.6, 1.5, .6], [8.4, 5.4, 1.1, .6], [5.0, 6.1, 1.2, .4], [2.2, 3.2, .9, .5], [8.0, 1.2, 1.2, .5], [.8, 5.6, .8, .6]];
+      return s + `<g class="s-nuovo an"${st({ d: (rit + 800) + 'ms' })}><g class="v-decorativa">${grana.map(([x, z, a, b], i) => `<ellipse class="velatura${i % 2 ? ' velatura--2' : ''}" cx="${x}" cy="${n2(H - z)}" rx="${a * 1.5}" ry="${b * 1.4}" transform="rotate(${-18 + i * 9} ${x} ${n2(H - z)})"/>`).join('')}<path class="spatolata" d="M.6 1.2c1.2.5 2.2-.3 3.4.3M4.6 3.2c1.4-.6 2.4.5 3.8 0M1.2 4.9c1-.5 2.1.4 3.2 0M6 5.8c1.1.5 2.1-.4 3.3.1"${NS}/></g><g class="v-civile"><path class="frattazzo" d="M1 1.4a.9.9 0 0 1 1.4.4M4.2 2.6a1 1 0 0 1 1.6.3M7.4 1.5a.9.9 0 0 1 1.4.4M2.2 4.3a1 1 0 0 1 1.6.3M5.8 5a.9.9 0 0 1 1.4.4M8.2 4.1a.9.9 0 0 1 1.2.4"${NS}/></g><g class="v-rasatura"><path class="lucido" d="M.6 6.4L4.8 .6M3 6.6L7.4 .6"${NS}/></g></g>`;
+    };
+    const guide = m => `<g class="montante an">${[1.6, 4.0, 6.4, 8.8].map(x => rw(x, 0, .1, H, 's m-acciaio')).join('')}</g>`;
+    const S = mattoni + `<g class="s-vec an">${rw(0, 0, L, H, 's m-vmuro')}${buchi([[1.2, 1.0, 1.6, .8], [6.4, 3.2, 2.0, 1.2]])}<ellipse class="macchia" cx="3.4" cy="2" rx="1.5" ry=".8"/><ellipse class="macchia" cx="8.6" cy="6" rx="1.2" ry=".6"/></g><g class="v-rasatura"><g class="montante an">${rw(0, 0, L, H, 's m-grezzo')}</g></g><g class="v-civile">${guide()}</g>` + strati(250) + battiscopa('battiscopa', 1300);
+    const D = mattoni + `<g class="s-vec an">${rw(0, 0, L, H, 's m-vmuro')}${buchi([[2.4, 3.6, 2.4, 1.2], [7.2, .8, 1.6, .8]])}<ellipse class="macchia" cx="6" cy="1.6" rx="1.6" ry=".8"/><path class="crepa" d="M5.4 .3l-.25.7.3.5-.3.6.2.7"${NS}/></g><g class="v-rasatura"><g class="montante an">${rw(0, 0, L, H, 's m-grezzo')}</g></g><g class="v-civile">${guide()}</g>` + strati(0) + battiscopa('battiscopa', 1300);
+    const P0 = rp(0, 0, L, L, 's m-massetto') + `<g class="telo an">${rp(0, 0, L, L, 's m-telo-cantiere')}<path class="piega" d="M1 2.5l3 1 2.5-.8 3.2 1.2M.5 6.5l2.6.8 3-.6 3.6 1"${NS}/></g><g class="s-nuovo an"${st({ d: '1100ms' })}>${rp(0, 0, L, L, 's m-legno-fisso')}${grigliaP(0, 0, L, L, 0, 10 / 11, 'fuga-legno')}</g>`;
+    // trabattello, secchio e frattazzo durante il lavoro
+    const trab = `<g class="ponteggio an">${[[2.6, 2.0], [5.0, 2.0], [2.6, 3.6], [5.0, 3.6]].map(([x, y]) => linea([[x, y, 0], [x, y, 4.2]], 'tubo-pont')).join('')}${cubo(2.5, 1.9, 2.6, 2.6, 1.8, .14, 'm-tavola')}${linea([[2.6, 3.6, 3.6], [5.0, 3.6, 3.6], [5.0, 2.0, 3.6]], 'tubo-pont')}${linea([[2.6, 3.6, 0], [5.0, 3.6, 2.6]], 'tubo-pont tubo-pont--sottile')}${cubo(7.0, 5.6, 0, .9, .9, .9, 'm-secchio')}${poli([[7.1, 5.7, .91], [7.8, 5.7, .91], [7.8, 6.4, .91], [7.1, 6.4, .91]], 's m-rasa')}</g>`;
+    const N = trab + og(pendente(6.7, 5.3, 4.4, 'm-lampada'), 1400, 0, -14) + og(cubo(1.2, 5.4, 0, 1.1, 2.8, .7, 'm-mob'), 1500, -14, 8);
+    const E = `<circle cx="${P(6.7, 5.3, 4.4)[0]}" cy="${P(6.7, 5.3, 4.4)[1] + 6}" r="30" fill="url(#lu${u})"/>` + pozza(u, 6.7, 5.3, 3.6, 3.6, .9) + alone(u, MY(0), 5.5, 4.2, 4.5, 2.8, .6) + alone(u, MX(0), 5.5, 4.2, 4.5, 2.8, .5);
+    // fuori
+    const o = { x0: 1.3, x1: 8.3, y0: 1.2, y1: 7.0, h: 4.9 };
+    const t = faldeDi(Object.assign({ colmo: 6.6, sporto: .5 }, o));
+    const f = facciate(u, o, { grezzo: 'm-mattone', griglia: true, piani: 2 });
+    const fuori = suolo('m-prato', `${rp(4.1, 7, 1.5, 3, 's m-lastra')}${rp(0, 7, L, .5, 's m-lastra')}`) + ombraCasa(o.x0, o.x1, o.y0, o.y1) + seraTerra() + f.svg + seraMuri(o) + `<g class="s-luce an">${f.luci}</g>` + poli(t.timpano, 's fx m-fac') + tettoFinito(t, 'm-coppo', 7) + [0, 1, 2, 3, 4, 5, 6].map(i => coppi(t, i / 7, (i + 1) / 7)).join('') + seraTetto(t) +
+      `<g class="ponteggio an">${cubo(6.6, 8.6, 0, .9, .9, .9, 'm-secchio')}${cubo(2.0, 8.5, 0, 1.4, 1.0, .5, 'm-sacco')}${cubo(2.15, 8.6, .5, 1.1, .8, .4, 'm-sacco')}</g>` + alberello(9.2, 8.6, 1000) + unitaEsterna(2.6, o.x1) + stelle();
+    return { S, D, P: P0, I: '', V: '', N, X: condizionatore(4.2) + stelle(), E, rx: 0, ry: 0, doppia: fuori };
+  };
+
   /* ---------- Una scena completa (SVG) ---------- */
   let conta = 0;
   function defs(u) {
@@ -373,8 +572,9 @@
     const u = ++conta;
     const s = SCENE[id](u);
     const vecchi = s.vecchiSpeciali ? s.V : (s.V ? `<g class="s-ogg-vec an"${st({ rx: (s.rx || 0) + 'px', ry: (s.ry || 0) + 'px' })}>${s.V}</g>` : '');
-    return `<svg class="sc sc--${id} ${classi || ''}" viewBox="-190 -168 380 380" aria-hidden="true" focusable="false">${defs(u)}
-      ${guscio()}
+    const testa = `<svg class="sc sc--${id} ${classi || ''}" viewBox="-190 -168 380 380" aria-hidden="true" focusable="false">${defs(u)}`;
+    if (s.fuori) return `${testa}${s.fuori}${polvere()}</svg>`;
+    const stanza = `${guscio()}
       <g transform="${MX(0)}">${s.S}<rect class="ombra-muro" x="0" y="0" width="${L}" height="${H}"/></g>
       <g transform="${MY(0)}">${s.D}</g>
       ${tagli()}
@@ -386,16 +586,15 @@
       ${s.dopo || ''}
       ${s.X || ''}
       ${sera()}
-      <g class="s-luce an">${s.E || ''}</g>
-      ${polvere()}
-    </svg>`;
+      <g class="s-luce an">${s.E || ''}</g>`;
+    return `${testa}${s.doppia ? `<g class="v-interno">${stanza}</g><g class="v-esterno">${s.doppia}</g>` : stanza}${polvere()}</svg>`;
   }
 
   /* =======================================================================
      PANNELLO: scena attiva, didascalia, schede delle stanze, tempi
      ======================================================================= */
   const FASI = ['', 'Lo stato di partenza', 'Le stanze scelte', 'Demolizione e impianti', 'Posa e finiture', 'Gli ultimi dettagli', 'I tempi del cantiere', 'Finito, con le luci accese', 'Il tuo progetto, finito'];
-  const FASI_ID = { pavimenti: { 3: 'Rimozione del pavimento' }, imbiancatura: { 3: 'Stuccatura e protezioni', 4: 'Pittura' }, elettrico: { 3: 'Tracce e cavi', 4: 'Prese e punti luce' }, idraulico: { 3: 'Tubi nuovi' }, infissi: { 3: 'Rimozione dei vecchi infissi', 4: 'Posa dei nuovi infissi' }, cartongesso: { 3: 'Struttura metallica', 4: 'Lastre e controsoffitto' } };
+  const FASI_ID = { pavimenti: { 3: 'Rimozione del pavimento' }, imbiancatura: { 3: 'Stuccatura e protezioni', 4: 'Pittura' }, elettrico: { 3: 'Tracce e cavi', 4: 'Prese e punti luce' }, idraulico: { 3: 'Tubi nuovi' }, infissi: { 3: 'Rimozione dei vecchi infissi', 4: 'Posa dei nuovi infissi' }, cartongesso: { 3: 'Struttura metallica', 4: 'Lastre e stuccatura' }, intonaci: { 3: 'Pareti pulite e guide', 4: 'Intonaco e finitura' }, facciata: { 3: 'Ponteggio e preparazione', 4: 'Finitura e tinta' }, tetto: { 3: 'Via il vecchio manto', 4: 'Posa delle tegole' }, nuova: { 2: 'Il terreno e le misure', 3: 'Fondazioni e struttura', 7: 'La casa finita' } };
 
   function classiDi(o, id) {
     const p = o.passo, c = [];
@@ -413,6 +612,11 @@
     if (id === 'pavimenti') c.push('t-' + (v.tipo || 'gres'));
     if (id === 'imbiancatura' && v.soffitti !== 'no') c.push('t-soffitti');
     if (id === 'idraulico') { if (v.cucina !== 'no') c.push('t-cucina'); else c.push('t-no-cucina'); if (Number(v.bagni) > 0) c.push('t-bagno'); }
+    if (id === 'cartongesso') { c.push('t-' + (v.tipo || 'pareti')); if (v.led === 'si') c.push('t-led'); }
+    if (id === 'intonaci') c.push('t-' + (v.tipo || 'civile'), 't-' + (v.dove || 'interno'));
+    if (id === 'facciata') c.push('t-' + (v.tipo || 'cappotto'));
+    if (id === 'tetto') c.push('t-' + (v.tipo || 'manto'));
+    if (id === 'nuova') c.push('t-' + (v.tipo || 'casa'));
     if (id === 'infissi' && Number(v.portefinestre) > 0) c.push('t-pf');
     return c;
   }
@@ -442,7 +646,7 @@
     function aggiorna(o) {
       const lavori = o.lavori || [];
       let id = o.attivo && lavori.includes(o.attivo) ? o.attivo : (lavori[0] || null);
-      const vista = id || 'imbiancatura';
+      const vista = id || 'facciata';
       const indietro = o.passo < ultimoPasso;
       // scena attiva: dissolvenza tra le stanze
       const w = scena(vista);

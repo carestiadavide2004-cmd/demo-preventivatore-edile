@@ -719,11 +719,48 @@ body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area
 .sc .telo { opacity: 0; } .sc .telo .s { fill-opacity: .85; }
 .sc .stucco ellipse { fill: #E9E4DA; }
 /* varianti (finiture e risposte) */
-.sc .solo-base, .sc .solo-medio, .sc .solo-premium, .sc .v-doccia, .sc .v-vasca, .sc .v-imp, .sc .v-gres, .sc .v-parquet, .sc .v-resina, .sc .v-soffitti, .sc .v-cucina, .sc .no-cucina, .sc .v-bagno, .sc .v-pf { display: none; }
+.sc .solo-base, .sc .solo-medio, .sc .solo-premium, .sc .v-doccia, .sc .v-vasca, .sc .v-imp, .sc .v-gres, .sc .v-parquet, .sc .v-resina, .sc .v-soffitti, .sc .v-cucina, .sc .no-cucina, .sc .v-bagno, .sc .v-pf,
+.sc .v-pareti, .sc .v-controsoffitti, .sc .v-contropareti, .sc .v-led, .sc .v-interno, .sc .v-esterno, .sc .v-civile, .sc .v-rasatura, .sc .v-decorativa, .sc .v-cappotto, .sc .v-manto, .sc .v-completo, .sc .v-casa, .sc .v-ampliamento, .sc .v-sopraelevazione { display: none; }
 .sc.fin-base .solo-base, .sc.fin-medio .solo-medio, .sc.fin-premium .solo-premium,
 .sc.t-doccia .v-doccia, .sc.t-vasca .v-vasca, .sc.t-imp .v-imp, .sc.t-gres .v-gres, .sc.t-parquet .v-parquet, .sc.t-resina .v-resina, .sc.t-soffitti .v-soffitti,
-.sc.t-cucina .v-cucina, .sc.t-no-cucina .no-cucina, .sc.t-bagno .v-bagno, .sc.t-pf .v-pf { display: inline; }
+.sc.t-cucina .v-cucina, .sc.t-no-cucina .no-cucina, .sc.t-bagno .v-bagno, .sc.t-pf .v-pf,
+.sc.t-pareti .v-pareti, .sc.t-controsoffitti .v-controsoffitti, .sc.t-contropareti .v-contropareti, .sc.t-led .v-led, .sc.t-interno .v-interno, .sc.t-esterno .v-esterno, .sc.t-civile .v-civile, .sc.t-rasatura .v-rasatura, .sc.t-decorativa .v-decorativa, .sc.t-cappotto .v-cappotto, .sc.t-manto .v-manto, .sc.t-completo .v-completo, .sc.t-casa .v-casa, .sc.t-ampliamento .v-ampliamento, .sc.t-sopraelevazione .v-sopraelevazione { display: inline; }
 .sc.fin-base .no-base, .sc.fin-medio .no-medio, .sc.fin-premium .no-premium { display: none; }
+/* scene esterne e intonaci */
+.sc { --fac: #E7D7B8; --zocc: #A79C8B; --persiana: #6F7A66; --coppo: #A9634A; --coppo2: #8F5440; --deco: #D9BE93; --telaio-n: #57524B; --fascia: #F3EEE4; }
+.sc.fin-base { --fac: #F3EFE6; --zocc: #B8B1A5; --persiana: #8E9188; --coppo: #B8704F; --coppo2: #A06045; --deco: #E5D7BD; --telaio-n: #F4F2EC; --fascia: #F8F5EE; }
+.sc.fin-premium { --fac: #DDB683; --zocc: #8D8272; --persiana: #4C4A43; --coppo: #94563F; --coppo2: #7D4834; --deco: #C9964F; --telaio-n: #3B342D; --fascia: #F4ECDD; }
+.sc .m-fac { --c: var(--fac); } .sc .m-zocc { --c: var(--zocc); } .sc .m-persiana { --c: var(--persiana); } .sc .m-coppo { --c: var(--coppo); } .sc .m-coppo2 { --c: var(--coppo2); } .sc .m-deco { --c: var(--deco); } .sc .m-telaio-n { --c: var(--telaio-n); } .sc .m-fascia { --c: var(--fascia); }
+.sc .m-vfac { --c: #BCAE97; } .sc .m-vpersiana { --c: #8B7F68; } .sc .m-vcoppo { --c: #8A6E5C; } .sc .m-vgronda { --c: #7A746B; } .sc .m-gronda { --c: #A87A45; } .sc .m-vetro-n { --c: #52616A; } .sc .m-mattone { --c: #B86F50; } .sc .m-cls { --c: #B4ADA3; } .sc .m-isola { --c: #EDEAE2; } .sc .m-isola2 { --c: #DDD9CF; } .sc .m-guaina { --c: #55585A; } .sc .m-guaina2 { --c: #4A4D4F; }
+.sc .m-trave { --c: #C49A66; } .sc .m-sottotetto { --c: #5C4A38; } .sc .m-tavola { --c: #D1A970; } .sc .m-prato { --c: #7C8B5E; } .sc .m-lastra { --c: #CFC6B8; } .sc .m-terra { --c: #A58A68; } .sc .m-scavo { --c: #8A7051; } .sc .m-siepe { --c: #556B44; } .sc .m-picchetto { --c: #E0A458; } .sc .m-secchio { --c: #C98A3A; } .sc .m-sacco { --c: #E6DFD2; } .sc .m-civile { --c: #E4DCCD; } .sc .m-rasa { --c: #F6F3EC; } .sc .m-lana { --c: #D9B871; }
+@supports (color: color-mix(in srgb, red 50%, blue)) { .sc .ft2 { fill: color-mix(in srgb, var(--c, #CCC) 95%, #fff); } }
+.sc .fuga-matt { fill: none; stroke: rgba(240, 225, 205, .5); stroke-width: .8; }
+.sc .coppi { fill: none; stroke: rgba(40, 18, 8, .3); stroke-width: 1.5; }
+.sc .ombra-terra { fill: #22211F; opacity: .2; }
+.sc .rappezzo { fill: #B86F50; opacity: .75; }
+.sc .muschio { fill: #6C7A4B; opacity: .7; }
+.sc .tronco { fill: none; stroke: #6B5238; stroke-width: 2.4; }
+.sc .ventola { fill: none; stroke: #8D8883; stroke-width: 1.4; }
+.sc .tubo-pont { fill: none; stroke: #D9D3C8; stroke-width: 1.5; stroke-linecap: round; }
+.sc .tubo-pont--sottile { stroke-width: 1; opacity: .8; }
+.sc .filo-traccia { fill: none; stroke: #E0A458; stroke-width: 1.6; stroke-dasharray: .012 .01; }
+.sc .vetro-acceso { fill: #FFDC9C; opacity: .92; }
+.sc .velatura { fill: #fff; opacity: .09; } .sc .velatura--2 { fill: #5A3A10; opacity: .06; }
+.sc .led-linea { fill: none; stroke: #FFE3AE; stroke-width: 2; stroke-linejoin: round; }
+.sc .spatolata { fill: none; stroke: rgba(90, 58, 16, .15); stroke-width: 1.1; } .sc .frattazzo { fill: none; stroke: rgba(70, 60, 45, .12); stroke-width: 1; } .sc .lana { fill: none; stroke: rgba(120, 85, 25, .4); stroke-width: 1.2; }
+.sc .ponteggio { opacity: 0; transform: translate(0, -14px); }
+.sc.demolito .ponteggio { opacity: 1; transform: none; }
+.sc.extra .ponteggio, .sc.luci .ponteggio { opacity: 0; transform: translate(0, -10px); }
+.sc .pannello { opacity: 0; transform: translate(0, -8px); }
+.sc.demolito .pannello { opacity: 1; transform: none; }
+.sc .fila-t { opacity: 0; transform: translate(0, -9px); }
+.sc.posato .fila-t { opacity: 1; transform: none; }
+.sc .s-vec2 { opacity: 1; }
+.sc.posato .s-vec2 { opacity: 0; transition-delay: .7s; }
+.sc.posato .montante.via { opacity: 0; transition-delay: .25s; }
+.sc .scavo { opacity: 0; transition: opacity .6s var(--e1); }
+.sc.demolito .scavo { opacity: 1; }
+.sc.posato .scavo { opacity: 0; }
 /* stati: vecchio → demolizione e impianti → posa → extra → luci */
 .sc .an { transition: opacity .55s var(--e1), transform .8s var(--e2); transition-delay: calc(var(--d, 0ms) + var(--dr, 0ms)); }
 .sc .s-ogg-vec { opacity: 0; transform: translate(0, -10px); }
@@ -1004,6 +1041,7 @@ select.ingresso { padding-right: 44px; background: var(--carta) url("data:image/
 @media (min-width: 640px) { .gruppo { padding: 26px 26px 30px; } }
 
 /* ---------- 27. Preventivatore: risultato, sopralluogo, galleria, voci ---------- */
+.np-testo { max-width: 46ch; font-size: clamp(1.06rem, .98rem + .4vw, 1.25rem); line-height: 1.55; }
 .risultato__testa .etichetta { margin-bottom: 16px; color: var(--ocra-s); }
 .fascia { margin-top: clamp(28px, 5vh, 44px); }
 .fascia__etichette { display: flex; justify-content: space-between; font: 600 .8125rem/1 var(--f-testo); letter-spacing: .06em; text-transform: uppercase; color: var(--fumo); }
