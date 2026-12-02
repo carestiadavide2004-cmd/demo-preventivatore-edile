@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per le imprese edili: come funziona · Squadra & Livella</title>
+<meta name="description" content="Un sito per la tua impresa edile: il cliente calcola una stima, sceglie il sopralluogo e ti scrive su WhatsApp con tutti i dati. Progetto dimostrativo.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22211F">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Squadra & Livella">
+<meta property="og:title" content="Per le imprese edili: richieste già pronte da valutare">
+<meta property="og:description" content="Un sito per la tua impresa edile: il cliente calcola una stima, sceglie il sopralluogo e ti scrive su WhatsApp con tutti i dati. Progetto dimostrativo.">
+<meta property="og:url" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/per-imprese.html">
+<meta property="og:image" content="https://carestiadavide2004-cmd.github.io/demo-preventivatore-edile/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Squadra & Livella, impresa edile: villa in muratura appena finita">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/besley-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/besley-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/sito.css">
+<script>(function(h){h.classList.add('js');try{var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){h.classList.add('movimento');}}catch(e){}})(document.documentElement)</script>
+<script src="config.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/SplitText.min.js" defer></script>
+<script src="js/comune.js" defer></script>
+<script src="js/calcolo.js" defer></script>
+<script src="js/cantiere.js" defer></script>
+<script src="js/imprese.js" defer></script>
+<script src="js/movimento.js" defer></script>
+</head>
+<body class="pagina-imprese con-barra">
+<div class="fondo" aria-hidden="true"><i class="fondo__travertino"></i><i class="fondo__cemento"></i><i class="fondo__grafite"></i></div>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata su-foto" data-testata>
+  <div class="testata__velo" aria-hidden="true"></div>
+  <div class="contenitore testata__in">
+    <a class="logo" href="./" aria-label="Squadra &amp; Livella, torna all'inizio"><span>Squadra</span><i>&amp;</i><span>Livella</span></a>
+    <span class="badge-demo" title="Progetto dimostrativo">Demo</span>
+    <nav class="testata__nav" aria-label="Principale">
+      <a href="./#servizi">Servizi</a>
+      <a href="./#metodo">Metodo</a>
+      <a href="./#materiali">Materiali</a>
+      <a href="lavori.html">Lavori</a>
+      <a href="./#contatti">Contatti</a>
+    </nav>
+    <div class="testata__azioni">
+      <a class="btn btn--pieno btn--piccolo testata__cta" href="preventivo.html" data-magnete><span class="btn__in">Preventivo</span></a>
+      <button class="testata__menu" type="button" aria-haspopup="dialog" aria-controls="menu" aria-label="Apri il menu" data-apri-menu><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__testa">
+    <span class="logo"><span>Squadra</span><i>&amp;</i><span>Livella</span></span>
+    <button class="menu__chiudi" type="button" data-chiudi aria-label="Chiudi il menu"></button>
+  </div>
+  <nav aria-label="Menu del telefono">
+    <a href="./#servizi"><small>01</small>Servizi</a>
+    <a href="./#metodo"><small>02</small>Come lavoriamo</a>
+    <a href="./#prima-dopo"><small>03</small>Prima e dopo</a>
+    <a href="./#materiali"><small>04</small>Materiali</a>
+    <a href="lavori.html"><small>05</small>Lavori realizzati</a>
+    <a href="./#contatti"><small>06</small>Contatti</a>
+  </nav>
+  <div class="menu__fondo">
+    <a class="btn btn--pieno btn--grande" href="preventivo.html"><span class="btn__in">Calcola il preventivo</span></a>
+    <a class="btn btn--linea btn--grande chiaro" data-wa href="#" target="_blank" rel="noopener"><span class="btn__in"><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg>Scrivici su WhatsApp</span></a>
+    <p class="menu__contatti"><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a> · <span class="stato" data-stato>Orari dell’ufficio</span></p>
+  </div>
+</dialog>
+
+<main id="contenuto">
+  <section class="imp-hero" aria-labelledby="imp-titolo" data-fondo="grafite">
+    <div class="contenitore imp-hero__in">
+      <div class="imp-hero__testo">
+        <p class="etichetta" data-sale><span class="etichetta__linea" data-linea></span><span>Per le imprese edili</span></p>
+        <h1 id="imp-titolo" data-titolo>Le richieste arrivano <em>già pronte</em> da valutare</h1>
+        <p class="intro" data-sale>Il cliente sceglie i lavori, scrive le misure e vede una fascia di prezzo. Tu ricevi tutto su WhatsApp, con il giorno che preferisce per il sopralluogo.</p>
+        <div class="imp-hero__azioni" data-sale>
+          <a class="btn btn--pieno btn--grande" href="#prova" data-magnete><span class="btn__in">Prova come un cliente<svg class="ic ic-lunga" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></span></a>
+          <a class="btn btn--linea btn--grande" href="#come"><span class="btn__in">Come funziona</span></a>
+        </div>
+      </div>
+      <figure class="chat" data-sale>
+        <div class="chat__barra" aria-hidden="true"><span class="chat__iniziale">M</span><div><p class="chat__nome">Marco, dal sito</p><p class="chat__sotto">nuova richiesta</p></div><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg></div>
+        <div class="chat__corpo">
+          <div class="chat__msg" data-chat>
+            <p><strong>Richiesta di preventivo – Squadra &amp; Livella</strong></p>
+            <p><strong>Stima indicativa: da <span data-es-min>7.900 €</span> a <span data-es-max>10.800 €</span></strong> (IVA esclusa)<br>Durata indicativa: <span data-es-durata>3–4 settimane</span></p>
+            <p>Nome: Marco Esempio<br>Telefono: 333 000 0000<br>Sopralluogo richiesto: <span data-es-giorno>giovedì, mattina</span></p>
+            <p>Immobile: appartamento a Chieti Scalo<br>Quando: entro 3 mesi<br>Finiture: Medio</p>
+            <p><strong>Lavori</strong><br><span data-es-righe>• Bagno completo: 6 m², sanitari al loro posto, doccia – 6.500–8.900&nbsp;€<br>• Imbiancatura: 80 m², con i soffitti – 900–1.300&nbsp;€</span></p>
+            <p><strong>Extra</strong><br><span data-es-extra>• Smaltimento delle macerie – 400–700&nbsp;€</span></p>
+            <span class="chat__ora" aria-hidden="true">18:42</span>
+          </div>
+          <div class="chat__msg chat__msg--mia"><p>Buonasera Marco, ricevuto tutto. Ti confermo il sopralluogo alle 9:30.</p><span class="chat__ora" aria-hidden="true">18:50</span></div>
+        </div>
+        <figcaption>Esempio di messaggio: nomi e prezzi sono dimostrativi.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sez" id="come" aria-labelledby="come-titolo" data-fondo="avorio">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>01</span><span class="etichetta__linea" data-linea></span><span>Come funziona</span></p>
+        <h2 id="come-titolo" data-titolo>Dal telefono del cliente <em>al tuo</em></h2>
+        <p class="intro" data-sale>Nessuna app da scaricare e nessuna password. Serve solo il numero WhatsApp che usi già.</p>
+      </div>
+      <ol class="imp-passi" role="list">
+        <li data-sale><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-casa"/></svg><p class="imp-passi__chi">1 · Il cliente</p><h3>Apre il tuo sito</h3><p>Da Google, da Instagram, dal cartello di cantiere o dal furgone.</p></li>
+        <li data-sale><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-nuova"/></svg><p class="imp-passi__chi">2 · Il preventivatore</p><h3>Sceglie e misura</h3><p>Lavori, metri quadri e finiture. Intanto vede il cantiere andare avanti.</p></li>
+        <li data-sale><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-wa"/></svg><p class="imp-passi__chi">3 · WhatsApp</p><h3>Ti scrive</h3><p>Il messaggio è già pronto e in ordine. Lui controlla e preme invia.</p></li>
+        <li data-sale><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-sopralluogo"/></svg><p class="imp-passi__chi">4 · La tua impresa</p><h3>Decidi se andare</h3><p>Sai già cosa vuole e quanto ha in mente di spendere. Poi confermi il sopralluogo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="imp-fascia" aria-label="Il lavoro in cantiere">
+    <img src="assets/img/studio/posa-1280.webp" srcset="assets/img/studio/posa-640.webp 640w, assets/img/studio/posa-1280.webp 1280w, assets/img/studio/posa-1920.webp 1920w" sizes="100vw" width="1920" height="1280" alt="Operaio con caschetto e mascherina che controlla la parete con la livella" loading="lazy" data-parallasse>
+    <div class="contenitore"><p data-titolo>Tu pensi al cantiere. Le richieste arrivano già scritte.</p></div>
+  </section>
+
+  <section class="sez" id="cosa" aria-labelledby="cosa-titolo" data-fondo="avorio">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>02</span><span class="etichetta__linea" data-linea></span><span>Cosa ricevi</span></p>
+        <h2 id="cosa-titolo" data-titolo>Meno telefonate a vuoto, più <em>lavori veri</em></h2>
+      </div>
+      <ul class="imp-vantaggi" role="list">
+        <li data-sale><span>01</span><h3>Richieste già filtrate</h3><p>Lavori, misure, finitura e fascia di prezzo. Capisci subito se vale il viaggio.</p></li>
+        <li data-sale><span>02</span><h3>Tutto in un messaggio</h3><p>Nome, telefono, comune, tempi, note e giorno del sopralluogo. Niente foglietti.</p></li>
+        <li data-sale><span>03</span><h3>Riepilogo in PDF</h3><p>Il cliente lo salva o lo stampa e ne parla in casa, con il tuo nome in alto.</p></li>
+        <li data-sale><span>04</span><h3>I tuoi lavori in vetrina</h3><p>Foto di prima e dopo da confrontare con un dito, divise per tipo di lavoro.</p></li>
+        <li data-sale><span>05</span><h3>Veloce e pulito</h3><p>Pensato per il telefono. Senza cookie, senza pubblicità, senza banner.</p></li>
+        <li data-sale><span>06</span><h3>Fatto su di te</h3><p>I tuoi prezzi, i tuoi testi, le tue foto e il tuo logo. Anche un solo mestiere.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sez" id="prova" aria-labelledby="prova-titolo" data-fondo="cemento">
+    <div class="contenitore">
+      <div class="sez-testa sez-testa--riga">
+        <p class="etichetta"><span>03</span><span class="etichetta__linea" data-linea></span><span>Prova tu</span></p>
+        <h2 id="prova-titolo" data-titolo>Tre esempi, <em>già compilati</em></h2>
+        <p class="intro" data-sale>Tocca un esempio: si apre il preventivatore con le risposte già dentro. Vai avanti fino al messaggio. Non parte niente finché non premi invia.</p>
+      </div>
+      <ul class="imp-esempi" role="list" data-esempi></ul>
+      <p class="imp-nota">Prezzi di esempio, IVA esclusa. Nel tuo sito ci sono i tuoi.</p>
+    </div>
+  </section>
+
+  <section class="sez" id="dove" aria-labelledby="dove-titolo" data-fondo="avorio">
+    <div class="contenitore imp-dove">
+      <div>
+        <div class="sez-testa">
+          <p class="etichetta"><span>04</span><span class="etichetta__linea" data-linea></span><span>Dove metterlo</span></p>
+          <h2 id="dove-titolo" data-titolo>Un solo link, <em>ovunque</em> ti cercano</h2>
+        </div>
+        <ul class="imp-lista" role="list">
+          <li data-sale><h3>Cartello di cantiere e ponteggio</h3><p>Chi passa inquadra il codice e chiede un’idea di prezzo.</p></li>
+          <li data-sale><h3>Furgone e biglietto da visita</h3><p>Il sito lavora anche quando sei in cantiere e non puoi rispondere.</p></li>
+          <li data-sale><h3>Profilo Google e social</h3><p>Nel campo del sito, accanto a orari e telefono.</p></li>
+        </ul>
+      </div>
+      <div class="imp-qr" data-sale>
+        <img src="img/qr-demo.svg" width="260" height="260" alt="Codice QR che apre la demo" loading="lazy">
+        <div><h3>Provalo dal telefono</h3><p class="solo-pc">Inquadra il codice: vedi il sito come lo vedrebbe un tuo cliente.</p><p class="solo-tel">Sei già sul telefono giusto: apri il sito come farebbe un tuo cliente.</p><a class="link-freccia" href="./">Apri il sito <svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez" id="misura" aria-labelledby="misura-titolo" data-fondo="grafite">
+    <div class="contenitore imp-misura">
+      <figure class="imp-misura__foto" data-tenda><img src="assets/img/studio/progetto-1280.webp" srcset="assets/img/studio/progetto-640.webp 640w, assets/img/studio/progetto-1280.webp 1280w, assets/img/studio/progetto-1920.webp 1920w" sizes="(min-width: 1024px) 42vw, 100vw" width="1280" height="853" alt="Planimetrie, caschetto bianco e livella appoggiati sul cemento" loading="lazy"></figure>
+      <div>
+        <p class="etichetta"><span>05</span><span class="etichetta__linea" data-linea></span><span>Su misura</span></p>
+        <h2 id="misura-titolo" data-titolo>Generale, intonaci o <em>solo cartongesso</em></h2>
+        <p class="intro" data-sale>Si tengono solo i lavori che fai. Quello che non ti serve sparisce.</p>
+        <ul class="imp-spunte" role="list" data-sale-gruppo>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Lavori, domande e prezzi del preventivatore</li>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Livelli di finitura con le tue foto</li>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Lavori realizzati, prima e dopo</li>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Zone servite, orari e giorni di sopralluogo</li>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Logo, colori, testi e numero WhatsApp</li>
+          <li><svg class="ic" aria-hidden="true"><use href="img/icone.svg#i-check"/></svg>Dati dell’impresa e informativa privacy</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sez" id="imp-domande" aria-labelledby="impfaq-titolo" data-fondo="avorio">
+    <div class="contenitore faq-griglia">
+      <div class="sez-testa">
+        <p class="etichetta"><span>06</span><span class="etichetta__linea" data-linea></span><span>Domande</span></p>
+        <h2 id="impfaq-titolo" data-titolo>Quello che chiede <em>un’impresa</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>E se il prezzo vero è diverso?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>È una fascia, da un minimo a un massimo. Accanto c’è sempre scritto che è una stima indicativa e che il prezzo vero si fa dopo il sopralluogo.</p></div></details>
+        <details><summary>E le case nuove?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>Lì non si mostra nessun prezzo. Il sito spiega che serve il progetto e porta il cliente a scegliere il giorno del sopralluogo.</p></div></details>
+        <details><summary>Devo mostrare i prezzi per forza?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>No. Ogni lavoro può funzionare anche senza prezzo, come le nuove costruzioni in questa demo: raccoglie i dati e prenota il sopralluogo.</p></div></details>
+        <details><summary>Serve un computer o un’app?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>No. Le richieste arrivano nella chat WhatsApp del tuo telefono. Va bene anche WhatsApp Business.</p></div></details>
+        <details><summary>Dove finiscono i dati dei clienti?<span class="faq__segno" aria-hidden="true"></span></summary><div class="faq__risposta"><p>Restano sul telefono del cliente finché non preme invia. Poi arrivano solo nella tua chat: il sito non ha un archivio.</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="piede" data-fondo="grafite">
+  <div class="contenitore">
+    <div class="piede__chiamata">
+      <h2 class="piede__titolo" data-titolo>Prova come <em>un cliente</em></h2>
+      <div class="piede__lato">
+        <p data-sale>Arrivi fino al messaggio pronto per WhatsApp. Niente viene inviato finché non lo decidi tu.</p>
+        <div class="piede__azioni" data-sale>
+          <a class="btn btn--pieno btn--grande" href="preventivo.html" data-magnete><span class="btn__in">Calcola il preventivo<svg class="ic ic-lunga" aria-hidden="true"><use href="img/icone.svg#i-freccia-lunga"/></svg></span></a>
+          <a class="btn btn--linea btn--grande" href="./"><span class="btn__in">Guarda il sito</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="piede__info">
+      <div class="piede__marchio">
+        <a class="logo" href="./" aria-label="Squadra &amp; Livella, torna alla home"><span>Squadra</span><i>&amp;</i><span>Livella</span></a>
+        <p>Nuove costruzioni, ristrutturazioni, intonaci e cartongesso tra Chieti, Pescara e la Val Pescara.</p>
+      </div>
+      <div>
+        <h2>Contatti</h2>
+        <ul role="list">
+          <li><span data-cfg="impresa.indirizzo">Via Esempio 12, 65121 Pescara</span></li>
+          <li><a data-tel href="#" data-cfg="impresa.telefono">324 080 6426</a></li>
+          <li><a data-mail href="#" data-cfg="impresa.email">info@esempio.it</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Orari dell’ufficio</h2>
+        <ul class="orari" role="list" data-orari></ul>
+      </div>
+      <div>
+        <h2>Pagine</h2>
+        <ul role="list">
+          <li><a href="preventivo.html">Calcola il preventivo</a></li>
+          <li><a href="lavori.html">Lavori realizzati</a></li>
+          <li><a href="./#domande">Domande frequenti</a></li>
+          <li><a href="per-imprese.html">Come funziona per l’impresa</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="piede__fondo">
+      <p data-legale>Nome impresa S.r.l. – P.IVA 00000000000 – Sede legale di esempio, Pescara</p>
+      <span class="badge-demo">Progetto dimostrativo · dati e immagini di esempio</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="barra-mobile nascosta" aria-label="Azioni rapide" data-barra>
+  <a class="btn btn--pieno" href="#prova"><span class="btn__in">Prova un esempio</span></a>
+  <a class="btn btn--linea" href="./"><span class="btn__in">Guarda il sito</span></a>
+</nav>
+</body>
+</html>

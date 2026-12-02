@@ -8,7 +8,7 @@
   const C = window.CONFIG, SL = window.SL;
   const { $, $$, esc, icona, ridotto, euro, migliaia } = SL;
   const CHIAVE = 'sl-preventivo-v1';
-  const NOMI = ['Immobile', 'Lavori', 'Dettagli', 'Finiture', 'Extra', 'Tempi e luogo', 'I tuoi dati'];
+  const NOMI = ['Immobile', 'Lavori', 'Dettagli', 'Finiture', 'Extra', 'Tempi', 'I tuoi dati'];
   const TOT = 7, RISULTATO = 8;
 
   const form = $('[data-passo]'), annuncio = $('[data-annuncio]'), colonna = $('[data-colonna]'), pannello = $('[data-cantiere]');
@@ -83,7 +83,7 @@
   }
 
   /* ---------- Lavori già scelti dalla home (preventivo.html?lavori=bagno) ---------- */
-  let avvisoPre = '';
+  let avvisoPre = '', esempioAttivo = false;
   const qs = new URLSearchParams(location.search);
   const pre = (qs.get('lavori') || qs.get('lavoro') || '').split(',').filter(id => lavoro(id));
   if (pre.length) {
@@ -104,6 +104,7 @@
       Object.keys(es.risposte[id] || {}).forEach(k => { const v = es.risposte[id][k]; S.dettagli[id][k] = typeof v === 'number' ? fmt(v) : v; });
       inizializza(id);
     });
+    esempioAttivo = true;
     avvisoPre = `Esempio già compilato: ${es.titolo.toLowerCase()}. Premi Avanti fino alla stima, o cambia quello che vuoi.`;
     salva();
   }
@@ -260,7 +261,7 @@
       }).join('');
       return `<fieldset class="gruppo" id="g-${id}"><legend>${icona(id)}${esc(l.nome)}</legend>${campi}${erroreHtml('g-' + id)}</fieldset>`;
     }).join('');
-    return testa('Qualche dettaglio', 'Abbiamo già scritto dei valori tipici: cambiali con le tue misure, anche approssimative.') + preHtml() + `<div class="passo-wiz__corpo">${senzaPrezzo() ? `<p class="avviso">${icona('info')}<span>${esc(C.senzaPrezzo.avviso)}</span></p>` : ''}${gruppi}</div>`;
+    return testa('Qualche dettaglio', 'Abbiamo già scritto dei valori tipici: cambiali con le tue misure, anche approssimative.') + (esempioAttivo ? preHtml() : '') + `<div class="passo-wiz__corpo">${senzaPrezzo() ? `<p class="avviso">${icona('info')}<span>${esc(C.senzaPrezzo.avviso)}</span></p>` : ''}${gruppi}</div>`;
   }
 
   function passo4() {
@@ -503,7 +504,7 @@
       tempi = { inizio: testoDi(C.tempistiche, S.tempi), durata: d };
     }
     return {
-      passo: S.passo === RISULTATO ? 8 : S.passo, lavori: S.lavori.slice(), attivo, finitura: S.finitura,
+      passo: S.passo === RISULTATO ? 8 : S.passo, numero: S.passo === RISULTATO ? sequenza().length : sequenza().indexOf(S.passo) + 1, lavori: S.lavori.slice(), attivo, finitura: S.finitura,
       finituraNome: (C.finiture.find(f => f.id === S.finitura) || {}).nome, extra: S.extra.slice(),
       valori: id => SL.valori(C, S, id), nomi: NOMI_STANZE, tempi
     };
@@ -776,7 +777,7 @@
   if (dlg) {
     dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-chiudi]')) dlg.close(); if (e.target.closest('[data-conferma]')) { dlg.close(); ricomincia(); } });
   }
-  function ricomincia() { S = vuoto(); avvisoPre = ''; attivo = null; salva(); vai(1, -1); }
+  function ricomincia() { S = vuoto(); avvisoPre = ''; esempioAttivo = false; attivo = null; salva(); vai(1, -1); }
 
   disegna();
 })();

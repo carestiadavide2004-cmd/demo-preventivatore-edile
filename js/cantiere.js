@@ -682,7 +682,7 @@
       const NOMI = o.nomi || {};
       nome.textContent = id ? (NOMI[id] || id) : 'La tua casa';
       const fasi = Object.assign({}, FASI, (FASI_ID[id] || {}));
-      fase.innerHTML = `<span>${String(Math.min(o.passo, 7)).padStart(2, '0')}</span>${o.passo === 4 && o.finituraNome ? `${fasi[4]} · ${o.finituraNome}` : fasi[o.passo] || ''}`;
+      fase.innerHTML = `<span>${String(o.numero || Math.min(o.passo, 7)).padStart(2, '0')}</span>${o.passo === 4 && o.finituraNome ? `${fasi[4]} · ${o.finituraNome}` : fasi[o.passo] || ''}`;
       // schede delle stanze scelte (dal passo 2)
       if (lavori.length > 1 && o.passo >= 2 && o.passo <= 7) {
         schede.innerHTML = lavori.map(l => `<button type="button" data-scheda="${l}" aria-pressed="${l === id}">${NOMI[l] || l}</button>`).join('');
