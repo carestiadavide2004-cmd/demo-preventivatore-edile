@@ -5,7 +5,9 @@
 - [x] 4. Movimento ridotto e poster di riserva
 - [x] 5. Pulizia: js/casa.js e assets/img/casa, ?v
 - [x] 6. Controlli 390/768/1440
-- [ ] 7. Push e verifica online
+- [x] 7. Push e verifica online
+
+- 03/12/2026: 180 controlli su 180, in locale e online (390, 768, 1440 px, telefono basso e movimento ridotto). Online la prima prova si era interrotta: una pagina non si è caricata entro 30 secondi. Non si è ripetuto in 8 aperture (0,4-1,3 s).
 
 ---
 
