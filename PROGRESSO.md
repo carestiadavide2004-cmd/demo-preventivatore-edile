@@ -1,10 +1,10 @@
 # PROGRESSO — Come lavoriamo con i video (03/12/2026)
 - [x] 1. Clip scelte su Pexels e preparate (assets/video/come-lavoriamo)
-- [ ] 2. Crediti
-- [ ] 3. Sezione: cornice video agganciata, dissolvenza 0,6 s, caricamento a due a due
-- [ ] 4. Movimento ridotto e poster di riserva
-- [ ] 5. Pulizia: js/casa.js e assets/img/casa, ?v
-- [ ] 6. Controlli 390/768/1440
+- [x] 2. Crediti
+- [x] 3. Sezione: cornice video agganciata, dissolvenza 0,6 s, caricamento a due a due
+- [x] 4. Movimento ridotto e poster di riserva
+- [x] 5. Pulizia: js/casa.js e assets/img/casa, ?v
+- [x] 6. Controlli 390/768/1440
 - [ ] 7. Push e verifica online
 
 ---
