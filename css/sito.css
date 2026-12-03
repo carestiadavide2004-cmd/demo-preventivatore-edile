@@ -548,7 +548,8 @@ body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area
 .clip__quadro { position: absolute; inset: 0; overflow: hidden; background: var(--grafite-2); }
 .clip__strato { position: absolute; inset: 0; opacity: 0; transition: opacity .6s linear; }
 .clip__strato.su { opacity: 1; }
-.clip__strato img, .clip__strato video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.clip__strato.via { visibility: hidden; }
+.clip__strato img, .clip__strato video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--fuoco, center) center; }
 .clip__strato video { opacity: 0; pointer-events: none; }
 .clip__strato video.gira { opacity: 1; }
 .clip__quota { position: absolute; left: -7px; bottom: -7px; width: 64px; height: 2px; background: var(--ocra); }

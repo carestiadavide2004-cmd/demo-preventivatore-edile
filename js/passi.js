@@ -37,7 +37,7 @@
     </li>`).join('');
   const cornice = document.createElement('div');
   cornice.className = 'clip';
-  cornice.innerHTML = `<div class="clip__quadro" aria-hidden="true">${C.passi.map(() => '<div class="clip__strato"><img alt="" width="1280" height="720" decoding="async"></div>').join('')}</div>
+  cornice.innerHTML = `<div class="clip__quadro" aria-hidden="true">${C.passi.map(p => '<div class="clip__strato via"' + (p.fuoco ? ` style="--fuoco:${esc(p.fuoco)}"` : '') + '><img alt="" width="1280" height="720" decoding="async"></div>').join('')}</div>
     <span class="clip__quota" aria-hidden="true"></span>
     <p class="clip__nota">Immagini dimostrative</p>`;
   palco.insertBefore(cornice, palco.firstChild);
@@ -47,7 +47,7 @@
   const strati = $$('.clip__strato', cornice);
   const n = passi.length;
   const video = new Array(n).fill(null);
-  let attivo = -1, vicina = false, visibile = false;
+  let attivo = -1, pulizia = 0, vicina = false, visibile = false;
 
   /* ---------- Caricamento ---------- */
   function carica(i) {
@@ -80,7 +80,12 @@
 
   function vai(a) {
     if (a === attivo) return;
+    const prima = attivo;
     attivo = a;
+    // durante la dissolvenza servono solo la clip di prima e quella nuova; poi resta solo la nuova
+    [prima, a].forEach(i => { if (i >= 0) strati[i].classList.remove('via'); });
+    clearTimeout(pulizia);
+    pulizia = setTimeout(() => strati.forEach((s, i) => s.classList.toggle('via', i !== attivo)), ridotto ? 0 : 700);
     // strati sovrapposti: si vedono tutti quelli fino al passo attuale, quindi mai un lampo scuro
     strati.forEach((s, i) => s.classList.toggle('su', i <= a));
     passi.forEach((p, i) => {

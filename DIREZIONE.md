@@ -35,7 +35,7 @@ Perché l'ocra e non l'ottone: l'ottone parla di arredo di lusso; l'ocra è una 
 
 ## Firma visiva
 - **La linea di quota** del disegno tecnico (con le due tacche oblique) in ogni etichetta di sezione.
-- **La casa che ruota** in "Come lavoriamo": un plastico 3D in CSS che fa un giro completo.
+- **La cornice video** in "Come lavoriamo": 5 riprese vere, con filo esterno, angoli vivi e linea di quota ocra.
 - **Il cantiere animato** nel preventivatore: 13 scene isometriche SVG che avanzano a ogni risposta.
 - Logo: "Squadra & Livella" in Besley, con la "&" in corsivo ocra.
 
@@ -44,7 +44,7 @@ Metà "lavoro" (mattone in mano, ponteggio, frattazzo, livella sulla lastra, teg
 
 ## Movimento (livello 3: GSAP + ScrollTrigger + SplitText scaricati nel sito)
 - Solo transform, opacity e clip-path. Nessuno scroll-jacking.
-- Titoli che salgono dietro una maschera, foto a tendina, fondo che cambia colore tra le sezioni, casa 3D, cantiere animato, cursore discreto e pulsanti magnetici solo sul computer.
+- Titoli che salgono dietro una maschera, foto a tendina, fondo che cambia colore tra le sezioni, video dei 5 passi in dissolvenza, cantiere animato, cursore discreto e pulsanti magnetici solo sul computer.
 - Con prefers-reduced-motion: niente movimento, tutto subito visibile.
 
 ## Regole da non violare

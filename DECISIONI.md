@@ -193,3 +193,9 @@ Prezzi di esempio, IVA esclusa, livello Medio. Poi valgono le regole di sempre: 
 - **05 Consegna** (7578541): villa chiara con grandi vetrate e giardino, sole basso. La camera si avvicina, non gira intorno, e non c'è la piscina: le ville con piscina trovate avevano palme o erano lontane. Il piano alto ha un rivestimento rossastro.
 - **Video del telefono quadrati (720×720)**: la cornice sul telefono è quasi quadrata, così restano nitidi e il soggetto è al centro.
 - **7 secondi senza stacco**: la fine sfuma sull'inizio. Stesso trattamento di colore (meno saturo, più caldo). Nessun audio.
+- **Aggancio**: la cornice e il testo restano fermi e i passi si danno il cambio, come con la casa. La clip cambia insieme al testo.
+- **Un solo video alla volta**: la clip che esce si ferma durante la dissolvenza. Safari prende l'MP4, gli altri browser il WebM (più leggero). Con il risparmio dati attivo si vedono solo i poster.
+- **Passo 04**: `fuoco: 'left'` in config.js tiene in vista la gru quando la cornice taglia i bordi.
+- **Fluidità**: in Chromium, con la simulazione del telefono, la sezione va a 60 fotogrammi al secondo e scende a 30 costanti dopo il primo cambio di clip. Lo stesso accade in una pagina vuota con due soli video, senza il codice del sito: è il browser di prova. Nessun fotogramma oltre 50 ms nelle ultime prove (uno da 67 ms nella prima). Da guardare su un telefono vero.
+- **CNAME**: nel progetto non c'è nessun file CNAME, quindi non c'era niente da toccare.
+- Tolti js/casa.js e le 10 immagini di assets/img/casa, dopo averne controllato l'uso.
