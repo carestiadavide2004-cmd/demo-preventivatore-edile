@@ -1,3 +1,14 @@
+# PROGRESSO — Come lavoriamo con i video (03/12/2026)
+- [x] 1. Clip scelte su Pexels e preparate (assets/video/come-lavoriamo)
+- [ ] 2. Crediti
+- [ ] 3. Sezione: cornice video agganciata, dissolvenza 0,6 s, caricamento a due a due
+- [ ] 4. Movimento ridotto e poster di riserva
+- [ ] 5. Pulizia: js/casa.js e assets/img/casa, ?v
+- [ ] 6. Controlli 390/768/1440
+- [ ] 7. Push e verifica online
+
+---
+
 # PROGRESSO — Squadra & Livella versione "imprese"
 
 Richiesta completa: BRIEF-IMPRESE.md (rileggerla dopo ogni pausa), più le regole comuni di ../BRIEF-NOTTE.md.

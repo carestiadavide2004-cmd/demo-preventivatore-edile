@@ -183,3 +183,13 @@ Prezzi di esempio, IVA esclusa, livello Medio. Poi valgono le regole di sempre: 
 - Titoli e descrizioni proprie di Lavori, Preventivo, Per le imprese, Privacy e 404 lasciati: non nominavano zone e descrivono la loro pagina.
 - og.jpg rifatta senza "Chieti e Pescara". Restano l'indirizzo segnaposto dell'ufficio e i paesi dei lavori ed esempi.
 - 404: "non esiste" in ocra chiara, prima si leggeva male.
+
+## Come lavoriamo: video al posto della casa 3D (03/12/2026)
+- **Ricerca**: Pexels blocca le visite automatiche alle pagine di ricerca (controllo anti-robot). Non l'ho aggirato: clip trovate con un motore di ricerca e file scaricati dal server pubblico dei video. Le clip recenti non erano scaricabili così: la scelta è tra circa 100 clip più vecchie, viste in anteprima.
+- **01 Sopralluogo** (7842372): drone su una casa antica in pietra, inquadrata da vicino. Paesaggio più nordico che abruzzese, verde abbassato. Scartate le case di legno americane.
+- **02 Progetto** (4457865): mani con matita e righello su una planimetria.
+- **03 Pratiche e permessi** (3584628): facciata grande coperta dal ponteggio, camera ferma e nuvole che scorrono. Il montaggio con operai era senza casco; l'escavatore da drone (13438918) mostrava il marchio CAT.
+- **04 Cantiere** (10810481): drone su un cantiere basso in cemento con gru e parapetti. Operai lontani, non riconoscibili. Originale a 1280 px.
+- **05 Consegna** (7578541): villa chiara con grandi vetrate e giardino, sole basso. La camera si avvicina, non gira intorno, e non c'è la piscina: le ville con piscina trovate avevano palme o erano lontane. Il piano alto ha un rivestimento rossastro.
+- **Video del telefono quadrati (720×720)**: la cornice sul telefono è quasi quadrata, così restano nitidi e il soggetto è al centro.
+- **7 secondi senza stacco**: la fine sfuma sull'inizio. Stesso trattamento di colore (meno saturo, più caldo). Nessun audio.
