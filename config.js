@@ -55,13 +55,14 @@ window.CONFIG = {
     messaggioWhatsApp: 'Buongiorno, vorrei informazioni per un lavoro edile.'
   },
 
-  /* Come lavoriamo (5 passi): valgono per una casa nuova e per una ristrutturazione */
+  /* Come lavoriamo (5 passi): valgono per una casa nuova e per una ristrutturazione.
+     clip = percorso senza misura: servono i file -1280 e -720 in .mp4, .webm e .webp (poster) */
   passi: [
-    { titolo: 'Sopralluogo', testo: 'Veniamo sul posto, che sia un terreno, una casa abitata o un rustico. Prendiamo le misure e ascoltiamo cosa ti serve.' },
-    { titolo: 'Progetto e preventivo scritto', testo: 'Ricevi il preventivo voce per voce: lavorazioni, materiali, tempi e costi. Lo leggi con calma e lo capisci.' },
-    { titolo: 'Pratiche e permessi', testo: 'Prima si mettono a posto i documenti in Comune, poi si monta il ponteggio. Ti diciamo noi cosa serve.' },
-    { titolo: 'Cantiere con un solo referente', testo: 'Muratori, intonacatori, cartongessisti e impiantisti li coordina una persona sola. Tu hai un numero da chiamare.' },
-    { titolo: 'Consegna', testo: 'Finiture controllate insieme, cantiere smontato, tutto pulito. Le chiavi e i documenti sono tuoi.' }
+    { clip: 'assets/video/come-lavoriamo/passo-1', titolo: 'Sopralluogo', testo: 'Veniamo sul posto, che sia un terreno, una casa abitata o un rustico. Prendiamo le misure e ascoltiamo cosa ti serve.' },
+    { clip: 'assets/video/come-lavoriamo/passo-2', titolo: 'Progetto e preventivo scritto', testo: 'Ricevi il preventivo voce per voce: lavorazioni, materiali, tempi e costi. Lo leggi con calma e lo capisci.' },
+    { clip: 'assets/video/come-lavoriamo/passo-3', titolo: 'Pratiche e permessi', testo: 'Prima si mettono a posto i documenti in Comune, poi si monta il ponteggio. Ti diciamo noi cosa serve.' },
+    { clip: 'assets/video/come-lavoriamo/passo-4', titolo: 'Cantiere con un solo referente', testo: 'Muratori, intonacatori, cartongessisti e impiantisti li coordina una persona sola. Tu hai un numero da chiamare.' },
+    { clip: 'assets/video/come-lavoriamo/passo-5', titolo: 'Consegna', testo: 'Finiture controllate insieme, cantiere smontato, tutto pulito. Le chiavi e i documenti sono tuoi.' }
   ],
 
   /* Perché sceglierci: punti di forza SENZA numeri inventati (icona = nome in img/icone.svg) */

@@ -490,7 +490,7 @@ html[data-fondo-attivo="cemento"] [data-fondo="grafite"] > * { opacity: 0; }
 body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area-inset-bottom)); }
 @media (min-width: 768px) { .barra-mobile { display: none; } body.con-barra .piede { padding-bottom: 28px; } }
 
-/* ---------- 22. Come lavoriamo: versione fissa (movimento ridotto o senza JavaScript) ---------- */
+/* ---------- 22. Come lavoriamo: versione fissa (senza JavaScript) ---------- */
 .metodo__testa { padding-top: var(--sez); padding-bottom: clamp(40px, 5vw, 72px); }
 .metodo__testa .intro { margin-top: 22px; }
 @media (min-width: 1024px) {
@@ -504,153 +504,66 @@ body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area
 @media (min-width: 640px) { .metodo__passi { grid-auto-columns: 44vw; } }
 @media (min-width: 1024px) { .metodo__passi { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); max-width: var(--max); margin-inline: auto; overflow: visible; } }
 .metodo-passo { scroll-snap-align: start; }
-.metodo-passo__foto { aspect-ratio: 1 / 1; margin-bottom: 22px; overflow: hidden; background: var(--grafite-2); }
-.metodo-passo__foto img { width: 100%; height: 100%; object-fit: cover; }
 .metodo-passo__num { margin-bottom: 12px; font: italic 500 2.5rem/1 var(--f-titolo); color: var(--ocra); }
 .metodo-passo h3 { font-size: clamp(1.45rem, 1.8vw, 1.875rem); }
 .metodo-passo__testo { margin-top: 12px; max-width: 30em; font-size: .9375rem; color: var(--nebbia); }
-.casa-palco, .metodo__avanz { display: none; }
+.metodo__avanz { display: none; }
 
-/* ---------- 23. Come lavoriamo: la casa 3D che ruota (72° a passo) ---------- */
-.metodo--3d .metodo__pista { height: 500svh; padding: 0; }
-.metodo--3d .metodo__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.metodo--3d .casa-palco { display: block; position: absolute; left: 0; right: 0; top: 2svh; height: 57%; perspective: 1600px; perspective-origin: 50% 28%; }
-.metodo--3d .metodo__avanz { display: flex; position: absolute; left: var(--pad); right: var(--pad); top: 59%; align-items: center; gap: 16px; font: 600 .8125rem/1 var(--f-testo); letter-spacing: .02em; color: var(--nebbia); font-variant-numeric: tabular-nums; }
+/* ---------- 23. Come lavoriamo: la cornice video agganciata accanto ai 5 passi ---------- */
+.metodo--video .metodo__pista { height: 500svh; padding: 0; }
+.metodo--video .metodo__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.metodo--video .metodo__avanz { display: flex; position: absolute; left: var(--pad); right: var(--pad); top: 59%; align-items: center; gap: 16px; font: 600 .8125rem/1 var(--f-testo); letter-spacing: .02em; color: var(--nebbia); font-variant-numeric: tabular-nums; }
 .metodo__traccia { position: relative; flex: 1; height: 1px; background: var(--linea-scura); overflow: hidden; }
 .metodo__traccia i { position: absolute; inset: 0; background: var(--ocra); transform: scaleX(0); transform-origin: left; }
 .metodo__avanz b { color: var(--avorio); font-weight: 500; }
-.metodo--3d .metodo__passi { position: absolute; left: 0; right: 0; top: calc(59% + 30px); bottom: 0; display: block; padding: 0; overflow: visible; }
-.metodo--3d .metodo-passo { position: absolute; left: var(--pad); right: var(--pad); top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: baseline; opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .45s var(--ease), transform .9s var(--ease-out); pointer-events: none; }
-.metodo--3d .metodo-passo.passato { transform: translate3d(0, -26px, 0); }
-.metodo--3d .metodo-passo.attivo { opacity: 1; transform: none; transition-delay: .12s, .12s; }
-.metodo--3d .metodo-passo__foto { display: none; }
-.metodo--3d .metodo-passo__num { grid-row: span 2; margin: 0; font-size: clamp(2.3rem, 5vw, 5.25rem); }
-.metodo--3d .metodo-passo h3 { font-size: clamp(1.3rem, 2.2vw, 2.25rem); }
-.metodo--3d .metodo-passo__testo { margin-top: 10px; font-size: clamp(.9375rem, 1.2vw, 1.125rem); }
-@media (max-height: 700px) and (max-width: 1023px) { .metodo--3d .metodo-passo__testo { font-size: .875rem; line-height: 1.5; } }
-/* tablet in verticale: casa più grande e testi più ampi, senza il vuoto in basso */
+.metodo--video .metodo__passi { position: absolute; left: 0; right: 0; top: calc(59% + 30px); bottom: 0; display: block; padding: 0; overflow: visible; }
+.metodo--video .metodo-passo { position: absolute; left: var(--pad); right: var(--pad); top: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; align-items: baseline; opacity: 0; transform: translate3d(0, 26px, 0); transition: opacity .45s var(--ease), transform .9s var(--ease-out); pointer-events: none; }
+.metodo--video .metodo-passo.passato { transform: translate3d(0, -26px, 0); }
+.metodo--video .metodo-passo.attivo { opacity: 1; transform: none; transition-delay: .12s, .12s; }
+.metodo--video .metodo-passo__num { grid-row: span 2; margin: 0; font-size: clamp(2.3rem, 5vw, 5.25rem); }
+.metodo--video .metodo-passo h3 { font-size: clamp(1.3rem, 2.2vw, 2.25rem); }
+.metodo--video .metodo-passo__testo { margin-top: 10px; font-size: clamp(.9375rem, 1.2vw, 1.125rem); }
+@media (max-height: 700px) and (max-width: 1023px) { .metodo--video .metodo-passo__testo { font-size: .875rem; line-height: 1.5; } }
+/* tablet in verticale: cornice più grande e testi più ampi, senza il vuoto in basso */
 @media (min-width: 640px) and (max-width: 1023px) and (min-height: 860px) {
-  .metodo--3d .casa-palco { top: 4svh; height: 60%; }
-  .metodo--3d .metodo__avanz { top: 66%; }
-  .metodo--3d .metodo__passi { top: calc(66% + 40px); }
-  .metodo--3d .metodo-passo { column-gap: 26px; }
-  .metodo--3d .metodo-passo__num { font-size: 4.5rem; }
-  .metodo--3d .metodo-passo h3 { font-size: 2.125rem; }
-  .metodo--3d .metodo-passo__testo { margin-top: 14px; max-width: 32em; font-size: 1.0625rem; }
+  .metodo--video .metodo__avanz { top: 66%; }
+  .metodo--video .metodo__passi { top: calc(66% + 40px); }
+  .metodo--video .metodo-passo { column-gap: 26px; }
+  .metodo--video .metodo-passo__num { font-size: 4.5rem; }
+  .metodo--video .metodo-passo h3 { font-size: 2.125rem; }
+  .metodo--video .metodo-passo__testo { margin-top: 14px; max-width: 32em; font-size: 1.0625rem; }
 }
 @media (min-width: 1024px) {
-  .metodo--3d .casa-palco { top: 0; bottom: 0; right: 38%; height: auto; perspective-origin: 50% 34%; }
-  .metodo--3d .metodo__avanz { left: 62%; right: var(--pad); top: 30%; }
-  .metodo--3d .metodo__passi { left: 62%; right: 0; top: calc(30% + 48px); }
-  .metodo--3d .metodo-passo { left: 0; right: var(--pad); grid-template-columns: 1fr; }
-  .metodo--3d .metodo-passo__num { grid-row: auto; margin-bottom: 18px; }
-  .metodo--3d .metodo-passo h3 { max-width: 12em; }
-  .metodo--3d .metodo-passo__testo { margin-top: 18px; max-width: 28em; }
+  .metodo--video .metodo__avanz { left: 62%; right: var(--pad); top: 30%; }
+  .metodo--video .metodo__passi { left: 62%; right: 0; top: calc(30% + 48px); }
+  .metodo--video .metodo-passo { left: 0; right: var(--pad); grid-template-columns: 1fr; }
+  .metodo--video .metodo-passo__num { grid-row: auto; margin-bottom: 18px; }
+  .metodo--video .metodo-passo h3 { max-width: 12em; }
+  .metodo--video .metodo-passo__testo { margin-top: 18px; max-width: 28em; }
 }
-.casa-palco::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 52% 46% at 50% 56%, rgba(242, 237, 228, .075), rgba(242, 237, 228, 0) 72%); }
-.casa-palco__calda { position: absolute; inset: 0; background: radial-gradient(ellipse 44% 40% at 50% 60%, rgba(214, 168, 96, .26), rgba(214, 168, 96, 0) 74%); opacity: 0; transition: opacity 1.6s var(--ease); }
-.casa-palco.luci .casa-palco__calda { opacity: 1; }
 
-/* il modello: misure in px "di modello", ridimensionato con --s */
-.casa { position: absolute; left: 50%; top: calc(50% + var(--s, 1) * 96px); width: 0; height: 0; transform-style: preserve-3d; }
-.casa__inclina, .casa__rotore, .casa__gruppo { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.casa__inclina { transform: rotateX(-17deg); }
-.f { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-.f__strato, .f__ombra { position: absolute; inset: 0; }
-.f__strato > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.f__ombra { background: #1F160E; opacity: .3; pointer-events: none; }
-
-.f--fronte { width: 340px; height: 210px; transform: translate3d(-170px, -210px, 110px); }
-.f--retro { width: 340px; height: 210px; transform: translate3d(170px, -210px, -110px) rotateY(180deg); }
-.f--destra { width: 220px; height: 302px; transform: translate3d(170px, -302px, 110px) rotateY(90deg); clip-path: polygon(0 92px, 110px 0, 220px 92px, 220px 100%, 0 100%); }
-.f--sinistra { width: 220px; height: 302px; transform: translate3d(-170px, -302px, -110px) rotateY(-90deg); clip-path: polygon(0 92px, 110px 0, 220px 92px, 220px 100%, 0 100%); }
-.f--tetto-a { width: 372px; height: 168px; transform: translate3d(-186px, -302px, 0) rotateX(50.09deg); }
-.f--tetto-b { width: 372px; height: 168px; transform: translate3d(186px, -302px, 0) rotateY(180deg) rotateX(50.09deg); }
-.f--gronda-a { width: 372px; height: 9px; transform: translate3d(-186px, -194.2px, 128.9px); }
-.f--gronda-b { width: 372px; height: 9px; transform: translate3d(186px, -194.2px, -128.9px) rotateY(180deg); }
-
-/* pareti: vecchie sotto, nuove sopra (si stendono dal basso con i lavori) */
-.f__vecchio { background: #A2917A; }
-.f--destra .f__vecchio, .f--sinistra .f__vecchio { background: #9C8B73; }
-.f__nuovo { background: linear-gradient(180deg, #F2ECE2 0%, #E9E1D4 100%); clip-path: inset(100% 0 0 0); transition: clip-path 1.7s var(--ease-io); }
-.casa-palco.facciata .f--parete .f__nuovo { clip-path: inset(0 0 0 0); }
-.serramenti { opacity: 0; transition: opacity .9s var(--ease); }
-.casa-palco.finestre .serramenti { opacity: 1; }
-.f__luci { opacity: 0; transition: opacity 1.4s var(--ease); }
-.casa-palco.luci .f__luci { opacity: 1; }
-.f__progetto { opacity: 0; transition: opacity .7s var(--ease); }
-.f__progetto path { fill: none; stroke: #D3E2EE; stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease-io); }
-.casa-palco.progetto .f__progetto { opacity: 1; }
-.casa-palco.progetto .f__progetto path { stroke-dashoffset: 0; }
-.f__strato img { position: absolute; max-width: none; object-fit: cover; }
-.zoccolo { left: 0; bottom: 0; width: 100%; height: 16px; }
-.porta-nuova { position: absolute; border: 3px solid #3A3129; overflow: hidden; background: #6B4E35; }
-.porta-nuova img { inset: 0; width: 100%; height: 100%; }
-.porta-nuova::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(40, 24, 10, .28) 0 1px, transparent 1px 11px), linear-gradient(90deg, rgba(0, 0, 0, .12), transparent 40%, rgba(255, 230, 190, .08)); }
-.porta-nuova i { z-index: 1; position: absolute; right: 7px; top: 38%; width: 3px; height: 26%; background: linear-gradient(90deg, #8C6A3F, #E2C48E, #9E7B4A); }
-.casa-istantanea, .casa-istantanea * { transition: none !important; }
-
-/* tetto: coppi vecchi e coppi nuovi */
-.f--tetto .f__vecchio { background: repeating-linear-gradient(0deg, rgba(40, 24, 14, .22) 0 1.5px, transparent 1.5px 15px), repeating-linear-gradient(90deg, rgba(40, 24, 14, .32) 0 2px, rgba(255, 220, 190, .06) 2px 7px, transparent 7px 13px), #85604B; }
-.f--tetto .f__nuovo { background: repeating-linear-gradient(0deg, rgba(60, 25, 10, .2) 0 1px, transparent 1px 14px), repeating-linear-gradient(90deg, rgba(70, 28, 12, .34) 0 2px, rgba(255, 210, 170, .14) 2px 6px, transparent 6px 12px), #A65F45; clip-path: inset(0 0 100% 0); }
-.casa-palco.tetto .f--tetto .f__nuovo { clip-path: inset(0 0 0 0); }
-.f--gronda .f__vecchio { background: #6C6760; }
-.f--gronda .f__nuovo { background: linear-gradient(180deg, #C29763, #8C6A3F); clip-path: inset(0 100% 0 0); }
-.casa-palco.tetto .f--gronda .f__nuovo { clip-path: inset(0 0 0 0); }
-
-/* basamento rotondo in travertino (il plastico sul suo piatto) */
-.terra { position: absolute; left: 0; top: 0; width: 580px; height: 580px; border-radius: 50%; overflow: hidden; transform-origin: 0 0; }
-.terra--sotto { background: radial-gradient(circle at 50% 50%, #7A7062 60%, #4F483F 100%); transform: translate3d(-290px, 16px, -290px) rotateX(90deg); }
-.terra--sopra { background: #C4BAAB; transform: translate3d(-290px, 0, -290px) rotateX(90deg); }
-.terra img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26; }
-.terra__strato { position: absolute; inset: 0; width: 100%; height: 100%; }
-.terra__vecchia { transition: opacity 1.2s var(--ease); }
-.terra__verde { opacity: 0; transition: opacity 1.4s var(--ease); }
-.casa-palco.verde .terra__verde { opacity: 1; }
-.casa-palco.verde .terra__vecchia { opacity: 0; }
-.terra__luci { opacity: 0; transition: opacity 1.6s var(--ease); }
-.casa-palco.luci .terra__luci { opacity: 1; }
-.terra__progetto { opacity: 0; transition: opacity .8s var(--ease); }
-.casa-palco.progetto .terra__progetto { opacity: 1; }
-
-/* misure del sopralluogo */
-.misura path { fill: none; stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-io); }
-.misura text { font: 500 11px var(--f-testo); letter-spacing: .08em; opacity: 0; transition: opacity .6s var(--ease); }
-.casa-palco.misure .misura path { stroke-dashoffset: 0; }
-.casa-palco.misure .misura text { opacity: 1; transition-delay: .7s; }
-.f--misura { width: 74px; height: 230px; transform: translate3d(192px, -220px, 128px); -webkit-backface-visibility: visible; backface-visibility: visible; overflow: visible; }
-
-/* ponteggi: si montano dal basso e si smontano dall'alto */
-.f--pont { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--ease-io); }
-.casa-palco.ponteggi .f--pont { clip-path: inset(0 0 0 0); }
-.f--pont-fronte { width: 384px; height: 232px; transform: translate3d(-192px, -232px, 132px); }
-.f--pont-retro { width: 384px; height: 232px; transform: translate3d(192px, -232px, -132px) rotateY(180deg); }
-.f--pont-destra { width: 264px; height: 232px; transform: translate3d(192px, -232px, 132px) rotateY(90deg); }
-.f--pont-sinistra { width: 264px; height: 232px; transform: translate3d(-192px, -232px, -132px) rotateY(-90deg); }
-
-/* verde: siepi di bosso e cipressi che crescono */
-.siepe { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.siepe__cresci { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: scale3d(1, .001, 1); transition: transform 1.2s var(--ease-out); }
-.casa-palco.verde .siepe__cresci { transform: none; }
-.siepe .f { background: linear-gradient(180deg, #4E6B3E, #3A5130); opacity: 0; transition: opacity .5s var(--ease); }
-.casa-palco.verde .siepe .f { opacity: 1; }
-.siepe .f--cima { background: radial-gradient(circle at 30% 40%, #6F8E55 0 18%, transparent 19%) 0 0 / 14px 12px, #5C7C47; }
-.cipresso { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.cipresso__ruota { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
-.cipresso__forma { position: absolute; left: -26px; top: -176px; width: 52px; height: 176px; transform-origin: 50% 100%; transform: scale3d(.2, 0, 1); transition: transform 1.3s var(--ease-out); }
-.casa-palco.verde .cipresso__forma { transform: none; }
-.cipresso__forma svg { width: 100%; height: 100%; }
-
-/* pratiche: documenti con il timbro (in piano, non ruotano) */
-.casa-doc { position: absolute; right: 7%; top: 6%; width: calc(var(--s, 1) * 150px); aspect-ratio: 3 / 4; pointer-events: none; }
-.casa-doc__foglio { position: absolute; inset: 0; padding: 11% 12%; background: #FBF8F2; box-shadow: 0 22px 48px rgba(0, 0, 0, .38); opacity: 0; transform: translate3d(34px, 46px, 0) rotate(9deg); transition: opacity .5s var(--ease), transform 1s var(--ease-out); }
-.casa-doc__foglio:first-child { transform: translate3d(14px, 60px, 0) rotate(14deg); }
-.casa-doc__foglio svg { width: 100%; height: 100%; }
-.casa-palco.pratiche .casa-doc__foglio { opacity: 1; transform: translate3d(-10%, 4%, 0) rotate(-7deg); }
-.casa-palco.pratiche .casa-doc__foglio:last-child { transform: rotate(3deg); transition-delay: .14s; }
-.casa-doc__timbro { position: absolute; right: 6%; bottom: 7%; width: 50%; opacity: 0; transform: scale(1.9) rotate(-16deg); transition: opacity .2s var(--ease), transform .45s cubic-bezier(.3, 1.45, .5, 1); }
-.casa-palco.pratiche .casa-doc__timbro { opacity: .92; transform: scale(1) rotate(-16deg); transition-delay: .85s; }
-@media (min-width: 1024px) { .casa-doc { right: 10%; top: 14%; } }
+/* la cornice: angoli vivi, filo esterno e linea di quota (la firma del sito) */
+.clip { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--testata) + 14px); bottom: calc(41% + 26px); }
+.clip::before { content: ""; position: absolute; inset: -7px; border: 1px solid var(--linea-scura); pointer-events: none; }
+.clip__quadro { position: absolute; inset: 0; overflow: hidden; background: var(--grafite-2); }
+.clip__strato { position: absolute; inset: 0; opacity: 0; transition: opacity .6s linear; }
+.clip__strato.su { opacity: 1; }
+.clip__strato img, .clip__strato video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.clip__strato video { opacity: 0; pointer-events: none; }
+.clip__strato video.gira { opacity: 1; }
+.clip__quota { position: absolute; left: -7px; bottom: -7px; width: 64px; height: 2px; background: var(--ocra); }
+.clip__quota::before, .clip__quota::after { content: ""; position: absolute; top: 50%; width: 2px; height: 13px; margin-top: -6.5px; background: var(--ocra); transform: rotate(38deg); }
+.clip__quota::before { left: 6px; }
+.clip__quota::after { right: 6px; }
+.clip__nota { position: absolute; right: 12px; bottom: 12px; padding: 6px 9px; background: rgba(34, 33, 31, .78); font: 600 .75rem/1 var(--f-testo); letter-spacing: .03em; color: var(--avorio); pointer-events: none; }
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 860px) { .clip { bottom: calc(34% + 26px); } }
+@media (min-width: 1024px) {
+  .clip { right: 43%; top: 50%; bottom: auto; aspect-ratio: 4 / 3; max-height: calc(100svh - var(--testata) - 72px); transform: translate3d(0, calc(-50% + var(--testata) / 2), 0); }
+  .clip::before { inset: -12px; }
+  .clip__quota { left: -12px; bottom: -12px; width: 92px; }
+  .clip__nota { right: 16px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .clip__strato, .metodo--video .metodo-passo { transition: none !important; } .metodo--video .metodo-passo { transform: none; } }
 
 /* ---------- 24. Cantiere animato: le scene isometriche del preventivatore ---------- */
 .sc { display: block; width: 100%; height: 100%; overflow: visible; --e1: cubic-bezier(.65, 0, .35, 1); --e2: cubic-bezier(.16, 1, .3, 1);
