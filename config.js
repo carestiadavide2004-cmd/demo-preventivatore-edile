@@ -56,15 +56,21 @@ window.CONFIG = {
   },
 
   /* Come lavoriamo (5 passi): valgono per una casa nuova e per una ristrutturazione.
-     clip = percorso senza misura: servono i file -1280 e -720 in .mp4, .webm e .webp (poster).
-     fuoco = quale lato tenere in vista quando la cornice taglia i bordi (facoltativo) */
+     foto = percorso senza misura: servono i file -640, -1280 e -1800 in .webp.
+     fuoco = quale punto tenere in vista quando la cornice taglia i bordi (facoltativo, p.es. 'left' o '40%') */
   passi: [
-    { clip: 'assets/video/come-lavoriamo/passo-1', titolo: 'Sopralluogo', testo: 'Veniamo sul posto, che sia un terreno, una casa abitata o un rustico. Prendiamo le misure e ascoltiamo cosa ti serve.' },
-    { clip: 'assets/video/come-lavoriamo/passo-2', titolo: 'Progetto e preventivo scritto', testo: 'Ricevi il preventivo voce per voce: lavorazioni, materiali, tempi e costi. Lo leggi con calma e lo capisci.' },
-    { clip: 'assets/video/come-lavoriamo/passo-3', titolo: 'Pratiche e permessi', testo: 'Prima si mettono a posto i documenti in Comune, poi si monta il ponteggio. Ti diciamo noi cosa serve.' },
-    { clip: 'assets/video/come-lavoriamo/passo-4', fuoco: 'left', titolo: 'Cantiere con un solo referente', testo: 'Muratori, intonacatori, cartongessisti e impiantisti li coordina una persona sola. Tu hai un numero da chiamare.' },
-    { clip: 'assets/video/come-lavoriamo/passo-5', titolo: 'Consegna', testo: 'Finiture controllate insieme, cantiere smontato, tutto pulito. Le chiavi e i documenti sono tuoi.' }
+    { foto: 'assets/img/come-lavoriamo/fase-1-sopralluogo', titolo: 'Sopralluogo', testo: 'Veniamo sul posto, che sia un terreno, una casa abitata o un rustico. Prendiamo le misure e ascoltiamo cosa ti serve.' },
+    { foto: 'assets/img/come-lavoriamo/fase-2-progetto', titolo: 'Progetto e preventivo scritto', testo: 'Ricevi il preventivo voce per voce: lavorazioni, materiali, tempi e costi. Lo leggi con calma e lo capisci.' },
+    { foto: 'assets/img/come-lavoriamo/fase-3-permessi', titolo: 'Pratiche e permessi', testo: 'Prima si mettono a posto i documenti in Comune, poi si monta il ponteggio. Ti diciamo noi cosa serve.' },
+    { foto: 'assets/img/come-lavoriamo/fase-4-cantiere', titolo: 'Cantiere con un solo referente', testo: 'Muratori, intonacatori, cartongessisti e impiantisti li coordina una persona sola. Tu hai un numero da chiamare.' },
+    { foto: 'assets/img/come-lavoriamo/fase-5-consegna', titolo: 'Consegna', testo: 'Finiture controllate insieme, cantiere smontato, tutto pulito. Le chiavi e i documenti sono tuoi.' }
   ],
+  /* Credito obbligatorio delle immagini dei passi (licenza CC BY 4.0): compare sotto la cornice */
+  passiCredito: {
+    modello: 'Modern Coastal Hillside Villa', autore: 'Visthétique',
+    url: 'https://sketchfab.com/3d-models/modern-coastal-hillside-villa-7aa1124e2f0a4013a16f61404deb8259',
+    licenza: 'CC BY 4.0', licenzaUrl: 'https://creativecommons.org/licenses/by/4.0/'
+  },
 
   /* Perché sceglierci: punti di forza SENZA numeri inventati (icona = nome in img/icone.svg) */
   puntiForza: [

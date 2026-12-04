@@ -45,15 +45,11 @@ Tutte le foto vengono da **Pexels** (licenza Pexels: uso gratuito, anche commerc
 | tetto | https://www.pexels.com/photo/31763534/ | https://www.pexels.com/photo/925684/ |
 | pavimenti | https://www.pexels.com/photo/7937304/ | https://www.pexels.com/photo/13702811/ |
 
-## Video di "Come lavoriamo" (assets/video/come-lavoriamo)
-Licenza Pexels (uso gratuito, anche commerciale). Tagliati a 7 secondi, senza audio, colori ritoccati, MP4 e WebM a 1280 e 720 px, poster WebP.
-| Passo | Autore | Link |
-|---|---|---|
-| 01 Sopralluogo | Peter Steele | https://www.pexels.com/video/drone-footage-of-a-house-in-the-countryside-7842372/ |
-| 02 Progetto e preventivo scritto | Engin Altundağ | https://www.pexels.com/video/a-person-making-a-blueprint-4457865/ |
-| 03 Pratiche e permessi | Kapaw | https://www.pexels.com/video/scaffolding-erected-on-a-building-under-construction-3584628/ |
-| 04 Cantiere | This Viktọ | https://www.pexels.com/video/builders-in-construction-site-10810481/ |
-| 05 Consegna | Kindel Media | https://www.pexels.com/video/an-exterior-design-of-a-modern-house-7578541/ |
+## Immagini di "Come lavoriamo" (assets/img/come-lavoriamo)
+Rendering dimostrativi fatti in Blender: la stessa villa dalla stessa inquadratura, nelle 5 fasi del cantiere. WebP a 640, 1280 e 1800 px.
+- Modello 3D: **«Modern Coastal Hillside Villa»** di **Visthétique** — https://sketchfab.com/3d-models/modern-coastal-hillside-villa-7aa1124e2f0a4013a16f61404deb8259
+- Licenza: **CC BY 4.0** — https://creativecommons.org/licenses/by/4.0/ (attribuzione obbligatoria: il credito compare sotto la cornice, testo in config.js → passiCredito)
+- Modificato: rendering in Blender con fasi di cantiere, ambiente e materiali nuovi.
 
 ## Font (in fonts/, sottoinsieme latino)
 - **Besley** (Owen Earl, Indestructible Type), licenza SIL Open Font License 1.1 — variabile (peso), dritto e corsivo.

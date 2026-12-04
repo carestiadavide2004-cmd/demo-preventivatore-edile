@@ -199,3 +199,10 @@ Prezzi di esempio, IVA esclusa, livello Medio. Poi valgono le regole di sempre: 
 - **Fluidità**: in Chromium, con la simulazione del telefono, la sezione va a 60 fotogrammi al secondo e scende a 30 costanti dopo il primo cambio di clip. Lo stesso accade in una pagina vuota con due soli video, senza il codice del sito: è il browser di prova. Nessun fotogramma oltre 50 ms nelle ultime prove (uno da 67 ms nella prima). Da guardare su un telefono vero.
 - **CNAME**: nel progetto non c'è nessun file CNAME, quindi non c'era niente da toccare.
 - Tolti js/casa.js e le 10 immagini di assets/img/casa, dopo averne controllato l'uso.
+
+## Come lavoriamo: rendering Blender al posto dei video (04/12/2026)
+- 5 rendering della stessa villa (stessa inquadratura) al posto delle 5 clip Pexels. WebP a 640/1280/1800 px, scelti dal browser con srcset.
+- Cornice, aggancio e dissolvenza (0,6 s) invariati. L'immagine attiva fa uno zoom 1 → 1,06 in 8 s (Web Animations, solo transform), solo mentre la cornice è visibile; chi esce resta fermo, chi viene nascosto riparte da 1.
+- Punto di zoom e inquadratura sul 45% orizzontale: la villa è un po' a sinistra del centro. Tolto `fuoco: 'left'` del passo 04.
+- Credito CC BY 4.0 sotto la cornice (al posto della targhetta "Immagini dimostrative"). Sul telefono la cornice è 36 px più bassa per fargli posto.
+- Tolti i 30 file di assets/video e il codice dei video (poster, play/pausa, scelta MP4/WebM).

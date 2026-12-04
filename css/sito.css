@@ -509,7 +509,7 @@ body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area
 .metodo-passo__testo { margin-top: 12px; max-width: 30em; font-size: .9375rem; color: var(--nebbia); }
 .metodo__avanz { display: none; }
 
-/* ---------- 23. Come lavoriamo: la cornice video agganciata accanto ai 5 passi ---------- */
+/* ---------- 23. Come lavoriamo: la cornice agganciata (5 rendering) accanto ai 5 passi ---------- */
 .metodo--video .metodo__pista { height: 500svh; padding: 0; }
 .metodo--video .metodo__palco { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .metodo--video .metodo__avanz { display: flex; position: absolute; left: var(--pad); right: var(--pad); top: 59%; align-items: center; gap: 16px; font: 600 .8125rem/1 var(--f-testo); letter-spacing: .02em; color: var(--nebbia); font-variant-numeric: tabular-nums; }
@@ -543,26 +543,26 @@ body.con-barra .piede { padding-bottom: calc(var(--barra) + 28px + env(safe-area
 }
 
 /* la cornice: angoli vivi, filo esterno e linea di quota (la firma del sito) */
-.clip { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--testata) + 14px); bottom: calc(41% + 26px); }
+.clip { position: absolute; left: var(--pad); right: var(--pad); top: calc(var(--testata) + 14px); bottom: calc(41% + 62px); }
 .clip::before { content: ""; position: absolute; inset: -7px; border: 1px solid var(--linea-scura); pointer-events: none; }
 .clip__quadro { position: absolute; inset: 0; overflow: hidden; background: var(--grafite-2); }
 .clip__strato { position: absolute; inset: 0; opacity: 0; transition: opacity .6s linear; }
 .clip__strato.su { opacity: 1; }
 .clip__strato.via { visibility: hidden; }
-.clip__strato img, .clip__strato video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--fuoco, center) center; }
-.clip__strato video { opacity: 0; pointer-events: none; }
-.clip__strato video.gira { opacity: 1; }
+.clip__strato img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--fuoco, 45%) center; transform-origin: var(--fuoco, 45%) 55%; backface-visibility: hidden; }
 .clip__quota { position: absolute; left: -7px; bottom: -7px; width: 64px; height: 2px; background: var(--ocra); }
 .clip__quota::before, .clip__quota::after { content: ""; position: absolute; top: 50%; width: 2px; height: 13px; margin-top: -6.5px; background: var(--ocra); transform: rotate(38deg); }
 .clip__quota::before { left: 6px; }
 .clip__quota::after { right: 6px; }
-.clip__nota { position: absolute; right: 12px; bottom: 12px; padding: 6px 9px; background: rgba(34, 33, 31, .78); font: 600 .75rem/1 var(--f-testo); letter-spacing: .03em; color: var(--avorio); pointer-events: none; }
-@media (min-width: 640px) and (max-width: 1023px) and (min-height: 860px) { .clip { bottom: calc(34% + 26px); } }
+.clip__credito { position: absolute; left: -7px; right: -7px; top: calc(100% + 15px); margin: 0; font: 500 .6875rem/1.45 var(--f-testo); letter-spacing: .01em; color: var(--nebbia); opacity: .85; }
+.clip__credito a { color: inherit; text-decoration: underline; text-decoration-color: var(--linea-scura); text-underline-offset: 2px; }
+.clip__credito a:hover, .clip__credito a:focus-visible { color: var(--avorio); text-decoration-color: var(--ocra); }
+@media (min-width: 640px) and (max-width: 1023px) and (min-height: 860px) { .clip { bottom: calc(34% + 52px); } }
 @media (min-width: 1024px) {
-  .clip { right: 43%; top: 50%; bottom: auto; aspect-ratio: 4 / 3; max-height: calc(100svh - var(--testata) - 72px); transform: translate3d(0, calc(-50% + var(--testata) / 2), 0); }
+  .clip { right: 43%; top: 50%; bottom: auto; aspect-ratio: 4 / 3; max-height: calc(100svh - var(--testata) - 110px); transform: translate3d(0, calc(-50% + var(--testata) / 2 - 14px), 0); }
   .clip::before { inset: -12px; }
   .clip__quota { left: -12px; bottom: -12px; width: 92px; }
-  .clip__nota { right: 16px; bottom: 16px; }
+  .clip__credito { left: -12px; right: -12px; top: calc(100% + 22px); font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) { .clip__strato, .metodo--video .metodo-passo { transition: none !important; } .metodo--video .metodo-passo { transform: none; } }
 
